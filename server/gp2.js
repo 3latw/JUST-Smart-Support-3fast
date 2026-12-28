@@ -1,6 +1,6 @@
 import {id,now,HttpError,requireText,emailOf,passwordOf,safeUser,canAccess,sensitive} from './security.js';
 import {createTicketService,ticketSelect} from './ticket-service.js';
-import {ticketCategories,protectedCategories,priorities,departmentDefinitions,canonicalDepartment,cosineMatches,normalizeText} from './intelligence.js';
+import {ticketCategories,protectedCategories,priorities,departmentDefinitions,canonicalDepartment,cosineMatches,incidentSuggestions,normalizeText} from './intelligence.js';
 import {seedFaqs} from './faq-seed.js';
 import {installDataset} from './dataset.js';
 import {demoAccounts,demoPassword} from './demo-accounts.js';
@@ -18,7 +18,7 @@ export async function installGp2(ctx){
  const {register,db,guard,config,createUser,audit}=ctx,s=await createTicketService(ctx);
  if(config.demo)await seedFaqs(db);
  installDataset(ctx);
- register('GET','/api/config',async()=>({demo:config.demo??false,...(config.demo?{demoAccounts,demoPassword}:{}),aiEnabled:!!(config.ollamaModel||(config.aiKey&&config.aiModel)),cloudChatAvailable:!!(config.cloudChatEnabled&&config.aiKey&&config.aiModel),categories:[...ticketCategories,...protectedCategories],departments:(await db.query('SELECT * FROM departments ORDER BY id')).map(d=>({id:d.id,ar:d.name_ar,en:d.name_en})),priorities,model:s.model?{name:s.model.name,trainingSource:s.model.trainingSource,threshold:s.model.threshold}:null,version:2,build:'ollama-fast-3',ollamaEnabled:!!config.ollamaModel,appName:'JUST Smart Support 3'}));
+ register('GET','/api/config',async()=>({demo:config.demo??false,...(config.demo?{demoAccounts,demoPassword}:{}),aiEnabled:!!(config.ollamaModel||(config.aiKey&&config.aiModel)),cloudChatAvailable:!!(config.cloudChatEnabled&&config.aiKey&&config.aiModel),categories:[...ticketCategories,...protectedCategories],departments:(await db.query('SELECT * FROM departments ORDER BY id')).map(d=>({id:d.id,ar:d.name_ar,en:d.name_en})),priorities,model:s.model?{name:s.model.name,trainingSource:s.model.trainingSource,threshold:s.model.threshold}:null,version:2,build:'ollama-fast-incidents-4',ollamaEnabled:!!config.ollamaModel,appName:'JUST Smart Support 3'}));
  register('POST','/api/classify',async({user,data})=>{guard(user);return s.suggest(requireText(data.text,'Text',6000))});
  register('POST','/api/tickets',({user,data})=>s.create(user,data));
  register('GET','/api/tickets',async({user,req})=>{
@@ -64,6 +64,13 @@ export async function installGp2(ctx){
   const candidates=(await s.scoped(user)).filter(c=>c.id!==t.id&&!sensitive(c.category)&&!sensitive(c.department_id));
   return cosineMatches(t.title+' '+t.description,candidates.map(c=>({id:c.id,title:c.title,category:c.category,department_id:c.department_id,status:c.status,text:c.title+' '+c.description})),0.4).slice(0,10).map(({text,...hit})=>hit);
  });
+ register('GET','/api/incidents/suggestions',async({user})=>{
+  guard(user,['admin','staff']);
+  const linked=new Set((await db.query('SELECT ticket_id FROM incident_links')).map(t=>t.ticket_id));
+  const eligible=(await s.scoped(user)).filter(t=>t.status!=='closed'&&!linked.has(t.id)&&!sensitive(t.category)&&!sensitive(t.department_id));
+  const candidates=eligible.slice(0,200),groups=incidentSuggestions(candidates);
+  return {scanned:candidates.length,total:eligible.length,totalGroups:groups.length,groups:groups.slice(0,30)};
+ });
  register('GET','/api/incidents',async({user})=>{
   guard(user,['admin','staff']);const result=[];
   for(const incident of await db.query('SELECT * FROM incidents ORDER BY created_at DESC')){try{const {tickets}=await incidentTickets(user,incident.id);result.push({...incident,tickets:tickets.map(t=>({id:t.id,title:t.title,status:t.status}))})}catch(error){if(error.status!==404)throw error}}
@@ -75,6 +82,24 @@ export async function installGp2(ctx){
  });
  register('POST','/api/incidents/link',async({user,data})=>{
   guard(user,['admin','staff']);const ids=linkedIds(data);return s.mutate(async tx=>{const {incident}=await incidentTickets(user,data.incidentId,tx);if(incident.status==='resolved')throw new HttpError(409,'Incident is resolved');await link(tx,user,incident.id,ids);return {ok:true}});
+ });
+ register('POST','/api/incidents/reply',async({user,data})=>{
+  guard(user,['admin','staff']);
+  const message=requireText(data.message,'Message',4000);
+  if(data.resolve!==undefined&&typeof data.resolve!=='boolean')throw new HttpError(400,'Invalid resolve option');
+  return s.mutate(async tx=>{
+   const {incident,tickets}=await incidentTickets(user,data.incidentId,tx);
+   if(incident.status==='resolved')throw new HttpError(409,'Incident is resolved');
+   if(tickets.some(t=>sensitive(t.category)||sensitive(t.department_id)))throw new HttpError(400,'Protected tickets cannot receive a shared reply');
+   const active=tickets.filter(t=>t.status!=='closed');
+   if(!active.length)throw new HttpError(409,'No active linked tickets');
+   for(const t of active){
+    await s.replyToTicket(tx,user,t,message,{incidentId:incident.id});
+    if(data.resolve===true)await s.setStatus(tx,user,t,'closed','incident_resolved',{incidentId:incident.id});
+   }
+   if(data.resolve===true)await tx.query("UPDATE incidents SET status='resolved',resolved_at=? WHERE id=?",now(),incident.id);
+   return {sent:active.length,resolved:data.resolve===true};
+  });
  });
  register('POST','/api/incidents/resolve',async({user,data})=>{
   guard(user,['admin','staff']);return s.mutate(async tx=>{const {incident,tickets}=await incidentTickets(user,data.incidentId,tx);if(incident.status==='resolved')return {ok:true};for(const t of tickets)if(t.status!=='closed')await s.setStatus(tx,user,t,'closed','incident_resolved',{incidentId:incident.id});await tx.query("UPDATE incidents SET status='resolved',resolved_at=? WHERE id=?",now(),incident.id);return {ok:true}});

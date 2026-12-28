@@ -35,12 +35,72 @@ export function detectPriority(text,category='general'){
  return {priority:'medium',reason:'Standard support request / طلب دعم اعتيادي',humanRequired};
 }
 function similarityText(text){return normalizeText(text).replace(/e learning|learning platform|الايليرننغ|ايليرننغ|مودل|منصة التعلم/g,'moodle')}
+function similarityVectors(texts){
+ const corpus=texts.map(t=>characterCounts(t));
+ const df=new Map();for(const row of corpus)for(const key of row.keys())df.set(key,(df.get(key)||0)+1);
+ return corpus.map(row=>{let norm=0;const v=new Map();for(const [key,count] of row){const w=(1+Math.log(count))*(1+Math.log((corpus.length+1)/((df.get(key)||0)+1)));v.set(key,w);norm+=w*w}const length=Math.sqrt(norm)||1;for(const [key,w] of v)v.set(key,w/length);return v});
+}
+function cosineScore(a,b){
+ if(a.size>b.size)[a,b]=[b,a];
+ let score=0;for(const [key,w] of a)score+=w*(b.get(key)||0);return Math.min(1,score);
+}
 export function cosineMatches(question,documents,threshold=0.4){
  if(!documents.length)return [];
- const corpus=[question,...documents.map(d=>d.text)].map(t=>characterCounts(similarityText(t)));
- const df=new Map();for(const row of corpus)for(const key of row.keys())df.set(key,(df.get(key)||0)+1);
- const vectors=corpus.map(row=>{let norm=0;const v=new Map();for(const [key,count] of row){const w=(1+Math.log(count))*(1+Math.log((corpus.length+1)/((df.get(key)||0)+1)));v.set(key,w);norm+=w*w}const length=Math.sqrt(norm)||1;for(const [key,w] of v)v.set(key,w/length);return v});
- return documents.map((doc,index)=>{let score=0;for(const [key,w] of vectors[0])score+=w*(vectors[index+1].get(key)||0);return {...doc,score}}).filter(d=>d.score>=threshold).sort((a,b)=>b.score-a.score);
+ const vectors=similarityVectors([question,...documents.map(d=>d.text)].map(similarityText));
+ return documents.map((doc,index)=>({...doc,score:cosineScore(vectors[0],vectors[index+1])})).filter(d=>d.score>=threshold).sort((a,b)=>b.score-a.score);
+}
+// Normalize a few common equivalent support phrases; use the description alone
+// so a generic title such as "Support request — Registration" cannot form a group.
+function incidentText(text){
+ return similarityText(text).replace(/ة/g,'ه').replace(/(?:الشعبه|الشعب|الشعبات) (?:مسكره|مغلقه|مقفله|ممتلئه|فل)/g,'الشعبه مغلقه')
+  .replace(/(?:مش قادر|ما بقدر|ما قدرت|غير قادر)/g,'تعذر')
+  .replace(/(?:اسجل|اسجلها|تسجيل)/g,'تسجيل')
+  .replace(/(?:الباسورد|باسورد|كلمه السر|كلمه المرور)/g,'كلمه المرور')
+  .replace(/(?:مش شغال|ما بشتغل|مش راضي يفتح|ما بيفتح|غير متاح)/g,'تعطل')
+  .slice(0,1500);
+}
+// One vectorization per category and department, no model generation or repeated
+// per-query TF-IDF. Every pair in a suggestion must clear the threshold.
+export function incidentSuggestions(tickets,threshold=0.4){
+ const buckets=new Map(),groups=[];
+ for(const t of tickets){
+  const key=JSON.stringify([t.department_id,t.category]);
+  if(!buckets.has(key))buckets.set(key,[]);
+  buckets.get(key).push(t);
+ }
+ for(const rows of buckets.values()){
+  if(rows.length<2)continue;
+  const vectors=similarityVectors(rows.map(t=>incidentText(t.description)));
+  const scores=Array.from({length:rows.length},()=>new Float64Array(rows.length));
+  const pairs=[];
+  for(let a=0;a<rows.length;a++)for(let b=a+1;b<rows.length;b++){
+   const score=cosineScore(vectors[a],vectors[b]);scores[a][b]=scores[b][a]=score;
+   if(score>=threshold)pairs.push({a,b,score});
+  }
+  pairs.sort((a,b)=>b.score-a.score);
+  const used=new Set();
+  for(const {a,b} of pairs){
+   if(used.has(a)||used.has(b))continue;
+   const members=[a,b];
+   while(members.length<100){
+    let best=-1,quality=threshold;
+    for(let c=0;c<rows.length;c++){
+     if(used.has(c)||members.includes(c))continue;
+     const min=Math.min(...members.map(m=>scores[c][m]));
+     if(min>=quality){best=c;quality=min}
+    }
+    if(best===-1)break;
+    members.push(best);
+   }
+   for(const m of members)used.add(m);
+   const minScore=Math.min(...members.flatMap((a,i)=>members.slice(i+1).map(b=>scores[a][b])));
+   groups.push({department_id:rows[a].department_id,category:rows[a].category,minScore,tickets:members.map(m=>{
+    const {id,title,description,status}=rows[m];
+    return {id,title,description:description.slice(0,450),status,score:Math.min(...members.filter(p=>p!==m).map(p=>scores[m][p]))};
+   })});
+  }
+ }
+ return groups.sort((a,b)=>b.tickets.length-a.tickets.length||b.minScore-a.minScore);
 }
 export async function loadClassifier(path=new URL('../ml/artifacts/model.json',import.meta.url)){
  try {const m=JSON.parse(await readFile(path,'utf8'));if(m.schema!==1||m.classes.length!==8||!m.classes.every(c=>ticketCategories.includes(c))||m.weights.length!==8||!m.weights.every(w=>w.length===m.idf.length)||Object.keys(m.vocabulary).length!==m.idf.length)throw Error('Invalid classifier artifact');return m}catch{return null}

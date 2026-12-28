@@ -102,3 +102,9 @@ For the reported four-core i7-8650U, the default inference setting is two thread
 The default local model is now qwen2.5:1.5b with three inference threads, two-minute idle retention, no automatic warm-up and a 320-token assistant budget. The previous 3B model remains an optional explicit configuration. The original GitHub repository remains unchanged; this variant is published separately.
 
 All 101 automated tests passed. A mocked launcher/HTTP test with both model names installed verified that the launcher selected qwen2.5:1.5b, did not load a model proactively, and sent the first request with the configured defaults. Actual latency, Arabic answer quality and model behavior on the user's Windows machine remain unmeasured.
+
+## Automatic incident suggestions and shared replies — 28 December 2026
+
+The incident page now offers disjoint groups of recent active, unlinked non-protected tickets in the same category and department, using description-only TF-IDF/cosine and a small set of equivalent support phrases. Every pair in a group must meet the 0.4 score threshold. Groups are suggestions for staff review, not confirmed duplicate diagnoses; scan is limited to the most recent 200 eligible tickets and 30 groups. Staff can select tickets, create an incident, and explicitly send one shared reply to all active linked tickets; optional resolution closes and notifies them in one transaction.
+
+All 103 tests passed including the new similarity and authenticated HTTP integration tests for different students, authorization, closed/linked/protected exclusions, shared reply history, notifications and atomic closure. The local browser executable was unavailable, so interactive rendering in a real browser has not been verified.

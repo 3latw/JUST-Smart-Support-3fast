@@ -80,11 +80,12 @@ export async function createTicketService(ctx){
  };
  const status=(user,data)=>{ctx.guard(user,['admin','staff']);return mutate(async tx=>{const t=await get(user,data.ticketId,tx);if(!['open','in_progress','closed'].includes(data.status))throw new HttpError(400,'Invalid status');if(t.status!==data.status)await setStatus(tx,user,t,data.status);return {ok:true}})};
  const reopen=(user,data)=>{ctx.guard(user,['student']);return mutate(async tx=>{const t=await get(user,data.ticketId,tx);if(t.status!=='closed')throw new HttpError(409,'Ticket is not closed');await setStatus(tx,user,t,'open','reopened',{reason:requireText(data.reason,'Reopen reason',1000)});return {ok:true}})};
- const reply=(user,data)=>mutate(async tx=>{
-  const t=await get(user,data.ticketId,tx);if(t.status==='closed')throw new HttpError(409,'Ticket is closed');const message=requireText(data.message,'Message',4000),stamp=now();
+ const replyToTicket=async(tx,user,t,message,detail={})=>{
+  if(t.status==='closed')throw new HttpError(409,'Ticket is closed');const stamp=now();
   await tx.query('INSERT INTO replies VALUES (?,?,?,?,?)',id(),t.id,user.id,message,stamp);await tx.query('UPDATE tickets SET updated_at=? WHERE id=?',stamp,t.id);
   if(user.role!=='student')await tx.query('UPDATE ticket_meta SET first_response_at=? WHERE ticket_id=? AND first_response_at IS NULL',stamp,t.id);
-  await history(tx,t.id,user.id,'reply',{senderRole:user.role});await inform(tx,t,'New ticket reply / رد جديد على الطلب',user.id);return {ok:true};
- });
- return {model,category,priority,history,get,scoped,list,create,assign,setPriority,status,reopen,reply,setStatus,notify,inform,mutate,staffFor,deadlines,suggest};
+  await history(tx,t.id,user.id,'reply',{senderRole:user.role,...detail});await inform(tx,t,'New ticket reply / رد جديد على الطلب',user.id);return {ok:true};
+ };
+ const reply=(user,data)=>mutate(async tx=>replyToTicket(tx,user,await get(user,data.ticketId,tx),requireText(data.message,'Message',4000)));
+ return {model,category,priority,history,get,scoped,list,create,assign,setPriority,status,reopen,reply,replyToTicket,setStatus,notify,inform,mutate,staffFor,deadlines,suggest};
 }

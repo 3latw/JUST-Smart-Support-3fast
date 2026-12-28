@@ -52,9 +52,11 @@ Files: at most two PDF, PNG, JPEG or TXT attachments, maximum 3 MB decoded each.
 ## Similar requests and incidents
 
 - GET `/api/duplicates?ticketId=…`: staff/admin only; at most 10 authorized non-protected candidates above cosine threshold 0.4, with scores and limited metadata. No automatic linking.
+- GET `/api/incidents/suggestions`: staff/admin only. Compare the latest 200 active, unlinked, authorized non-protected descriptions within the same department and category; return up to 30 disjoint suggested groups, per-ticket minimum cosine scores, and scan counts. No automatic linking.
 - GET `/api/incidents`: only incidents whose entire membership is accessible.
 - POST `/api/incidents`: `title,ticketIds`; 1–100 unique accessible non-protected tickets. Membership is unique per ticket.
 - POST `/api/incidents/link`: `incidentId,ticketIds`; requires access to all existing and added members; resolved incidents reject new links.
+- POST `/api/incidents/reply`: `incidentId,message,resolve?`; staff/admin only, requires access to all linked tickets. One shared message is stored separately in each active ticket, with notification, response timing and history. If `resolve:true`, closes the tickets and resolves the incident in the same transaction. Closed members are skipped.
 - POST `/api/incidents/resolve`: `incidentId`; atomically closes active linked tickets and notifies their owners. Repeated resolution is idempotent. If a student later reopens a ticket, the incident remains a historical link and staff follow the new cycle.
 
 ## FAQ recommendations

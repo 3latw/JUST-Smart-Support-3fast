@@ -31,7 +31,9 @@ Generated from route registrations. Request/response and authorization contracts
 | GET | /api/incidents | [server/gp2.js](../server/gp2.js) |
 | POST | /api/incidents | [server/gp2.js](../server/gp2.js) |
 | POST | /api/incidents/link | [server/gp2.js](../server/gp2.js) |
+| POST | /api/incidents/reply | [server/gp2.js](../server/gp2.js) |
 | POST | /api/incidents/resolve | [server/gp2.js](../server/gp2.js) |
+| GET | /api/incidents/suggestions | [server/gp2.js](../server/gp2.js) |
 | POST | /api/login | [server/app.js](../server/app.js) |
 | POST | /api/logout | [server/app.js](../server/app.js) |
 | GET | /api/me | [server/app.js](../server/app.js) |

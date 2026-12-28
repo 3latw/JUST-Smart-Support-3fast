@@ -21,7 +21,7 @@ async function appStatus(){
  const response=await probe(appUrl+'api/config');
  if (!response)return 'offline';
  const info=response.ok?await response.json().catch(()=>null):null;
- if(info?.version===2 && info.appName==='JUST Smart Support 3')return info.build==='ollama-fast-3'?(info.ollamaEnabled?'ready':'ready-no-ollama'):'outdated';
+ if(info?.version===2 && info.appName==='JUST Smart Support 3')return info.build==='ollama-fast-incidents-4'?(info.ollamaEnabled?'ready':'ready-no-ollama'):'outdated';
  return 'occupied';
 }
 

@@ -118,12 +118,46 @@ export function createGp2Views(ui){
  }
 
  async function incidents(){
-  const rows=await api('/incidents'),tickets=await api('/tickets?limit=200'),status=el('div');
-  return panel(el('h2',{},tx('الحوادث المشتركة','Shared incidents')),p(tx('اربط الطلبات بعد مراجعتها؛ اقتراح التشابه لا يدمجها تلقائيًا.','Review requests before linking them. Similarity suggestions do not merge requests automatically.'),'muted'),
-   form([field(tx('عنوان الحادثة','Incident title'),'title','text',{required:true,maxlength:150}),el('fieldset',{},el('legend',{},tx('الطلبات المرتبطة','Related tickets')),tickets.filter(t=>!t.incident&&!['medical','mental_health'].includes(t.category)).map(t=>el('label',{class:'check-row'},el('input',{type:'checkbox',name:'ticketIds',value:t.id}),' ',t.title)))],tx('إنشاء حادثة','Create incident'),async(data,status,f)=>{await api('/incidents',{title:data.title,ticketIds:[...f.querySelectorAll('input[name=ticketIds]:checked')].map(n=>n.value)});await ui.refresh()}),
-   ...rows.map(i=>el('article',{class:'ticket'},el('h3',{},i.title),p(i.status==='resolved'?tx('محلولة','Resolved'):tx('قيد المتابعة','Active')),el('ul',{},i.tickets.map(t=>el('li',{},t.title+' · '+label(t.status)))),i.status!=='resolved'?el('div',{},
-    form([el('label',{},tx('إضافة طلب موجود','Link an existing request'),el('select',{name:'ticketId',required:true},tickets.filter(t=>!t.incident&&!['medical','mental_health'].includes(t.category)).map(t=>el('option',{value:t.id},t.title))))],tx('إضافة للحادثة','Link to incident'),async data=>{await api('/incidents/link',{incidentId:i.id,ticketIds:[data.ticketId]});await ui.refresh()}),
-    btn(tx('حل الحادثة وإشعار الطلاب','Resolve incident and notify students'),errorAction(status,async()=>{if(!confirm(tx('إغلاق كل الطلبات المرتبطة وإشعار الطلاب؟','Close every linked request and notify the students?')))return;await api('/incidents/resolve',{incidentId:i.id});await ui.refresh()}))):null)),status);
+  const [rows,tickets,suggested]=await Promise.all([api('/incidents'),api('/tickets?limit=200'),api('/incidents/suggestions')]),status=el('div');
+  const available=tickets.filter(t=>!t.incident&&!['medical','mental_health'].includes(t.category)&&!['medical','mental_health'].includes(t.department_id));
+  const groupCards=suggested.groups.map(group=>{
+   const memberFields=group.tickets.map(t=>el('label',{class:'incident-match-row'},
+    el('input',{type:'checkbox',name:'ticketIds',value:t.id,checked:true}),
+    el('div',{class:'incident-match-text'},el('strong',{},t.title),p(t.description),p(label(t.status),'muted')),
+    el('span',{class:'tag medium'},Math.round(t.score*100)+'%')));
+   return el('article',{class:'incident-suggestion'},
+    el('div',{class:'row'},el('h3',{class:'flex'},departmentLabel(group.department_id)+' · '+label(group.category)),el('span',{class:'tag medium'},group.tickets.length+' '+tx('طلبات','requests'))),
+    p(tx('أقل تشابه داخل المجموعة: ','Minimum similarity in group: ')+Math.round(group.minScore*100)+'%','muted'),
+    form([field(tx('عنوان الحادثة','Incident title'),'title','text',{required:true,maxlength:150,value:group.tickets[0].title}),
+     el('fieldset',{class:'incident-match-list'},el('legend',{},tx('راجع الطلبات وحدد المتشابه فعلاً','Review and select genuinely related requests')),memberFields)],
+     tx('ربط الطلبات المحددة','Link selected requests'),async(data,formStatus,f)=>{
+      const ticketIds=[...f.querySelectorAll('input[name=ticketIds]:checked')].map(n=>n.value);
+      if(ticketIds.length<2){message(formStatus,tx('اختر طلبين على الأقل.','Select at least two requests.'));return}
+      await api('/incidents',{title:data.title,ticketIds});await ui.refresh();
+     }));
+  });
+  const suggestionPanel=panel(el('div',{class:'row'},el('h3',{class:'flex'},tx('الطلبات المتشابهة تلقائياً','Automatically suggested groups')),btn(tx('تحديث الاقتراحات','Refresh suggestions'),()=>ui.refresh(),'secondary')),
+   p(tx('قارن النظام وصف '+suggested.scanned+' طلب مفتوح غير مرتبط ضمن صلاحياتك. التشابه تقديري ولا يعني أن سبب المشكلة واحد.','Compared '+suggested.scanned+' unlinked active requests within your access. Similarity is approximate, not proof of a shared cause.'),'muted'),
+   suggested.scanned<suggested.total?p(tx('يُفحص أحدث 200 طلب فقط من أصل '+suggested.total+'.','Scanning only the most recent 200 of '+suggested.total+' eligible requests.'),'notice'):null,
+   suggested.totalGroups>suggested.groups.length?p(tx('تظهر أول 30 مجموعة من أصل '+suggested.totalGroups+'.','Showing the first 30 of '+suggested.totalGroups+' groups.'),'muted'):null,
+   ...(groupCards.length?groupCards:[p(tx('لا توجد مجموعات متشابهة حالياً. قدّم طلبين بوصف متقارب ضمن نفس القسم والفئة للتجربة.','No matching groups yet. For a demo, submit two similar descriptions in the same department and category.'),'empty')]));
+  return panel(el('h2',{},tx('الحوادث المشتركة','Shared incidents')),suggestionPanel,
+   el('details',{},el('summary',{},tx('إنشاء حادثة يدوياً','Create an incident manually')),
+    form([field(tx('عنوان الحادثة','Incident title'),'title','text',{required:true,maxlength:150}),el('fieldset',{},el('legend',{},tx('الطلبات المرتبطة','Related tickets')),available.filter(t=>t.status!=='closed').map(t=>el('label',{class:'check-row'},el('input',{type:'checkbox',name:'ticketIds',value:t.id}),' ',t.title)))],
+     tx('إنشاء حادثة','Create incident'),async(data,status,f)=>{await api('/incidents',{title:data.title,ticketIds:[...f.querySelectorAll('input[name=ticketIds]:checked')].map(n=>n.value)});await ui.refresh()})),
+   el('h3',{},tx('الحوادث المسجلة','Existing incidents')),
+   ...(rows.length?rows.map(i=>el('article',{class:'ticket'},el('h3',{},i.title),p(i.status==='resolved'?tx('محلولة','Resolved'):tx('قيد المتابعة','Active')),el('ul',{},i.tickets.map(t=>el('li',{},t.title+' · '+label(t.status)))),i.status!=='resolved'?el('div',{},
+    i.tickets.some(t=>t.status!=='closed')?form([
+     field(tx('الرد المشترك لكل الطلبات المفتوحة','One shared reply for all active requests'),'message','textarea',{required:true,maxlength:4000}),
+     p(tx('اكتب ردّاً عاماً مناسباً لكل أصحاب الطلبات، دون معلومات خاصة بطالب معيّن.','Use a general reply suitable for all recipients, without any individual student’s private information.'),'muted'),
+     el('label',{class:'check-row'},el('input',{type:'checkbox',name:'resolve'}),' ',tx('إغلاق الحادثة وكل الطلبات بعد إرسال الرد','Resolve the incident and close every request after sending'))
+    ],tx('إرسال رد واحد للجميع','Send one reply to all'),async(data,formStatus,f)=>{
+     const resolve=f.elements.resolve.checked;
+     if(!confirm(resolve?tx('إرسال الرد لكل الطلبات المفتوحة وإغلاقها؟','Send the reply to every active request and close them?'):tx('إرسال نفس الرد لكل الطلبات المفتوحة ضمن الحادثة؟','Send the same reply to every active request in this incident?')))return;
+     await api('/incidents/reply',{incidentId:i.id,message:data.message,resolve});await ui.refresh();
+    }):null,
+    available.some(t=>t.status!=='closed')?form([el('label',{},tx('إضافة طلب موجود','Link an existing request'),el('select',{name:'ticketId',required:true},available.filter(t=>t.status!=='closed').map(t=>el('option',{value:t.id},t.title))))],tx('إضافة للحادثة','Link to incident'),async data=>{await api('/incidents/link',{incidentId:i.id,ticketIds:[data.ticketId]});await ui.refresh()}):null,
+    btn(tx('حل الحادثة وإشعار الطلاب','Resolve incident and notify students'),errorAction(status,async()=>{if(!confirm(tx('إغلاق كل الطلبات المرتبطة وإشعار الطلاب؟','Close every linked request and notify the students?')))return;await api('/incidents/resolve',{incidentId:i.id});await ui.refresh()}))):null)):[p(tx('لا توجد حوادث مسجلة بعد.','No incidents registered yet.'),'empty')]),status);
  }
  async function sla(){
   const policies=await api('/sla');return panel(el('h2',{},tx('مهل الاستجابة والتصعيد','Response and escalation deadlines')),p(tx('التذكير قبل انتهاء المهلة والتصعيد عند تجاوزها. تعديل السياسة يطبّق على الطلبات الجديدة ودورات إعادة الفتح وتغييرات الأولوية التالية.','Reminders precede deadlines; overdue requests escalate. Policy changes apply to new tickets, reopen cycles and subsequent priority changes.'),'muted'),...policies.map(policy=>panel(el('h3',{},label(policy.priority)),ui.user().role==='admin'?form([
