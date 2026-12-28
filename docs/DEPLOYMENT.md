@@ -1,10 +1,61 @@
 # Running, migration and deployment
 
-## Local evaluation
+## Local evaluation (Windows)
 
-Use Node.js 24+. `npm start` runs the app with local SQLite and synthetic demo accounts; no install, Python process, Ollama model or cloud key is needed. The trained classifier artifact is part of the checkout. On Windows, `Start-JUST.cmd` starts the server and opens the page. Optional local chat can use `OLLAMA_MODEL` or the launcher `--ollama` option; ticket classification does not depend on it.
+Follow the [step-by-step quick start](../README.md#download-and-run-on-windows-recommended).
 
-Default URL is http://127.0.0.1:3000. `HOST` and `PORT` can change the binding. Local SQLite data live in `data/support.sqlite`, excluded from Git.
+Requirements for the complete AI demonstration:
+
+- A compatible Windows computer; see the [official Ollama Windows requirements](https://docs.ollama.com/windows).
+- [Node.js 24.x LTS](https://nodejs.org/en/download) recommended (project minimum: Node.js 24).
+- [Ollama for Windows](https://ollama.com/download/windows) with a working local API and the installed model `qwen2.5:1.5b`. The exact Ollama application version need not match the developer's version; compatibility with the model and APIs is required. No exact minimum Ollama version has been established by this project.
+- Extract the [project ZIP](https://github.com/3latw/JUST-Smart-Support-3fast/archive/refs/heads/main.zip). Work inside the extracted folder.
+
+In a new CMD window verify the installations and pull the model once:
+
+```cmd
+node --version
+ollama --version
+ollama pull qwen2.5:1.5b
+ollama list
+```
+
+Double-click `Start-JUST.cmd` from the project folder (or run `Start-JUST.cmd` in CMD while in that folder). The launcher checks `/api/tags`, starts the local Ollama service if needed, and checks that the configured model exists. It does not automatically download a missing model. It opens the website at [http://127.0.0.1:3000/](http://127.0.0.1:3000/). No `.env` is needed for the default demo. No npm dependency installation, separate database server or Python process is required for local SQLite demo mode; the trained classifier artifact is included.
+
+### Verify local Ollama
+
+1. Check that `ollama list` includes `qwen2.5:1.5b`.
+2. Check that the launcher prints `Ollama is ready with qwen2.5:1.5b.` (service reachable and model installed).
+3. Optionally test the model directly using `ollama run qwen2.5:1.5b "Explain a pointer in C++ in two sentences."`
+4. Sign in as a demo student, ask the university assistant a programming question, and wait for the reply. Run `ollama ps` while generation is in progress or soon afterward to see whether the model is loaded and whether inference uses CPU or GPU. A loaded model is not proof that every assistant reply used Ollama; some verified answers are returned directly and model failures can trigger fallback.
+
+Use the [Ollama CLI reference](https://docs.ollama.com/cli) for command details.
+
+### Common issues
+
+| Symptom | What to do |
+| --- | --- |
+| `node` or `ollama` is not recognized | Install the missing program, then close and reopen CMD so it picks up the updated PATH. |
+| Model missing | Run `ollama pull qwen2.5:1.5b`, then restart the original app terminal. |
+| Cannot reach Ollama / timeout | Open Ollama from Start, or run `ollama serve` in a separate CMD if the service is not already running. Check `curl.exe http://127.0.0.1:11434/api/tags` and relaunch the website. If the launcher reports it is continuing without Ollama, the AI is disabled for that launch; the SVM and fallback remain available. |
+| Port 3000 occupied or older version running | Stop the earlier app using Ctrl+C in its own terminal, then run this version's launcher. |
+| `.env not found` or SQLite experimental warning | The default demo does not need an .env file; these messages alone are not startup failures. Check the listening message and the website. |
+| Slow AI response | The first query may load the model. CPU-only inference is slower than supported GPU inference. The default is the lightweight 1.5B model, three inference threads and a two-minute keep-alive; limiting threads further may reduce contention but increase latency. |
+| Browser shows Failed to fetch after stopping | The tab can retain the frontend after the backend shuts down. Close or refresh the tab, or restart the website. |
+
+### Manual startup and stopping
+
+For manual startup, first ensure the Ollama service is running if you want local AI. In CMD inside the extracted project folder run:
+
+```cmd
+npm start
+```
+
+This starts the web server but does not run the Windows launcher's Ollama readiness checks or open the browser automatically. To intentionally run without Ollama, use `set OLLAMA_MODEL=off` and then `npm start` in the same CMD session. For persistent local settings copy `.env.example` to `.env` and edit it; do not commit private configuration.
+
+To stop the website, press Ctrl+C in the app's original terminal. Run `ollama stop qwen2.5:1.5b` to unload the model from memory. Ollama can remain running in the background: quit its Windows tray application (or stop the separate `ollama serve` terminal if you started it yourself) if you want to stop the service as well.
+
+Default address: http://127.0.0.1:3000. Use `HOST` and `PORT` to adjust server binding when starting manually. Local SQLite data live in `data/support.sqlite`, excluded from Git. To upgrade an existing copy without losing accounts or tickets, stop the application and back up its entire `data` directory. Extract the new ZIP into a separate folder and copy that backed-up directory into it before starting. Keep the original backup private.
 
 ## Database migration
 

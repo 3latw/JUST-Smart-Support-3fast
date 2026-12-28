@@ -2,15 +2,69 @@
 
 JUST Smart Support GP2 is an independent student project for Jordan University of Science and Technology. It is not an official university service.
 
-## Run the application
+## Download and run on Windows (recommended)
 
-Install Node.js 24 or newer, then run:
+These steps are for a new computer, including a supervisor's or evaluator's computer. The local demo does not require a cloud account, API key, Python, a separate database server, or `npm install`.
 
-```sh
-npm start
+### 1. Download the project
+
+- [Download JUST-Smart-Support-3fast as a ZIP](https://github.com/3latw/JUST-Smart-Support-3fast/archive/refs/heads/main.zip) (or select **Code → Download ZIP** on GitHub).
+- Extract the ZIP into a normal folder. Open the extracted folder containing `Start-JUST.cmd`. Do not run it from inside the ZIP.
+
+### 2. Install Node.js
+
+- Download the Windows installer (.msi) from [the official Node.js website](https://nodejs.org/en/download). Choose Node.js **24.x LTS** (recommended); the project requires Node.js 24 or newer.
+- Run the installer with the default options. Open a new Command Prompt (CMD) and verify:
+
+```cmd
+node --version
 ```
 
-Open http://127.0.0.1:3000. On Windows you can also double-click `Start-JUST.cmd`. **SVM is unchanged. Ollama runs locally for richer assistant answers and automatic priority assessment.** Install Ollama and run `ollama pull qwen2.5:1.5b` before starting the app. If Ollama is unavailable, SVM and rule-based priority remain available. To disable Ollama set `OLLAMA_MODEL=off` in .env. Docker on Windows uses the host Ollama service; direct Windows startup is recommended. SQLite demo mode requires no npm package installation. The CPU-friendly default uses three inference threads, loads the local model only when requested, and unloads it after two minutes of inactivity (subject to Ollama's other sessions). Override in .env with OLLAMA_NUM_THREAD, OLLAMA_KEEP_ALIVE, and OLLAMA_WARMUP=true if desired. The smaller default instruction model trades some answer quality for faster CPU inference. Set OLLAMA_NUM_THREAD=2 for lower CPU contention or OLLAMA_MODEL=qwen2.5-coder:3b to use the previous model if installed. Fewer threads can reduce CPU contention but may increase reply latency. The assistant streams draft text while generating, then displays the final validated response with sources and routing; supported clients request NDJSON. The original JSON API and fallback remain available.
+### 3. Install Ollama and download the local AI model
+
+- Download and install [Ollama for Windows](https://ollama.com/download/windows). If it is already installed and compatible with the model and local API, you do not need to reinstall the same version as the developer.
+- Open Ollama from the Start menu if it is not already running. In a new CMD window run:
+
+```cmd
+ollama --version
+ollama pull qwen2.5:1.5b
+ollama list
+```
+
+Wait until the model download finishes successfully and check that `qwen2.5:1.5b` appears in the list. Internet access is needed for the initial downloads; the model runs locally afterward. The older `qwen2.5-coder:3b` model is not required. See the [model page](https://ollama.com/library/qwen2.5:1.5b) and [Windows installation guide](https://docs.ollama.com/windows).
+
+### 4. Start the website
+
+Double-click **`Start-JUST.cmd`**. The launcher checks Ollama, starts its local service if necessary, selects the installed 1.5B model, starts the application and opens the browser. It does not download missing models automatically.
+
+Expected terminal messages:
+
+```text
+Ollama is ready with qwen2.5:1.5b.
+JUST Smart Support listening on port 3000 (demo)
+Open http://127.0.0.1:3000/
+```
+
+Keep the terminal open and visit [http://127.0.0.1:3000/](http://127.0.0.1:3000/) if the browser does not open. Sign in with a demo account listed below and try the university assistant. The first AI response may take longer because the model is loaded on demand. If Ollama is unavailable, the website can still start using the SVM classifier, built-in answers and rule-based priority.
+
+### 5. Stop or troubleshoot
+
+Press **Ctrl+C** in the app's original terminal to stop the website. To release the AI model from memory, run `ollama stop qwen2.5:1.5b` in CMD; quit the Ollama tray application if you also want to stop its background service. Closing the browser alone does not stop the server.
+
+For troubleshooting, compatibility, a manual CLI start, and database backup/upgrade instructions, see [Running, migration and deployment](docs/DEPLOYMENT.md).
+
+### تعليمات سريعة بالعربي
+
+1. نزّل [ملف المشروع ZIP](https://github.com/3latw/JUST-Smart-Support-3fast/archive/refs/heads/main.zip) وفك الضغط.
+2. ثبّت [Node.js 24 LTS](https://nodejs.org/en/download) و[Ollama](https://ollama.com/download/windows) إذا مش مثبتين عندك.
+3. افتح CMD واكتب `ollama pull qwen2.5:1.5b` وانتظر اكتمال التنزيل. تأكد باستخدام `ollama list`.
+4. افتح مجلد المشروع واضغط مرتين على `Start-JUST.cmd`. افتح [الموقع المحلي](http://127.0.0.1:3000/) إذا ما فتح تلقائياً.
+5. ظهور `Ollama is ready with qwen2.5:1.5b.` يعني أن الخدمة والموديل جاهزان. لا يلزم نفس إصدار Ollama بالضبط إذا كان الإصدار متوافقاً، لكن الموديل مطلوب لردود الذكاء الاصطناعي.
+6. لإيقاف الموقع اضغط Ctrl+C في نافذة تشغيل المشروع، ولإيقاف الموديل اكتب `ollama stop qwen2.5:1.5b` في CMD.
+
+## Local AI configuration
+
+SVM and shared-incident matching are independent of Ollama. Ollama runs locally for richer assistant answers and automatic priority assessment. SQLite demo mode requires no npm package installation. The CPU-friendly default uses three inference threads, loads the model only on demand, and unloads it after two minutes of inactivity (subject to other Ollama sessions). Override in `.env` with `OLLAMA_NUM_THREAD`, `OLLAMA_KEEP_ALIVE` and `OLLAMA_WARMUP=true` if desired. The smaller default instruction model trades some answer quality for faster CPU inference. Set `OLLAMA_NUM_THREAD=2` for lower CPU contention (possibly slower generation), `OLLAMA_MODEL=off` to disable local AI, or `OLLAMA_MODEL=qwen2.5-coder:3b` to use the previous model if already installed. The assistant streams draft text while generating, then displays a final validated response with sources and routing; the original JSON API and fallback remain available. Windows direct startup is recommended over Docker for local Ollama.
 
 Demo accounts: `student@demo.test`, `admin@demo.test`, `medical@demo.test`, `counseling@demo.test`. Password: `DemoPass123!`. These accounts contain synthetic data; never use them for real deployment. Every default department has its own demo employee account under Demo accounts. Admins can also create independent accounts for additional employees and configure support departments through the UI.
 
