@@ -293,3 +293,5 @@ button.service-card:hover:not(:disabled) { background:var(--accent-soft); border
 
 /* Suggested incident groups */
 .incident-suggestion{padding:1rem;margin-block:1rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}.incident-match-list{max-height:25rem}.incident-match-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:.7rem;padding:.7rem .25rem;border-block-end:1px solid var(--line)}.incident-match-row:last-child{border-block-end:0}.incident-match-row input{margin-block-start:.25rem}.incident-match-row p{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere}.incident-match-text{min-width:0;overflow-wrap:anywhere}
+
+.incident-review-list{max-height:none}.incident-review-list .incident-match-row{padding:1rem .25rem}.incident-nearest{max-width:10rem;text-align:center}.incident-nearest p{font-size:.8rem}.incident-linked-list .incident-match-text p{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:560px){.incident-match-row{grid-template-columns:auto minmax(0,1fr)}.incident-nearest,.incident-match-row>.tag{grid-column:2;justify-self:start}}

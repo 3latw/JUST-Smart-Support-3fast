@@ -52,8 +52,8 @@ Files: at most two PDF, PNG, JPEG or TXT attachments, maximum 3 MB decoded each.
 ## Similar requests and incidents
 
 - GET `/api/duplicates?ticketId=…`: staff/admin only; at most 10 authorized non-protected candidates above cosine threshold 0.4, with scores and limited metadata. No automatic linking.
-- GET `/api/incidents/suggestions`: staff/admin only. Compare the latest 200 active, unlinked, authorized non-protected descriptions within the same department and category; return up to 30 disjoint suggested groups, per-ticket minimum cosine scores, and scan counts. No automatic linking.
-- GET `/api/incidents`: only incidents whose entire membership is accessible.
+- GET `/api/incidents/suggestions`: staff/admin only. Compare the latest 200 active, unlinked, authorized non-protected descriptions within the same department, even across categories. Return up to 30 disjoint suggested groups using character/concept similarity and specific shared issue signals (minimum heuristic score 0.25), scan counts, and all scanned tickets with full descriptions and closest-match scores for manual review. Scores are estimates, not probabilities. No automatic linking.
+- GET `/api/incidents`: only incidents whose entire membership is accessible; includes linked ticket descriptions and categories.
 - POST `/api/incidents`: `title,ticketIds`; 1–100 unique accessible non-protected tickets. Membership is unique per ticket.
 - POST `/api/incidents/link`: `incidentId,ticketIds`; requires access to all existing and added members; resolved incidents reject new links.
 - POST `/api/incidents/reply`: `incidentId,message,resolve?`; staff/admin only, requires access to all linked tickets. One shared message is stored separately in each active ticket, with notification, response timing and history. If `resolve:true`, closes the tickets and resolves the incident in the same transaction. Closed members are skipped.

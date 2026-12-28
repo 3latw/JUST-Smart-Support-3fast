@@ -118,16 +118,17 @@ export function createGp2Views(ui){
  }
 
  async function incidents(){
-  const [rows,tickets,suggested]=await Promise.all([api('/incidents'),api('/tickets?limit=200'),api('/incidents/suggestions')]),status=el('div');
-  const available=tickets.filter(t=>!t.incident&&!['medical','mental_health'].includes(t.category)&&!['medical','mental_health'].includes(t.department_id));
+  const [rows,suggested]=await Promise.all([api('/incidents'),api('/incidents/suggestions')]),status=el('div');
+  const available=suggested.tickets;
+  const ticketText=t=>el('div',{class:'incident-match-text'},el('strong',{},t.title+' · #'+t.id.slice(-6)),p(t.description),p(departmentLabel(t.department_id)+' · '+label(t.category)+' · '+label(t.status),'muted'));
   const groupCards=suggested.groups.map(group=>{
    const memberFields=group.tickets.map(t=>el('label',{class:'incident-match-row'},
-    el('input',{type:'checkbox',name:'ticketIds',value:t.id,checked:true}),
-    el('div',{class:'incident-match-text'},el('strong',{},t.title),p(t.description),p(label(t.status),'muted')),
+    el('input',{type:'checkbox',name:'ticketIds',value:t.id,checked:group.minScore>=0.4}),
+    ticketText(t),
     el('span',{class:'tag medium'},Math.round(t.score*100)+'%')));
    return el('article',{class:'incident-suggestion'},
-    el('div',{class:'row'},el('h3',{class:'flex'},departmentLabel(group.department_id)+' · '+label(group.category)),el('span',{class:'tag medium'},group.tickets.length+' '+tx('طلبات','requests'))),
-    p(tx('أقل تشابه داخل المجموعة: ','Minimum similarity in group: ')+Math.round(group.minScore*100)+'%','muted'),
+    el('div',{class:'row'},el('h3',{class:'flex'},departmentLabel(group.department_id)+' · '+group.categories.map(label).join(' / ')),el('span',{class:'tag medium'},group.tickets.length+' '+tx('طلبات','requests'))),
+    p((group.minScore<0.4?tx('تشابه محتمل — راجع وحدد الطلبات بنفسك. أقل تشابه: ','Possible match — review and select manually. Minimum similarity: '):tx('أقل تشابه داخل المجموعة: ','Minimum similarity in group: '))+Math.round(group.minScore*100)+'%',group.minScore<0.4?'notice':'muted'),
     form([field(tx('عنوان الحادثة','Incident title'),'title','text',{required:true,maxlength:150,value:group.tickets[0].title}),
      el('fieldset',{class:'incident-match-list'},el('legend',{},tx('راجع الطلبات وحدد المتشابه فعلاً','Review and select genuinely related requests')),memberFields)],
      tx('ربط الطلبات المحددة','Link selected requests'),async(data,formStatus,f)=>{
@@ -140,13 +141,21 @@ export function createGp2Views(ui){
    p(tx('قارن النظام وصف '+suggested.scanned+' طلب مفتوح غير مرتبط ضمن صلاحياتك. التشابه تقديري ولا يعني أن سبب المشكلة واحد.','Compared '+suggested.scanned+' unlinked active requests within your access. Similarity is approximate, not proof of a shared cause.'),'muted'),
    suggested.scanned<suggested.total?p(tx('يُفحص أحدث 200 طلب فقط من أصل '+suggested.total+'.','Scanning only the most recent 200 of '+suggested.total+' eligible requests.'),'notice'):null,
    suggested.totalGroups>suggested.groups.length?p(tx('تظهر أول 30 مجموعة من أصل '+suggested.totalGroups+'.','Showing the first 30 of '+suggested.totalGroups+' groups.'),'muted'):null,
-   ...(groupCards.length?groupCards:[p(tx('لا توجد مجموعات متشابهة حالياً. قدّم طلبين بوصف متقارب ضمن نفس القسم والفئة للتجربة.','No matching groups yet. For a demo, submit two similar descriptions in the same department and category.'),'empty')]));
+   ...(groupCards.length?groupCards:[p(tx('لم يكتشف النظام تشابهاً كافياً. يمكنك مراجعة نصوص الطلبات وتحديد المتشابه يدوياً أدناه.','No sufficiently similar groups detected. Review full ticket descriptions and select related requests below.'),'empty')]));
   return panel(el('h2',{},tx('الحوادث المشتركة','Shared incidents')),suggestionPanel,
-   el('details',{},el('summary',{},tx('إنشاء حادثة يدوياً','Create an incident manually')),
-    form([field(tx('عنوان الحادثة','Incident title'),'title','text',{required:true,maxlength:150}),el('fieldset',{},el('legend',{},tx('الطلبات المرتبطة','Related tickets')),available.filter(t=>t.status!=='closed').map(t=>el('label',{class:'check-row'},el('input',{type:'checkbox',name:'ticketIds',value:t.id}),' ',t.title)))],
-     tx('إنشاء حادثة','Create incident'),async(data,status,f)=>{await api('/incidents',{title:data.title,ticketIds:[...f.querySelectorAll('input[name=ticketIds]:checked')].map(n=>n.value)});await ui.refresh()})),
+   panel(el('h3',{},tx('مراجعة كل الطلبات المفتوحة غير المرتبطة','Review all unlinked active requests')+' · '+available.length),
+    p(tx('اقرأ الوصف الكامل وحدد الطلبات التي لها نفس المشكلة، حتى لو لم تظهر ضمن الاقتراحات.','Read the complete descriptions and select requests with the same problem, even if they were not suggested.'),'muted'),
+    available.length?form([field(tx('عنوان الحادثة','Incident title'),'title','text',{required:true,maxlength:150}),
+     el('fieldset',{class:'incident-review-list'},el('legend',{},tx('حدد الطلبات المشتركة','Select the related requests')),
+      available.map(t=>el('label',{class:'incident-match-row'},el('input',{type:'checkbox',name:'ticketIds',value:t.id}),ticketText(t),
+       t.nearest?el('div',{class:'incident-nearest'},el('span',{class:'tag medium'},Math.round(t.nearest.score*100)+'%'),p(tx('أقرب طلب: ','Closest request: ')+'#'+t.nearest.id.slice(-6),'muted')):null)))],
+     tx('ربط الطلبات المحددة بحادثة','Link selected requests as an incident'),async(data,formStatus,f)=>{
+      const ticketIds=[...f.querySelectorAll('input[name=ticketIds]:checked')].map(n=>n.value);
+      if(ticketIds.length<2){message(formStatus,tx('اختر طلبين على الأقل.','Select at least two requests.'));return}
+      await api('/incidents',{title:data.title,ticketIds});await ui.refresh();
+     }):p(tx('لا توجد طلبات مفتوحة غير مرتبطة.','No unlinked active requests.'),'empty')),
    el('h3',{},tx('الحوادث المسجلة','Existing incidents')),
-   ...(rows.length?rows.map(i=>el('article',{class:'ticket'},el('h3',{},i.title),p(i.status==='resolved'?tx('محلولة','Resolved'):tx('قيد المتابعة','Active')),el('ul',{},i.tickets.map(t=>el('li',{},t.title+' · '+label(t.status)))),i.status!=='resolved'?el('div',{},
+   ...(rows.length?rows.map(i=>el('article',{class:'ticket'},el('h3',{},i.title),p(i.status==='resolved'?tx('محلولة','Resolved'):tx('قيد المتابعة','Active')),el('div',{class:'incident-linked-list'},i.tickets.map(t=>el('details',{class:'list-item'},el('summary',{},t.title+' · #'+t.id.slice(-6)+' · '+label(t.status)),ticketText(t)))),i.status!=='resolved'?el('div',{},
     i.tickets.some(t=>t.status!=='closed')?form([
      field(tx('الرد المشترك لكل الطلبات المفتوحة','One shared reply for all active requests'),'message','textarea',{required:true,maxlength:4000}),
      p(tx('اكتب ردّاً عاماً مناسباً لكل أصحاب الطلبات، دون معلومات خاصة بطالب معيّن.','Use a general reply suitable for all recipients, without any individual student’s private information.'),'muted'),

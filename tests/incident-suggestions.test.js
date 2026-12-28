@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {incidentSuggestions} from '../server/intelligence.js';
+import {incidentSuggestions,incidentReview} from '../server/intelligence.js';
 import {createApp} from '../server/app.js';
 
 const descriptions=['مش قادر أسجل مادة بسبب الشعبة مسكرة','ما بقدر أسجل المادة لأن الشعبة مغلقة','بدي استفسر عن الرسوم وعدد الساعات'];
@@ -13,6 +13,19 @@ test('suggestions use approximate descriptions instead of generic titles and do 
  assert.deepEqual(groups[0].tickets.map(t=>t.id).sort(),['0','1']);
  assert.ok(groups[0].minScore>=0.4&&groups[0].minScore<=1);
  assert.ok(groups[0].tickets.every(t=>t.score>=0.4));
+});
+
+test('incident review catches three paraphrases across categories and returns full descriptions of unmatched requests',()=>{
+ const texts=[descriptions[0],descriptions[1],'كل الشعب فل ومش ملاقي سكشن مفتوح','مش قادر أدفع رسوم الجامعة ولا رابط الدفع بفتح'];
+ const rows=texts.map((description,i)=>({id:String(i),title,description,department_id:'registration',category:i===2?'academic':'registration',status:'open'}));
+ rows[3].description+=' '+('تفاصيل إضافية عن عملية الدفع. '.repeat(30));
+ const result=incidentReview(rows);
+ assert.equal(result.groups.length,1);
+ assert.deepEqual(result.groups[0].tickets.map(t=>t.id).sort(),['0','1','2']);
+ assert.equal(result.groups[0].categories.length,2);
+ assert.equal(result.tickets.length,4);
+ assert.equal(result.tickets.find(t=>t.id==='3').description,rows[3].description);
+ assert.ok(result.tickets.filter(t=>t.id!=='3').every(t=>t.nearest.score>=0.4));
 });
 
 test('incident groups and shared replies are scoped, exclude protected and closed requests, and resolve atomically',async t=>{
@@ -35,15 +48,19 @@ test('incident groups and shared replies are scoped, exclude protected and close
  const a=await create(student,descriptions[0]),b=await create(other,descriptions[1]),different=await create(student,descriptions[2]),closed=await create(student,descriptions[0]),protectedTicket=await create(student,'Private medical assistance', 'medical');
  assert.equal((await staff('/status',{ticketId:closed.id,status:'closed'})).status,200);
  assert.equal((await student('/incidents/suggestions')).status,403);
- assert.equal((await finance('/incidents/suggestions')).data.groups.length,0);
+ const financeReview=await finance('/incidents/suggestions');assert.equal(financeReview.data.groups.length,0);assert.equal(financeReview.data.tickets.length,0);
  const suggestions=await staff('/incidents/suggestions');
  assert.equal(suggestions.status,200);assert.equal(suggestions.data.groups.length,1);
  assert.deepEqual(suggestions.data.groups[0].tickets.map(t=>t.id).sort(),[a.id,b.id].sort());
+ assert.deepEqual(suggestions.data.tickets.map(t=>t.id).sort(),[a.id,b.id,different.id].sort());
+ assert.equal(suggestions.data.tickets.find(t=>t.id===different.id).description,descriptions[2]);
  const global=await admin('/incidents/suggestions');
+ assert.ok(!global.data.tickets.some(t=>[closed.id,protectedTicket.id].includes(t.id)));
  assert.ok(!global.data.groups.flatMap(g=>g.tickets).some(t=>[closed.id,protectedTicket.id,different.id].includes(t.id)));
  const incident=await staff('/incidents',{title:'مشكلة الشعبة المغلقة',ticketIds:[a.id,b.id]});assert.equal(incident.status,200);
  const incidentId=incident.data.id;
- assert.equal((await staff('/incidents/suggestions')).data.groups.length,0);
+ const remaining=await staff('/incidents/suggestions');assert.equal(remaining.data.groups.length,0);assert.deepEqual(remaining.data.tickets.map(t=>t.id),[different.id]);
+ const recorded=await staff('/incidents');assert.equal(recorded.data.find(i=>i.id===incidentId).tickets.find(t=>t.id===a.id).description,descriptions[0]);
  assert.equal((await finance('/incidents/reply',{incidentId,message:'Forbidden',resolve:true})).status,404);
  assert.equal((await student('/incidents/reply',{incidentId,message:'Forbidden',resolve:true})).status,403);
  assert.equal((await staff('/incidents/reply',{incidentId,message:'',resolve:true})).status,400);

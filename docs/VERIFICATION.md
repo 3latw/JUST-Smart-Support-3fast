@@ -108,3 +108,9 @@ All 101 automated tests passed. A mocked launcher/HTTP test with both model name
 The incident page now offers disjoint groups of recent active, unlinked non-protected tickets in the same category and department, using description-only TF-IDF/cosine and a small set of equivalent support phrases. Every pair in a group must meet the 0.4 score threshold. Groups are suggestions for staff review, not confirmed duplicate diagnoses; scan is limited to the most recent 200 eligible tickets and 30 groups. Staff can select tickets, create an incident, and explicitly send one shared reply to all active linked tickets; optional resolution closes and notifies them in one transaction.
 
 All 103 tests passed including the new similarity and authenticated HTTP integration tests for different students, authorization, closed/linked/protected exclusions, shared reply history, notifications and atomic closure. The local browser executable was unavailable, so interactive rendering in a real browser has not been verified.
+
+## Expanded incident review — 28 December 2026
+
+Incident suggestions now compare normalized descriptions in the same department across categories using character similarity, support concepts and specific service/symptom signals. The suggested-group threshold is 0.25 (heuristic, not probability); weaker groups require manual selection. The incident page also always shows full descriptions for all scanned eligible tickets, including unmatched requests, with nearest-match references, and exposes linked descriptions in recorded incidents. No automatic linking or additional Ollama calls are introduced.
+
+All 104 automated tests passed, including three differently phrased section-capacity requests across categories, unrelated payment requests, full-description visibility, access boundaries and shared replies. The user's actual three descriptions and live Windows browser rendering have not been verified.
