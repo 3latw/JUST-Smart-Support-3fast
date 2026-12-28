@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-qwen2.5:1.5b}"
+      OLLAMA_URL: http://host.docker.internal:11434
+      DEMO_MODE: "true"
+      SQLITE_FILE: /app/data/support.sqlite
+    volumes:
+      - support-data:/app/data
+volumes:
+  support-data:

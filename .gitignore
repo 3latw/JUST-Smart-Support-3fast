@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+data/
+coverage/
+*.log
+*.tgz
+!ml/data/
+ml/data/*
+!ml/data/synthetic.csv
+!ml/data/collection-template.csv
+ml/__pycache__/
+.venv/
+.cache/
+work/
