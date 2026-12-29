@@ -120,6 +120,9 @@ Use [DATABASE.md](DATABASE.md), [ER.md](ER.md), [API.md](API.md) and [API-invent
 
 ## Verification and limitations
 
+A separate [functional acceptance execution](acceptance/README.md) tested the actual UI in Chromium on five independent synthetic account sessions. All eight scenarios passed, including the multi-student incident and shared reply flow. The linked report includes actual observations, screenshots and a machine-readable record. The scripted timings and sample service rating are not human usability/satisfaction measurements; live Ollama and real email delivery were not tested in this run.
+
+
 See [VERIFICATION.md](VERIFICATION.md) for executed tests, browser observations and unexecuted environment checks. Tests include migration, permissions after transfer, protected routing, ownership, rollback, model parity, shared incidents, SLA restart behavior and research data review. The software is a runnable GP2 prototype. Institutional deployment approval, real data collection and external service credentials remain explicit team responsibilities.
 
 Public starter sources checked on 7 December 2026: [IT help](https://www.just.edu.jo/ar/Centers/cic/Pages/Help.aspx), [accounts and password services](https://www.just.edu.jo/ar/Centers/cic/Pages/category-services.aspx?CID=1), [official e-learning sign-in guide](https://elearn.just.edu.jo/help/elearning.pdf). Answers are summarized, retain source links and avoid hard-coded university dates or invented policy.

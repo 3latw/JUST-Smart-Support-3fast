@@ -1,0 +1,88 @@
+{
+  "method": "Automated functional acceptance through real Chromium browser; no human participants",
+  "synthetic_accounts": 5,
+  "observations": {
+    "browser": "158.0.8127.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "node": "v24.24.0",
+    "app_build": "ollama-fast-incidents-review-5",
+    "tested_commit": "5dc68763b652d35e25cbf262d9ec0798c4b3a331",
+    "local_ollama_enabled": false,
+    "model": "linear_svm",
+    "unrelated_ticket_id": "8b499c60-8e8b-4f7c-a3e5-b1d83012ce2f",
+    "incident_minimum_similarity": 0.52,
+    "admin_analytics": {
+      "total": 4,
+      "resolved": 2,
+      "unresolved": 2,
+      "duplicateTickets": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "UAT-01",
+      "scenario": "Student A: login, assistant and first ticket",
+      "status": "PASS",
+      "observed": "Incorrect password rejected; correct student ID accepted; RTL toggle and source-linked assistant reply; SVM registration ticket and attachment created.",
+      "automated_seconds": 2.848
+    },
+    {
+      "id": "UAT-02",
+      "scenario": "Student B: registration, ticket and ownership",
+      "status": "PASS",
+      "observed": "New account verified with demo code; own registration ticket visible; other student's ticket denied (HTTP 404).",
+      "automated_seconds": 2.591
+    },
+    {
+      "id": "UAT-03",
+      "scenario": "Student C: third paraphrase and unrelated issue",
+      "status": "PASS",
+      "observed": "Third independently verified account submitted a different wording of the registration issue and unrelated finance ticket; correctly assigned registration and finance.",
+      "automated_seconds": 4.661
+    },
+    {
+      "id": "UAT-04",
+      "scenario": "Registration staff: scope, group, reply and resolve",
+      "status": "PASS",
+      "observed": "Staff sees only 3 in-scope tickets; full descriptions grouped; unrelated finance ticket denied; linked all three and sent one shared reply with closure.",
+      "automated_seconds": 0.811
+    },
+    {
+      "id": "UAT-05",
+      "scenario": "Student follow-up: replies, closure, rating and reopening",
+      "status": "PASS",
+      "observed": "All three student accounts received the same reply and closure notifications; rating persisted and owner reopened one; unrelated finance request remained open.",
+      "automated_seconds": 0.93
+    },
+    {
+      "id": "UAT-06",
+      "scenario": "Admin review, responsive layout and session logout",
+      "status": "PASS",
+      "observed": "Admin sees all four tickets; dashboard counts match actual state; responsive student view fits 390 px; logout invalidates access; no uncaught browser page errors.",
+      "automated_seconds": 0.646
+    },
+    {
+      "id": "UAT-07",
+      "scenario": "Student and staff: appointment approval",
+      "status": "PASS",
+      "observed": "Student requested an appointment; the assigned Registration staff approved it; student UI and API showed approved status.",
+      "automated_seconds": 0.298
+    },
+    {
+      "id": "UAT-08",
+      "scenario": "Research contribution, review and CSV export",
+      "status": "PASS",
+      "observed": "Synthetic example submitted with explicit consent; admin reviewed, approved, assigned scenario group and downloaded CSV. No real student data collected.",
+      "automated_seconds": 0.482
+    }
+  ],
+  "browser_page_errors": [],
+  "passed": 8,
+  "failed": 0,
+  "limitations": [
+    "No real human usability study or satisfaction measurement.",
+    "Local Ollama disabled; assistant tested with built-in sources and fallback.",
+    "Demo verification only; no real email delivery.",
+    "Automation durations are not measured human completion times."
+  ]
+}

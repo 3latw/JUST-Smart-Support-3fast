@@ -102,6 +102,10 @@ The committed corpus is **960 synthetic bilingual examples, zero actual student 
 
 The three classifier training runs are tracked with MLflow; the selected Linear SVM is deployed in the Node.js runtime. The [verified run IDs and metrics](ml/evidence/mlflow-runs.json) and [original MLflow snapshot](ml/evidence/mlflow-snapshot.zip) are included. To view them, install the training dependencies, run `python ml/restore_evidence.py`, and start the MLflow UI as described in [MLflow tracking and reproducibility instructions](ml/README.md#mlflow-tracking-and-submission-evidence). The normal website does not require Python or an MLflow server.
 
+## Functional acceptance evidence
+
+[Eight real-browser functional acceptance scenarios](docs/acceptance/README.md) passed with five independent synthetic account sessions. The evidence includes actual screenshots, measured automation durations and reproduction instructions. These are automated functional checks, not human usability study results.
+
 ## Documentation
 
 - [GP2 implementation report and supervisor requirement mapping](docs/GP2-REPORT.md)
