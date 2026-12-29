@@ -102,6 +102,18 @@ The dashboard filters by date, department, category, priority, status and query,
 | Dashboard | Scoped charts, timing/satisfaction/overdue/duplicate/solution metrics and trends | Field data to interpret service performance |
 | Report consistency | Source-generated dictionary, ER and route inventory with drift checks; explicit API contracts | Original GP1 report files to reconcile wording and figures |
 
+## MLflow tracking (GP2 Report Section 4.4 / Appendix B)
+
+MLflow 3.19.0 records each of the three classifier training runs, including TF-IDF and classifier parameters, dataset provenance, split sizes, metrics, full classification reports/confusion matrices and the fitted scikit-learn pipelines. All three restored models reproduced held-out predictions. The selected Linear SVM (validation Macro-F1 0.9011; held-out accuracy 0.8906 and Macro-F1 0.8883) is deployed as the exact portable model artifact logged in the selected run.
+
+| Classifier | Actual baseline run ID | Role |
+|---|---|---|
+| Multinomial NB | `9ec9920ea3364862a806f8d40eff3b98` | Comparison |
+| Logistic regression | `32ce0915a23341bdad1269bf48f157a0` | Comparison |
+| Linear SVM | `6d44d801a21741009d4c60f4e2520599` | Selected deployed model |
+
+The [run index](../ml/evidence/mlflow-runs.json), [complete archived tracking store](../ml/evidence/mlflow-snapshot.zip) and [restore/reproduction instructions](../ml/README.md#mlflow-tracking-and-submission-evidence) provide evidence. Results are from 960 synthetic examples only; they do not establish real student accuracy. MLflow runs offline during training; the deployed app uses the portable model and does not require a tracking service.
+
 ## Database and API alignment
 
 Use [DATABASE.md](DATABASE.md), [ER.md](ER.md), [API.md](API.md) and [API-inventory.md](API-inventory.md) as the implementation-aligned references. They distinguish actual foreign keys from application-validated legacy fields. `npm run check` detects schema/inventory drift. The GP1 report, ER diagram and API document referred to by the supervisor were not supplied, so this report does not claim to have edited them.

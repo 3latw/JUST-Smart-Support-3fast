@@ -1,0 +1,56 @@
+{
+  "experiment": "JUST Smart Support - ticket classification",
+  "experiment_id": "1",
+  "batch_id": "270d2375f45a4c36bffa5c5dc3b1be0e",
+  "mlflow_version": "3.19.0",
+  "sklearn_version": "1.9.1",
+  "records": 960,
+  "sources": {
+    "synthetic": 960
+  },
+  "input_sha256": {
+    "synthetic.csv": "5b7e31e3196ea4dfb680c44f0d7d98f7efd5b81739a447556297cffc2753216f"
+  },
+  "selection_metric": "validation macro F1",
+  "selected_model": "linear_svm",
+  "selected_run_id": "6d44d801a21741009d4c60f4e2520599",
+  "portable_model_sha256": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543",
+  "runs": [
+    {
+      "classifier": "naive_bayes",
+      "run_id": "9ec9920ea3364862a806f8d40eff3b98",
+      "model_uri": "models:/m-2018aa432ba04981a646266d7c7c2395",
+      "status": "FINISHED",
+      "selected": false,
+      "validation_accuracy": 0.8385416666666666,
+      "validation_macro_f1": 0.8392143985113457,
+      "test_accuracy": 0.8802083333333334,
+      "test_macro_f1": 0.8772785601904042
+    },
+    {
+      "classifier": "logistic_regression",
+      "run_id": "32ce0915a23341bdad1269bf48f157a0",
+      "model_uri": "models:/m-850b5e3eeb204d3dbdd006b57955a8a9",
+      "status": "FINISHED",
+      "selected": false,
+      "validation_accuracy": 0.8802083333333334,
+      "validation_macro_f1": 0.8798937919904667,
+      "test_accuracy": 0.890625,
+      "test_macro_f1": 0.888218954248366
+    },
+    {
+      "classifier": "linear_svm",
+      "run_id": "6d44d801a21741009d4c60f4e2520599",
+      "model_uri": "models:/m-017074f2cc034cf8b64a6f450a308288",
+      "status": "FINISHED",
+      "selected": true,
+      "validation_accuracy": 0.9010416666666666,
+      "validation_macro_f1": 0.9011129174585373,
+      "test_accuracy": 0.890625,
+      "test_macro_f1": 0.8882698592257415
+    }
+  ],
+  "limitation": "Synthetic development benchmark is not evidence of real student generalization. Collect consented anonymous student examples and run independent evaluation.",
+  "existing_portable_model_sha256": "ad813322d7d1222b443aef7974b35f7c1b0ba1bc36d946d977f6248ae232bba8",
+  "existing_portable_model_exact_match": false
+}

@@ -55,8 +55,27 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r ml/requirements.txt
       - run: python -m unittest discover -s ml -p test_pipeline.py
+      - name: Verify the published MLflow baseline and shipped model
+        run: |
+          python ml/restore_evidence.py
+          python ml/verify_tracking.py --index ml/evidence/mlflow-runs.json --tracking-dir ml/tracking-baseline
       - run: python ml/train.py
+      - run: python ml/verify_tracking.py
       - run: node --test tests/gp2.test.js
+      - name: Upload actual MLflow run evidence (synthetic corpus only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlflow-tfidf-classifier-runs
+          path: |
+            ml/tracking/
+            ml/artifacts/mlflow-runs.json
+            ml/artifacts/evaluation.json
+            ml/artifacts/comparison.md
+            ml/artifacts/model.json
+            ml/artifacts/parity-fixtures.json
+            ml/artifacts/split-manifest.json
+          retention-days: 90
+          if-no-files-found: error
 
   docker:
     runs-on: ubuntu-latest

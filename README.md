@@ -98,6 +98,10 @@ Local automated verification and browser observations are recorded in [VERIFICAT
 
 The committed corpus is **960 synthetic bilingual examples, zero actual student records**. SVM was selected using validation Macro-F1; held-out synthetic accuracy is 0.8906 and Macro-F1 is 0.8883. These are measured development results, not a claim of real student performance. [Dataset collection and experiment instructions](ml/README.md) explain how to collect and evaluate actual contributions.
 
+## MLflow (GP2 machine learning evidence)
+
+The three classifier training runs are tracked with MLflow; the selected Linear SVM is deployed in the Node.js runtime. The [verified run IDs and metrics](ml/evidence/mlflow-runs.json) and [original MLflow snapshot](ml/evidence/mlflow-snapshot.zip) are included. To view them, install the training dependencies, run `python ml/restore_evidence.py`, and start the MLflow UI as described in [MLflow tracking and reproducibility instructions](ml/README.md#mlflow-tracking-and-submission-evidence). The normal website does not require Python or an MLflow server.
+
 ## Documentation
 
 - [GP2 implementation report and supervisor requirement mapping](docs/GP2-REPORT.md)

@@ -7,10 +7,13 @@ import math
 import random
 import re
 import unicodedata
+import uuid
 from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
 import sklearn
+import mlflow
+from tracking import configure, DEFAULT_TRACKING_DIR, log_candidate, finish_batch
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import MultinomialNB
@@ -84,6 +87,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--data', nargs='+', default=[str(ROOT / 'data' / 'synthetic.csv')])
     parser.add_argument('--output', default=str(ROOT / 'artifacts'))
+    parser.add_argument('--tracking-dir', default=str(DEFAULT_TRACKING_DIR),
+                        help='Local MLflow SQLite database and model artifacts (private, ignored by Git)')
     args = parser.parse_args()
     rows = read_dataset(args.data)
     split = split_rows(rows)
@@ -94,11 +99,25 @@ def main():
     x_valid = vectorizer.transform(texts[split['validation']])
     x_test = vectorizer.transform(texts[split['test']])
     models = {'naive_bayes': MultinomialNB(alpha=.5), 'logistic_regression': LogisticRegression(C=4, max_iter=2000, random_state=42), 'linear_svm': LinearSVC(C=1, random_state=42)}
-    results = {}
+    source_counts = dict(Counter(r['source'] for r in rows))
+    hashes = {str(Path(p).name): hashlib.sha256(Path(p).read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in args.data}
+    experiment_id = configure(args.tracking_dir)
+    batch_id = uuid.uuid4().hex
+    meta = {
+        'seed': 42, 'records': len(rows), 'sources': json.dumps(source_counts, sort_keys=True),
+        'dataset_sha256': json.dumps(hashes, sort_keys=True),
+        'split_strategy': 'stratified scenario groups 60/20/20',
+        'features': x_train.shape[1],
+        **{f'{key}_records': len(v) for key, v in split.items()},
+    }
+    results, runs = {}, {}
     for name, classifier in models.items():
-        classifier.fit(x_train, y[split['train']])
-        labels = classifier.classes_.tolist()
-        results[name] = {'validation': evaluate(y[split['validation']], classifier.predict(x_valid), labels), 'test': evaluate(y[split['test']], classifier.predict(x_test), labels)}
+        with mlflow.start_run(run_name=name, tags={'training_batch': batch_id, 'classifier': name}) as run:
+            classifier.fit(x_train, y[split['train']])
+            labels = classifier.classes_.tolist()
+            results[name] = {'validation': evaluate(y[split['validation']], classifier.predict(x_valid), labels), 'test': evaluate(y[split['test']], classifier.predict(x_test), labels)}
+            model_uri = log_candidate(classifier, vectorizer, results[name], texts[split['test']], y[split['test']], meta)
+            runs[name] = {'run_id': run.info.run_id, 'model_uri': model_uri}
     # Model selection uses validation only; test results do not influence selection.
     name = max(models, key=lambda k: (results[k]['validation']['macro_f1'], k))
     selected = models[name]
@@ -114,13 +133,12 @@ def main():
     threshold = max(eligible, key=lambda r: (r['coverage'], -r['threshold']))['threshold'] if eligible else .99
     weights = selected.feature_log_prob_ if isinstance(selected, MultinomialNB) else selected.coef_
     bias = selected.class_log_prior_ if isinstance(selected, MultinomialNB) else selected.intercept_
-    source_counts = dict(Counter(r['source'] for r in rows))
     provenance = 'synthetic-only-development' if source_counts.get('synthetic', 0) == len(rows) else 'mixed-provenance-see-evaluation'
     export = {'schema': 1, 'name': name, 'trainingSource': provenance, 'classes': selected.classes_.tolist(), 'vocabulary': {k: int(v) for k, v in vectorizer.vocabulary_.items()}, 'idf': vectorizer.idf_.tolist(), 'weights': weights.tolist(), 'bias': bias.tolist(), 'threshold': threshold, 'confidenceDefinition': '1-exp(-top_score_margin), not calibrated probability'}
     output = Path(args.output); output.mkdir(parents=True, exist_ok=True)
     (output / 'model.json').write_text(json.dumps(export, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     manifests = {key: [rows[i]['id'] for i in indexes] for key, indexes in split.items()}
-    report = {'selected_model': name, 'selection_metric': 'validation macro F1', 'seed': 42, 'sklearn_version': sklearn.__version__, 'records': len(rows), 'sources': source_counts, 'by_category': dict(Counter(r['category'] for r in rows)), 'by_language': dict(Counter(r['language'] for r in rows)), 'split_sizes': {k: len(v) for k,v in split.items()}, 'split_groups': {k: sorted(set(rows[i]['group_id'] for i in v)) for k,v in split.items()}, 'input_sha256': {str(Path(p).name): hashlib.sha256(Path(p).read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in args.data}, 'hash_normalization': 'UTF-8 bytes with CRLF normalized to LF', 'confidence_selection': thresholds, 'threshold': threshold, 'results': results, 'limitation': 'Synthetic development benchmark is not evidence of real student generalization. Collect consented anonymous student examples and run independent evaluation.'}
+    report = {'selected_model': name, 'selection_metric': 'validation macro F1', 'seed': 42, 'sklearn_version': sklearn.__version__, 'records': len(rows), 'sources': source_counts, 'by_category': dict(Counter(r['category'] for r in rows)), 'by_language': dict(Counter(r['language'] for r in rows)), 'split_sizes': {k: len(v) for k,v in split.items()}, 'split_groups': {k: sorted(set(rows[i]['group_id'] for i in v)) for k,v in split.items()}, 'input_sha256': hashes, 'hash_normalization': 'UTF-8 bytes with CRLF normalized to LF', 'confidence_selection': thresholds, 'threshold': threshold, 'results': results, 'limitation': 'Synthetic development benchmark is not evidence of real student generalization. Collect consented anonymous student examples and run independent evaluation.'}
     (output / 'evaluation.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     (output / 'split-manifest.json').write_text(json.dumps(manifests, indent=2), encoding='utf-8')
     fixtures = []
@@ -134,6 +152,8 @@ def main():
         lines.append(f"| {key} | {result['validation']['accuracy']:.4f} | {result['validation']['macro_f1']:.4f} | {result['test']['accuracy']:.4f} | {result['test']['macro_f1']:.4f} |")
     lines += ['', 'Full per-class precision, recall, F1, confusion matrices, validation threshold selection and split metadata: `evaluation.json`.', '', 'TF-IDF is fit on training only. No scenario group, translation or variant crosses split boundaries. No model is refit after the final test evaluation.']
     (output / 'comparison.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
+    finish_batch(output, experiment_id, batch_id, runs, name, threshold, report,
+                 shipped_model=ROOT / 'artifacts' / 'model.json' if output.resolve() != (ROOT / 'artifacts').resolve() else None)
     print(f'Trained {len(models)} models. Selected {name}; held-out Macro-F1 {results[name]["test"]["macro_f1"]:.4f}; source: {provenance}')
 
 if __name__ == '__main__':

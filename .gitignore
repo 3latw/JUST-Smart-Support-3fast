@@ -14,3 +14,7 @@ ml/__pycache__/
 .venv/
 .cache/
 work/
+# MLflow local database/model artifacts (may contain private training information).
+ml/tracking/
+ml/artifacts/mlflow-runs.json
+ml/tracking-baseline/
