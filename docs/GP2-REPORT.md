@@ -51,7 +51,7 @@ Source ownership:
 
 The committed development corpus contains 960 **synthetic** records: 120 per general category, 480 Arabic and 480 English. It is generated from 160 bilingual scenario groups, each with related wording variants. The eight categories are registration, academic, technical, financial, scheduling, student affairs, facilities/services and general inquiries. Every row contains description, category, priority, department and language, plus provenance, permission and group ID.
 
-**Actual student records in the committed corpus: zero.** The app provides a voluntary student contribution form and an admin review/export process. Real contributions are not silently harvested from tickets and are not automatically published. A later field study must report actual respondent counts, permissions, annotation agreement and an independent student evaluation.
+**Original model training corpus:** 960 synthetic examples. **Additional student-origin evaluation:** 60 de-identified Arabic examples, with source and permission confirmed by the team; individual consent records and respondent count were not independently verified. See [field evaluation](STUDENT-FIELD-EVALUATION.md). The app provides a voluntary student contribution form and an admin review/export process. Real contributions are not silently harvested from tickets and are not automatically published. A later field study must report actual respondent counts, permissions, annotation agreement and an independent student evaluation.
 
 Preprocessing uses Unicode NFKC, Arabic diacritic and tatweel removal, Alef/Ya normalization, lowercase conversion and punctuation/whitespace normalization. Character 3–5 gram TF-IDF supports dialect spelling variation and both languages without depending on a particular Arabic tokenizer. Sublinear TF and L2 normalization are applied; vocabulary is limited to 12,000 features.
 
@@ -93,7 +93,7 @@ The dashboard filters by date, department, category, priority, status and query,
 |---|---|---|
 | Existing system improvements | Independent departments, scoped staff, reassignment, event history, attachments, notifications, reopening, bilingual UI and filters | Actual authorized university teams and operating policy |
 | Dataset collection | 960 labeled synthetic examples, collection UI, consent/provenance columns, admin review/export | Voluntary real student contributions and supervisor-agreed protocol |
-| Automatic classification | TF-IDF NB/LR/SVM experiment, real metrics and integrated selected model | Independent real student evaluation |
+| Automatic classification | TF-IDF NB/LR/SVM experiment, real metrics and integrated selected model; 60-case field evaluation and mixed training | Additional independent student examples and improved classifier generalization |
 | Priority detection | Four levels, urgency/deadline/exam rules, audited staff adjustment | Approved priority/SLA operating policy |
 | Routing | Mapping rules, uncertainty review, automatic academic routing | Final department names and staffed ownership |
 | Duplicate detection | TF-IDF/cosine, reviewable candidates, incidents and notifications | Validate thresholds on real examples |
@@ -143,7 +143,7 @@ These results are preliminary, self-reported usability feedback relayed by the p
 
 ### Other verification and limitations
 
-See [VERIFICATION.md](VERIFICATION.md) for executed tests, browser observations and unexecuted environment checks. Tests include migration, permissions after transfer, protected routing, ownership, rollback, model parity, shared incidents, SLA restart behavior and research data review. The software is a runnable GP2 prototype. Institutional deployment approval, real data collection and external service credentials remain explicit team responsibilities.
+See [VERIFICATION.md](VERIFICATION.md) for executed tests, browser observations and unexecuted environment checks. Tests include migration, permissions after transfer, protected routing, ownership, rollback, model parity, shared incidents, SLA restart behavior and research data review. The software is a runnable GP2 prototype. Institutional deployment approval, further real data collection and the decision on external email remain team responsibilities.
 
 Public starter sources checked on 7 December 2026: [IT help](https://www.just.edu.jo/ar/Centers/cic/Pages/Help.aspx), [accounts and password services](https://www.just.edu.jo/ar/Centers/cic/Pages/category-services.aspx?CID=1), [official e-learning sign-in guide](https://elearn.just.edu.jo/help/elearning.pdf). Answers are summarized, retain source links and avoid hard-coded university dates or invented policy.
 
@@ -155,4 +155,10 @@ The REST API checklist is now implemented: GET (retrieval), POST (creation), PUT
 
 In a separate local load experiment, 1, 10, 25 and 50 concurrent synthetic authenticated users issued 1,440 HTTP requests with no failures. The 50-user profile completed 800 requests, with p95 latency 178.45 ms and measured throughput 515.18 requests/s. These measured results satisfy the stated local test criterion of p95 at most 2 seconds and zero errors, but latency increased with concurrency. Production scalability, Ollama inference speed and real email delivery are not established. See [load results](load-results.json).
 
-The complete local Node.js suite passed all 107 tests, with no failures or skips. The Python/MLflow evidence and earlier browser acceptance results remain separate evidence; the final revision is revalidated in the repository CI. Human feedback and experiments remain reported separately without invented user observations.
+The complete local Node.js suite subsequently passed all 108 tests, with no failures or skips. The Python/MLflow evidence and earlier browser acceptance results remain separate evidence; the final revision is revalidated in the repository CI. Human feedback and experiments remain reported separately without invented user observations.
+
+## Additional evidence — 31 December 2026
+
+[Actual student-origin field evaluation and mixed MLflow training](STUDENT-FIELD-EVALUATION.md): 60 new Arabic examples (team-reported source/permission), 960 synthetic original records, 1,020 combined experimental records. The frozen deployed SVM achieved 48.33% category accuracy (29/60). Mixed candidate selected SVM achieved 90.48% on the combined 189-record holdout, but just 40% (6/15) on its student-origin subset compared with 33.33% (5/15) for the original model on that same subset. The deployed artifact remains unchanged. No population-level accuracy is claimed.
+
+[Actual Ollama verification and 108 automated tests](VERIFICATION.md#actual-ollama-test-and-launcher-fix--31-december-2026); [public project board](https://github.com/users/3latw/projects/1). The team opted not to configure external email in the demonstration; supervisor approval of this scope change has not been confirmed.

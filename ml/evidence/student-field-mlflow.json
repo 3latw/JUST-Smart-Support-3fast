@@ -1,0 +1,29 @@
+{
+  "run_id": "9c99a669301e426cac090fe85c525161",
+  "experiment_id": "1",
+  "status": "FINISHED",
+  "mlflow_version": "3.19.0",
+  "run_type": "evaluation-only",
+  "baseline_training_run": "6d44d801a21741009d4c60f4e2520599",
+  "params": {
+    "records": "60",
+    "language": "ar",
+    "model": "linear_svm",
+    "training_source": "synthetic-only-development",
+    "model_sha256": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543",
+    "dataset_sha256": "f31593bd93346419b074569e47d82476c34cdb9bad49fd3b479eb084c34581fa",
+    "node": "v24.24.0",
+    "reference_label_review": "single mapping review; no independent adjudication",
+    "priority_source": "rules only"
+  },
+  "metrics": {
+    "category_accuracy": 0.48333333333333334,
+    "category_macro_f1_supported": 0.47361269334953543,
+    "priority_label_agreement": 0.38333333333333336,
+    "routing_coverage": 0.8333333333333334,
+    "accepted_category_accuracy": 0.54,
+    "manual_review_count": 10.0,
+    "category_correct": 29.0
+  },
+  "artifact": "evaluation/student-field-results.json"
+}

@@ -1,0 +1,58 @@
+{
+  "experiment": "JUST Smart Support - ticket classification",
+  "experiment_id": "1",
+  "batch_id": "8e2625b7bcac4ed18c8d8c7f4e79c972",
+  "mlflow_version": "3.19.0",
+  "sklearn_version": "1.9.1",
+  "records": 1020,
+  "sources": {
+    "synthetic": 960,
+    "student": 60
+  },
+  "input_sha256": {
+    "synthetic.csv": "5b7e31e3196ea4dfb680c44f0d7d98f7efd5b81739a447556297cffc2753216f",
+    "field-evaluation.csv": "e7179d7b98ddd8fa298f4a4ba41e6f03ee3d3630acd39146abb990532d71b969"
+  },
+  "selection_metric": "validation macro F1",
+  "selected_model": "linear_svm",
+  "selected_run_id": "e823e3dda330491e89447bc7b5841a85",
+  "portable_model_sha256": "b2947c7ae549d0e6fd7e707665e0ad3a4b7246d1d746f07b01b308ee654408e3",
+  "runs": [
+    {
+      "classifier": "naive_bayes",
+      "run_id": "5215dc19337345c48e329e9700b9564b",
+      "model_uri": "models:/m-b8b4de12285c4ad9b412b5e4c1996c57",
+      "status": "FINISHED",
+      "selected": false,
+      "validation_accuracy": 0.8584474885844748,
+      "validation_macro_f1": 0.8472642793475167,
+      "test_accuracy": 0.8571428571428571,
+      "test_macro_f1": 0.8515734257318394
+    },
+    {
+      "classifier": "logistic_regression",
+      "run_id": "dd1aaec292d44fc2af4c796f93a3af2d",
+      "model_uri": "models:/m-512ce5fc0ab04267b1847acbcb220b43",
+      "status": "FINISHED",
+      "selected": false,
+      "validation_accuracy": 0.8721461187214612,
+      "validation_macro_f1": 0.8688983907144425,
+      "test_accuracy": 0.91005291005291,
+      "test_macro_f1": 0.9060137247254089
+    },
+    {
+      "classifier": "linear_svm",
+      "run_id": "e823e3dda330491e89447bc7b5841a85",
+      "model_uri": "models:/m-8856ff15a8564b1e99b927667ad4c4c0",
+      "status": "FINISHED",
+      "selected": true,
+      "validation_accuracy": 0.8858447488584474,
+      "validation_macro_f1": 0.883023093607459,
+      "test_accuracy": 0.9047619047619048,
+      "test_macro_f1": 0.8993366019038176
+    }
+  ],
+  "limitation": "Synthetic development benchmark is not evidence of real student generalization. Collect consented anonymous student examples and run independent evaluation.",
+  "existing_portable_model_sha256": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543",
+  "existing_portable_model_exact_match": false
+}

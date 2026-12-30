@@ -100,7 +100,7 @@ npm run docs
 
 Local automated verification and browser observations are recorded in [VERIFICATION.md](docs/VERIFICATION.md). The PDF test needs Poppler. PostgreSQL and Docker have CI jobs; local availability and actual execution are distinguished in the verification record.
 
-The committed corpus is **960 synthetic bilingual examples, zero actual student records**. SVM was selected using validation Macro-F1; held-out synthetic accuracy is 0.8906 and Macro-F1 is 0.8883. These are measured development results, not a claim of real student performance. [Dataset collection and experiment instructions](ml/README.md) explain how to collect and evaluate actual contributions.
+The deployed model was trained on **960 synthetic bilingual examples**. A separate 60-example de-identified Arabic student-origin evaluation set (team-reported provenance and permission) was added on 31 December 2026. SVM was selected using validation Macro-F1; held-out synthetic accuracy is 0.8906 and Macro-F1 is 0.8883. These are measured development results, not a claim of real student performance. [Dataset collection and experiment instructions](ml/README.md) explain how to collect and evaluate actual contributions.
 
 ## MLflow (GP2 machine learning evidence)
 
@@ -112,6 +112,7 @@ The three classifier training runs are tracked with MLflow; the selected Linear 
 
 ## Documentation
 
+- [Student-origin dataset, frozen-model evaluation and mixed-data training experiment](docs/STUDENT-FIELD-EVALUATION.md) — 60 examples; deployed model achieved 48.33% on the new data. The experimental mixed model was not promoted.
 - [GP2 delivery and project management board](https://github.com/users/3latw/projects/1) (created 31 December 2026; milestones and remaining tasks).
 - [Actual local Ollama verification results](docs/ollama-live-results.json) and [test scope and limitations](docs/VERIFICATION.md#actual-ollama-test-and-launcher-fix--31-december-2026).
 
@@ -125,7 +126,7 @@ The three classifier training runs are tracked with MLflow; the selected Linear 
 
 ## Important limits
 
-Actual student examples, supervisor agreement on research/operational policy, final official department names and deployment email credentials must come from the team. The original GP1 report/ER/API files were not supplied; this repository provides implementation-aligned replacements and a reconciliation guide, rather than claiming to have edited unseen files.
+More independently collected student examples, supervisor agreement on research/operational policy and final official department names must come from the team. External email is not configured for the demo; supervisor approval of the omission remains to be confirmed. The original GP1 report/ER/API files were not supplied; this repository provides implementation-aligned replacements and a reconciliation guide, rather than claiming to have edited unseen files.
 
 Use a fresh private production database, approved university content and HTTPS before real deployment. The application makes no medical diagnosis or autonomous emergency decision. Protect student data and keep the training corpus separate from private ticket contents.
 

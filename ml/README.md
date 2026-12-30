@@ -1,6 +1,6 @@
 # Dataset and machine learning experiments
 
-The committed dataset has **960 synthetic records**, 120 per category and 480 per language. It has **zero actual student records**. It is a development corpus, not a completed field study. Sources and consent are explicit CSV columns; do not replace those labels with claims that examples came from students.
+The original development/training dataset has **960 synthetic records**, 120 per category and 480 per language. The released model was trained only on that corpus. A separate **60 de-identified Arabic student-origin examples** (team-confirmed provenance and permission) and actual evaluation/mixed-training run evidence were added on 31 December 2026; see [field evaluation](../docs/STUDENT-FIELD-EVALUATION.md). It is a development corpus, not a completed field study. Sources and consent are explicit CSV columns; do not replace those labels with claims that examples came from students.
 
 ## Reproduce
 
