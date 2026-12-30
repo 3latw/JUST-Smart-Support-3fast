@@ -120,8 +120,28 @@ Use [DATABASE.md](DATABASE.md), [ER.md](ER.md), [API.md](API.md) and [API-invent
 
 ## Verification and limitations
 
+### Automated functional acceptance
+
 A separate [functional acceptance execution](acceptance/README.md) tested the actual UI in Chromium on five independent synthetic account sessions. All eight scenarios passed, including the multi-student incident and shared reply flow. The linked report includes actual observations, screenshots and a machine-readable record. The scripted timings and sample service rating are not human usability/satisfaction measurements; live Ollama and real email delivery were not tested in this run.
 
+
+### User Acceptance Testing (UAT): five real participants
+
+The project team reported a small usability exercise with five real users of the application. Four participants provided answers to five questions about signing in, submitting a support request, the usefulness of the assistant, ease of use, and whether they experienced problems or slowdowns. The fifth participant provided a general comment and an overall rating only. Participants are identified by anonymous numbers.
+
+| Participant | Easy sign-in | Submitted/followed support request | Useful assistant reply | Easy to use | Problems or slowdowns reported | Overall rating (out of 5) | General feedback |
+|---|---|---|---|---|---|---:|---|
+| P1 | Yes | Yes | Yes | Yes | No | 4 | — |
+| P2 | Yes | Yes | Good | Yes | No | 3 | — |
+| P3 | Yes | Yes | Yes | Yes | No | 4 | — |
+| P4 | Yes | Yes | Good | Yes | No | 3 | — |
+| P5 | Not provided | Not provided | Not provided | Not provided | Not provided | 4 | Good |
+
+The mean overall rating was **3.6/5** (18 points out of a possible 25), based on all five participants. Three participants gave 4/5 and two gave 3/5. All four participants who answered the detailed questions reported easy sign-in, a successful support-request experience, ease of use and no problems or slowdowns. Two answered yes when asked about the usefulness of the assistant's reply, and two described it as good. P5's general positive comment cannot be attributed to any particular feature.
+
+These results are preliminary, self-reported usability feedback relayed by the project team. Task completion times and direct observation records were not supplied. The small sample does not establish performance, classifier accuracy or usability for the wider university population. Further evaluation should ask what would improve the experience of participants who rated it 3/5 and measure response time on representative student devices. No new changes are claimed as a result of this feedback.
+
+### Other verification and limitations
 
 See [VERIFICATION.md](VERIFICATION.md) for executed tests, browser observations and unexecuted environment checks. Tests include migration, permissions after transfer, protected routing, ownership, rollback, model parity, shared incidents, SLA restart behavior and research data review. The software is a runnable GP2 prototype. Institutional deployment approval, real data collection and external service credentials remain explicit team responsibilities.
 
