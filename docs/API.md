@@ -2,7 +2,7 @@
 
 The [generated inventory](API-inventory.md) lists every implemented route. All ordinary responses use JSON and status 200 on success. Failures use `{ "error": "message" }`: 400 validation, 401 sign-in required, 403 role denied, 404 missing or inaccessible record, 409 state conflict, 413 payload too large, 415 JSON required, 422 unavailable PDF extraction, 429 rate limit and 503 unavailable mail. Internal errors return a generic 500.
 
-POST bodies must be JSON; the payload limit is 8.2 MB. Sessions use HttpOnly, SameSite=Strict cookies; production enables Secure behind HTTPS. When present, Origin must match Host. Server-side role and record checks apply independently of UI visibility. Inaccessible IDs return 404 to avoid disclosing their existence.
+POST and PUT bodies must be JSON; the payload limit is 8.2 MB. Login issues a signed HS256 JWT in the HttpOnly, SameSite=Strict `session` cookie (seven-day maximum lifetime); production enables Secure behind HTTPS. Each API request verifies signature, issuer, audience, subject and expiry, and checks the SHA-256 token digest in the server-side revocation table. Logout and password reset revoke tokens. Roles are loaded from the database, not trusted from client claims. Set a private `JWT_SECRET` of 64 random hexadecimal characters in production. Demo mode generates an ephemeral key unless configured; restart then requires signing in again. When present, Origin must match Host. Server-side role and record checks apply independently of UI visibility. Inaccessible IDs return 404 to avoid disclosing their existence.
 
 ## Roles and scope
 
@@ -20,7 +20,7 @@ Student category confirmation does not override protected routing detected from 
 | POST `/api/register` | `name,email,universityId,password`; role input ignored. Returns verification requirement and a demo-only code. |
 | POST `/api/verify` | `email,code` |
 | POST `/api/verification/resend` | `email`; response avoids account enumeration |
-| POST `/api/login` | `identifier` or `email`, and `password`; identifier accepts university ID including Arabic digits; sets session cookie |
+| POST `/api/login` | `identifier` or `email`, and `password`; identifier accepts university ID including Arabic digits; sets signed JWT session cookie |
 | GET `/api/me` | `{user}` or null, no password hash |
 | POST `/api/logout` | Invalidates current session |
 | POST `/api/password/forgot` | `email`; generic response; optional demo code |
@@ -39,7 +39,8 @@ Student category confirmation does not override protected routing detected from 
 | GET `/api/ticket?id=…` | Ticket ID | Ticket, assigned department, SLA timestamps, replies, attachments, event history and optional incident |
 | POST `/api/assign` | `ticketId,department,reason` | Authorized department transfer with timeline event; former staff immediately lose access including downloads |
 | POST `/api/priority` | `ticketId,priority,reason` | Staff/admin only; recomputes deadlines from cycle start using current policy |
-| POST `/api/status` | `ticketId,status` | Staff/admin; open/in_progress/closed. Reopening through a staff status change also starts a new SLA cycle. |
+| PUT `/api/ticket?id=…` | `status` | Staff/admin; open/in_progress/closed. Reopening through a staff status change starts a new SLA cycle. Repeating the same state is idempotent. |
+| POST `/api/status` | `ticketId,status` | Backward-compatible alias for older clients. |
 | POST `/api/reopen` | `ticketId,reason` | Owner student only, closed tickets only; resets latest-cycle response/resolution timestamps and rating while retaining history |
 | POST `/api/reply` | `ticketId,message` | Authorized non-closed ticket; first staff/admin reply timestamps response; student replies do not stop response SLA |
 | POST `/api/rate` | `ticketId,rating` | Owner student, closed ticket, integer 1–5 |
@@ -63,7 +64,7 @@ Files: at most two PDF, PNG, JPEG or TXT attachments, maximum 3 MB decoded each.
 
 - GET `/api/faqs`: authenticated approved public questions/answers.
 - POST `/api/faqs`: admin, `question,answer,source,language,approved:true`; source must be an HTTPS URL on `just.edu.jo` or its subdomains. Admin must check the answer against the source; the server does not automatically certify correctness.
-- POST `/api/faqs/delete`: admin, `id`; retires the FAQ rather than removing referenced history.
+- DELETE `/api/faqs?id=…`: admin; retires the FAQ rather than removing referenced history. Repeated deletion is idempotent; the legacy POST /api/faqs/delete remains supported.
 - POST `/api/recommend`: student, `text`; returns up to three matches above cosine threshold 0.3, each with an owner-bound `recommendationId`. Sensitive topics bypass public recommendations. Query text is not retained in the recommendation table.
 - POST `/api/recommend/feedback`: student owner, `recommendationId,resolved:boolean`. Identical feedback is idempotent; conflicting feedback returns 409. A subsequent unresolved ticket can link its recommendation. Analytics count unique recommendation requests with positive feedback, never mere displays.
 
@@ -73,7 +74,7 @@ Files: at most two PDF, PNG, JPEG or TXT attachments, maximum 3 MB decoded each.
 - POST `/api/departments`: admin, `id,nameAr,nameEn`; unique non-sensitive code, codes use the same department validation. Protected departments are preconfigured and cannot be introduced through this endpoint.
 - GET `/api/sla`: staff/admin; POST `/api/sla`: admin, `priority,responseMinutes,resolutionMinutes,reminderPercent`. Response 1–43,200 minutes; resolution at least response, at most 525,600; reminder percent 1–99. Applies to new cycles and subsequent priority changes, preserving existing deadlines.
 - GET `/api/analytics`: staff/admin, same date/department/category/priority/status/text filters as tickets. Returns scoped totals, distributions, latest-cycle means, satisfaction, overdue counts, incident-linked count, unique positive recommendation requests, weekly/monthly series and frequent normalized titles. Recommendation-only resolutions belong to General Review and are suppressed by unrelated filters.
-- GET `/api/documents`: authenticated source metadata. POST: admin `title,source,approved:true` and `content` or PDF/TXT `file`; POST `/api/documents/delete`: admin `id`.
+- GET `/api/documents`: authenticated source metadata. POST: admin `title,source,approved:true` and `content` or PDF/TXT `file`; DELETE `/api/documents?id=…`: admin; removes the indicated public source idempotently. Legacy POST /api/documents/delete remains supported.
 - GET `/api/audit`: admin, legacy staff/knowledge administrative actions, without private ticket content. Complete ticket events are returned by the authorized ticket endpoint.
 - GET `/api/appointments`: scoped appointments; POST: student `department,when,note`; `when` must be future. POST `/api/appointments/status`: accessible staff/admin `id,status` (approved/declined), notifying the owner.
 
@@ -83,3 +84,7 @@ Files: at most two PDF, PNG, JPEG or TXT attachments, maximum 3 MB decoded each.
 - GET `/api/dataset`: admin, latest 200 examples including pending/approved/rejected.
 - POST `/api/dataset/review`: admin, `id,approved:boolean`, optionally corrected `description,category`, and non-identifying `groupId` when approving. Use the same group for related variants/translations.
 - GET `/api/dataset/export`: admin, `{records,csv}` containing approved de-identified rows with `source=student,consent=yes`. CSV spreadsheet formulas are neutralized. Export does not automatically publish or retrain.
+
+## Reproducible API checks
+
+Import the [Postman collection](postman/JUST-Smart-Support.postman_collection.json) into Postman, or run `node scripts/postman-check.js` to start an isolated synthetic demo and execute the collection with Newman 6.2.1. See [redacted execution results](postman/results.json). Never run the collection against real institutional data. The separate Node integration tests exercise tampering, revocation, authorization, invalid methods and idempotence.

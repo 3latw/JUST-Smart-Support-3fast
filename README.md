@@ -62,6 +62,10 @@ For troubleshooting, compatibility, a manual CLI start, and database backup/upgr
 5. ظهور `Ollama is ready with qwen2.5:1.5b.` يعني أن الخدمة والموديل جاهزان. لا يلزم نفس إصدار Ollama بالضبط إذا كان الإصدار متوافقاً، لكن الموديل مطلوب لردود الذكاء الاصطناعي.
 6. لإيقاف الموقع اضغط Ctrl+C في نافذة تشغيل المشروع، ولإيقاف الموديل اكتب `ollama stop qwen2.5:1.5b` في CMD.
 
+## Authentication (GP2 final)
+
+Login now issues an expiring signed JWT in an HttpOnly cookie. Logout/password reset revoke it, and the server checks current roles and ownership on every request. Existing tickets and scrypt password hashes are preserved. After updating, sign in again. Demo mode works without a configured secret; production requires a strong private `JWT_SECRET` (see [deployment](docs/DEPLOYMENT.md)).
+
 ## Local AI configuration
 
 SVM and shared-incident matching are independent of Ollama. Ollama runs locally for richer assistant answers and automatic priority assessment. SQLite demo mode requires no npm package installation. The CPU-friendly default uses three inference threads, loads the model only on demand, and unloads it after two minutes of inactivity (subject to other Ollama sessions). Override in `.env` with `OLLAMA_NUM_THREAD`, `OLLAMA_KEEP_ALIVE` and `OLLAMA_WARMUP=true` if desired. The smaller default instruction model trades some answer quality for faster CPU inference. Set `OLLAMA_NUM_THREAD=2` for lower CPU contention (possibly slower generation), `OLLAMA_MODEL=off` to disable local AI, or `OLLAMA_MODEL=qwen2.5-coder:3b` to use the previous model if already installed. The assistant streams draft text while generating, then displays a final validated response with sources and routing; the original JSON API and fallback remain available. Windows direct startup is recommended over Docker for local Ollama.
@@ -109,7 +113,8 @@ The three classifier training runs are tracked with MLflow; the selected Linear 
 ## Documentation
 
 - [GP2 implementation report and supervisor requirement mapping](docs/GP2-REPORT.md)
-- [API contracts](docs/API.md) and [generated route inventory](docs/API-inventory.md)
+- [API contracts](docs/API.md), [generated route inventory](docs/API-inventory.md), and [Postman collection](docs/postman/JUST-Smart-Support.postman_collection.json) with [execution evidence](docs/postman/results.json).
+- [Local concurrent-user benchmark](docs/load-results.json), reproduced using `node scripts/load-check.js` (no real accounts or live Ollama).
 - [Database dictionary](docs/DATABASE.md) and [generated ER diagram](docs/ER.md)
 - [Deployment and migration](docs/DEPLOYMENT.md)
 - [Classifier comparison and full metrics](ml/artifacts/comparison.md)

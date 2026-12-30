@@ -18,6 +18,7 @@ Generated from route registrations. Request/response and authorization contracts
 | GET | /api/dataset/export | [server/dataset.js](../server/dataset.js) |
 | POST | /api/dataset/review | [server/dataset.js](../server/dataset.js) |
 | POST | /api/departments | [server/gp2.js](../server/gp2.js) |
+| DELETE | /api/documents | [server/app.js](../server/app.js) |
 | GET | /api/documents | [server/app.js](../server/app.js) |
 | POST | /api/documents | [server/app.js](../server/app.js) |
 | POST | /api/documents/delete | [server/app.js](../server/app.js) |
@@ -25,6 +26,7 @@ Generated from route registrations. Request/response and authorization contracts
 | POST | /api/draft | [server/app.js](../server/app.js) |
 | GET | /api/duplicates | [server/gp2.js](../server/gp2.js) |
 | GET | /api/events | [server/app.js](../server/app.js) |
+| DELETE | /api/faqs | [server/gp2.js](../server/gp2.js) |
 | GET | /api/faqs | [server/gp2.js](../server/gp2.js) |
 | POST | /api/faqs | [server/gp2.js](../server/gp2.js) |
 | POST | /api/faqs/delete | [server/gp2.js](../server/gp2.js) |
@@ -53,6 +55,7 @@ Generated from route registrations. Request/response and authorization contracts
 | POST | /api/staff | [server/gp2.js](../server/gp2.js) |
 | POST | /api/status | [server/gp2.js](../server/gp2.js) |
 | GET | /api/ticket | [server/gp2.js](../server/gp2.js) |
+| PUT | /api/ticket | [server/gp2.js](../server/gp2.js) |
 | GET | /api/tickets | [server/gp2.js](../server/gp2.js) |
 | POST | /api/tickets | [server/gp2.js](../server/gp2.js) |
 | POST | /api/verification/resend | [server/app.js](../server/app.js) |

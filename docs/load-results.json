@@ -1,0 +1,68 @@
+{
+  "executedDate": "2026-12-30",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "availableParallelism": 9
+  },
+  "method": "Loopback HTTP, isolated on-disk SQLite demo database, distinct seeded JWT-authenticated synthetic users, 4 requests per cycle (profile, create ticket, fetch ticket, list own tickets). Login/registration and live Ollama/email excluded.",
+  "criterion": "Zero failed requests and p95 no more than 2000 ms at each measured concurrency. This is a proposed prototype test criterion, not a university SLA.",
+  "thresholdMs": 2000,
+  "results": [
+    {
+      "concurrentUsers": 1,
+      "cyclesPerUser": 20,
+      "requests": 80,
+      "expected": 80,
+      "failures": 0,
+      "elapsedSeconds": 0.61,
+      "requestsPerSecond": 131.65,
+      "p50Ms": 4.42,
+      "p95Ms": 20.86,
+      "maxMs": 53.96,
+      "passed": true
+    },
+    {
+      "concurrentUsers": 10,
+      "cyclesPerUser": 4,
+      "requests": 160,
+      "expected": 160,
+      "failures": 0,
+      "elapsedSeconds": 0.65,
+      "requestsPerSecond": 247.69,
+      "p50Ms": 34.81,
+      "p95Ms": 64.94,
+      "maxMs": 95.27,
+      "passed": true
+    },
+    {
+      "concurrentUsers": 25,
+      "cyclesPerUser": 4,
+      "requests": 400,
+      "expected": 400,
+      "failures": 0,
+      "elapsedSeconds": 0.89,
+      "requestsPerSecond": 447.53,
+      "p50Ms": 35.26,
+      "p95Ms": 118.64,
+      "maxMs": 305.64,
+      "passed": true
+    },
+    {
+      "concurrentUsers": 50,
+      "cyclesPerUser": 4,
+      "requests": 800,
+      "expected": 800,
+      "failures": 0,
+      "elapsedSeconds": 1.55,
+      "requestsPerSecond": 515.18,
+      "p50Ms": 44.72,
+      "p95Ms": 178.45,
+      "maxMs": 886.65,
+      "passed": true
+    }
+  ],
+  "limitations": "Local benchmark only, not production throughput, no institutional traffic, internet latency, login cost, GPU/CPU inference or real email. Concurrency above 50 and stability over long periods unmeasured."
+}

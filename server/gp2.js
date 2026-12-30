@@ -18,7 +18,7 @@ export async function installGp2(ctx){
  const {register,db,guard,config,createUser,audit}=ctx,s=await createTicketService(ctx);
  if(config.demo)await seedFaqs(db);
  installDataset(ctx);
- register('GET','/api/config',async()=>({demo:config.demo??false,...(config.demo?{demoAccounts,demoPassword}:{}),aiEnabled:!!(config.ollamaModel||(config.aiKey&&config.aiModel)),cloudChatAvailable:!!(config.cloudChatEnabled&&config.aiKey&&config.aiModel),categories:[...ticketCategories,...protectedCategories],departments:(await db.query('SELECT * FROM departments ORDER BY id')).map(d=>({id:d.id,ar:d.name_ar,en:d.name_en})),priorities,model:s.model?{name:s.model.name,trainingSource:s.model.trainingSource,threshold:s.model.threshold}:null,version:2,build:'ollama-fast-incidents-review-5',ollamaEnabled:!!config.ollamaModel,appName:'JUST Smart Support 3'}));
+ register('GET','/api/config',async()=>({demo:config.demo??false,...(config.demo?{demoAccounts,demoPassword}:{}),aiEnabled:!!(config.ollamaModel||(config.aiKey&&config.aiModel)),cloudChatAvailable:!!(config.cloudChatEnabled&&config.aiKey&&config.aiModel),categories:[...ticketCategories,...protectedCategories],departments:(await db.query('SELECT * FROM departments ORDER BY id')).map(d=>({id:d.id,ar:d.name_ar,en:d.name_en})),priorities,model:s.model?{name:s.model.name,trainingSource:s.model.trainingSource,threshold:s.model.threshold}:null,version:2,build:'gp2-jwt-rest-6',ollamaEnabled:!!config.ollamaModel,appName:'JUST Smart Support 3'}));
  register('POST','/api/classify',async({user,data})=>{guard(user);return s.suggest(requireText(data.text,'Text',6000))});
  register('POST','/api/tickets',({user,data})=>s.create(user,data));
  register('GET','/api/tickets',async({user,req})=>{
@@ -29,6 +29,7 @@ export async function installGp2(ctx){
  register('GET','/api/ticket',async({user,req})=>s.list(await s.get(user,params(req).get('id')),user));
  register('POST','/api/assign',({user,data})=>s.assign(user,data));
  register('POST','/api/priority',({user,data})=>s.setPriority(user,data));
+ register('PUT','/api/ticket',({user,req,data})=>s.status(user,{ticketId:params(req).get('id'),status:data.status}));
  register('POST','/api/status',({user,data})=>s.status(user,data));
  register('POST','/api/reopen',({user,data})=>s.reopen(user,data));
  register('POST','/api/reply',({user,data})=>s.reply(user,data));
@@ -113,7 +114,13 @@ export async function installGp2(ctx){
   const faq={id:id(),question:requireText(data.question,'Question',1000),answer:requireText(data.answer,'Answer',6000),source,language:pick(data.language,['ar','en']),approved:1,created_at:now()};
   await db.query('INSERT INTO faqs VALUES (?,?,?,?,?,?,?)',...Object.values(faq));await audit(user,'knowledge.faq.created',faq.id);return faq;
  });
- register('POST','/api/faqs/delete',async({user,data})=>{guard(user,['admin']);await db.query('UPDATE faqs SET approved=0 WHERE id=?',String(data.id));await audit(user,'knowledge.faq.retired',String(data.id));return {ok:true}});
+ const retireFaq=async(user,faqId)=>{
+  guard(user,['admin']);faqId=requireText(faqId,'FAQ ID',80);
+  return db.transaction(async tx=>{const retired=await tx.query('UPDATE faqs SET approved=0 WHERE id=? AND approved=1 RETURNING id',faqId);
+   if(retired.length)await tx.query('INSERT INTO audit VALUES (?,?,?,?,?)',id(),user.id,'knowledge.faq.retired',faqId,now());return{ok:true}});
+ };
+ register('DELETE','/api/faqs',({user,req})=>retireFaq(user,params(req).get('id')));
+ register('POST','/api/faqs/delete',({user,data})=>retireFaq(user,data.id));
  register('POST','/api/recommend',async({user,data})=>{
   guard(user,['student']);const text=requireText(data.text,'Text',6000),suggestion=await s.suggest(text);if(suggestion.humanRequired)return {matches:[],humanRequired:true};
   const faqs=await db.query('SELECT * FROM faqs WHERE approved=1');

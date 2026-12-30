@@ -20,7 +20,7 @@ for(const table of tables){
 for(const table of tables)for(const column of table.columns){const match=column.match(/^(\w+).*REFERENCES (\w+)\((\w+)\)/);if(match)er.push(`    ${match[2]} ||--${/PRIMARY KEY/.test(column)?'o|':'o{'} ${table.name} : "${match[1]}"`)}
 er.push('```','');
 const routes=[];
-for(const name of ['server/app.js','server/gp2.js','server/dataset.js']){const content=await readFile(new URL(name,root),'utf8');for(const match of content.matchAll(/register\('(GET|POST)','(\/api\/[^']+)'/g))routes.push({method:match[1],path:match[2],file:name})}
+for(const name of ['server/app.js','server/gp2.js','server/dataset.js']){const content=await readFile(new URL(name,root),'utf8');for(const match of content.matchAll(/register\('(GET|POST|PUT|DELETE)','(\/api\/[^']+)'/g))routes.push({method:match[1],path:match[2],file:name})}
 routes.push({method:'GET',path:'/api/events',file:'server/app.js'},{method:'GET',path:'/api/download',file:'server/app.js'});
 routes.sort((a,b)=>a.path.localeCompare(b.path)||a.method.localeCompare(b.method));
 const inventory=['# Implemented API inventory','','Generated from route registrations. Request/response and authorization contracts are explained in [API.md](API.md).','','| Method | Path | Owning source |','|---|---|---|',...routes.map(r=>`| ${r.method} | ${r.path} | [${r.file}](../${r.file}) |`),''];

@@ -1,0 +1,245 @@
+{
+  "executedDate": "2026-12-30",
+  "runner": "Newman 6.2.1",
+  "requests": {
+    "total": 16,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 29,
+    "pending": 0,
+    "failed": 0
+  },
+  "failed": 0,
+  "cases": [
+    {
+      "name": "01 Public configuration",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Demo only",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "02 Student login — signed JWT cookie",
+      "method": "POST",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JWT HttpOnly session cookie",
+          "passed": true
+        },
+        {
+          "name": "Student role",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "03 Student creates ticket",
+      "method": "POST",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Ticket ID assigned",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "04 Get own ticket",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Initially open",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "05 Student denied status update",
+      "method": "PUT",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "06 Administrator login",
+      "method": "POST",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Admin role",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "07 Update ticket status via PUT",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "08 Verify persisted status",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Ticket closed",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "09 Create disposable knowledge document",
+      "method": "POST",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Document ID assigned",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "10 Delete disposable document via DELETE",
+      "method": "DELETE",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Delete confirmed",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "11 Confirm document absent",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Deleted document absent",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "12 Create disposable FAQ",
+      "method": "POST",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "FAQ ID assigned",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "13 Retire FAQ via DELETE",
+      "method": "DELETE",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Retirement confirmed",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "14 Verify retired FAQ absent",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Retired FAQ absent",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "15 Logout",
+      "method": "POST",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "16 Protected request denied after logout",
+      "method": "GET",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

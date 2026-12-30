@@ -31,7 +31,7 @@ test('admin sees every department while each demo staff account stays department
 });
 
 test('production config never creates or exposes demo employee accounts',async t=>{
- const app=await createApp({demo:false,file:':memory:',adminEmail:'admin@production.test',adminPassword:'StrongPass123!',schedulerInterval:0});
+ const app=await createApp({demo:false,jwtSecret:'ab'.repeat(32),file:':memory:',adminEmail:'admin@production.test',adminPassword:'StrongPass123!',schedulerInterval:0});
  await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));t.after(()=>app.close());
  const config=await (await fetch('http://127.0.0.1:'+app.server.address().port+'/api/config')).json();
  assert.equal(config.demo,false);assert.equal(config.demoAccounts,undefined);assert.equal(config.demoPassword,undefined);

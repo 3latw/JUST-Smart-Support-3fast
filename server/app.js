@@ -9,6 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {openDb} from './db.js';
 import {id,now,digest,token,hashPassword,checkPassword,HttpError,requireText,emailOf,passwordOf,safeUser,cookies,canAccess} from './security.js';
 import {answer,smartDraft} from './ai.js';
+import {jwtKey,issueJwt,verifyJwt,JWT_TTL_SECONDS} from './jwt.js';
 import {installGp2} from './gp2.js';
 import {demoAccounts,demoPassword} from './demo-accounts.js';
 const root=fileURLToPath(new URL('../public/',import.meta.url));
@@ -32,14 +33,16 @@ function filePayload(f,max=3_000_000){
 async function extractPdf(buf){const dir=await mkdtemp(join(tmpdir(),'just-pdf-'));try{const input=join(dir,'source.pdf');await writeFile(input,buf);const {stdout}=await promisify(execFile)('pdftotext',['-layout',input,'-'],{timeout:15000,maxBuffer:2_000_000});return stdout}catch{throw new HttpError(422,'PDF text extraction unavailable or PDF is scanned. Upload a text file or paste verified text.')}finally{await rm(dir,{recursive:true,force:true})}}
 export async function createApp(config={}){
  const demo=config.demo??false;
+ const signingKey=jwtKey(config.jwtSecret,demo);
  const db=await openDb({file:config.file,url:config.databaseUrl});
  const {query:q,one}=db;
- const subscribers=new Map(),limits=new Map(),routes=new Map();
+ const subscribers=new Map(),streamTokens=new WeakMap(),limits=new Map(),routes=new Map();
  const register=(method,path,handler)=>routes.set(method+' '+path,handler);
 
 
  const audit=(u,action,target)=>q('INSERT INTO audit VALUES (?,?,?,?,?)',id(),u.id,action,target,now());
  const event=(uid)=>{for(const res of subscribers.get(uid)||[])res.write('event: update\ndata: {}\n\n')};
+ const closeTokenStreams=raw=>{if(raw)for(const clients of subscribers.values())for(const res of clients)if(streamTokens.get(res)===digest(raw))res.end()};
  const sendEmail=async(to,subject,text)=>{
   if(!config.mailKey||!config.mailFrom){if(demo)return;throw new HttpError(503,'Email delivery is not configured')}
   const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+config.mailKey,'Content-Type':'application/json'},body:JSON.stringify({from:config.mailFrom,to:[to],subject,text}),signal:AbortSignal.timeout(12000)});
@@ -89,13 +92,14 @@ export async function createApp(config={}){
    : await one('SELECT * FROM users WHERE email=?',emailOf(identifier));
   if(!u||!checkPassword(String(data.password||''),u.password))throw new HttpError(401,'Invalid email or password');
   if(!u.verified)throw new HttpError(403,'Verify your email first');
-  const raw=token();await q('INSERT INTO sessions VALUES (?,?,?)',digest(raw),u.id,expire(7*86400000));
-  res.setHeader('Set-Cookie','session='+raw+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=604800'+(config.secure?'; Secure':''));return{user:safeUser(u)};
+  const signed=issueJwt(u.id,signingKey);
+  await q('INSERT INTO sessions VALUES (?,?,?)',digest(signed.token),u.id,signed.expires);
+  res.setHeader('Set-Cookie','session='+signed.token+'; HttpOnly; SameSite=Strict; Path=/; Max-Age='+JWT_TTL_SECONDS+(config.secure?'; Secure':''));return{user:safeUser(u)};
  });
- register('POST','/api/logout',async({req,res})=>{const raw=cookies(req).session;if(raw)await q('DELETE FROM sessions WHERE token=?',digest(raw));res.setHeader('Set-Cookie','session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'+(config.secure?'; Secure':''));return{ok:true}});
+ register('POST','/api/logout',async({req,res})=>{const raw=cookies(req).session;if(raw)await q('DELETE FROM sessions WHERE token=?',digest(raw));closeTokenStreams(raw);res.setHeader('Set-Cookie','session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'+(config.secure?'; Secure':''));return{ok:true}});
  register('GET','/api/me',async({user})=>({user:user?safeUser(user):null}));
  register('POST','/api/password/forgot',async({data})=>{const u=await one('SELECT * FROM users WHERE email=?',emailOf(data.email));return u?{ok:true,...await makeCode(u,'reset')}:{ok:true}});
- register('POST','/api/password/reset',async({data})=>{const u=await one('SELECT * FROM users WHERE email=?',emailOf(data.email));const password=passwordOf(data.password);if(!u)throw new HttpError(400,'Invalid reset');await consumeCode(u,'reset',data.code);await q('UPDATE users SET password=? WHERE id=?',hashPassword(password),u.id);await q('DELETE FROM sessions WHERE user_id=?',u.id);return{ok:true}});
+ register('POST','/api/password/reset',async({data})=>{const u=await one('SELECT * FROM users WHERE email=?',emailOf(data.email));const password=passwordOf(data.password);if(!u)throw new HttpError(400,'Invalid reset');await consumeCode(u,'reset',data.code);await q('UPDATE users SET password=? WHERE id=?',hashPassword(password),u.id);await q('DELETE FROM sessions WHERE user_id=?',u.id);for(const stream of subscribers.get(u.id)||[])stream.end();return{ok:true}});
  register('POST','/api/assistant',async({req,res,user,data})=>{
   guard(user);
   const question=requireText(data.question,'Question',1000),docs=await q('SELECT * FROM documents');
@@ -118,7 +122,13 @@ export async function createApp(config={}){
  register('POST','/api/notifications/read',async({user})=>{guard(user);await q('UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL',now(),user.id);return{ok:true}});
  register('GET','/api/documents',async({user})=>{guard(user);return q('SELECT id,title,source,created_at FROM documents ORDER BY created_at DESC')});
  register('POST','/api/documents',async({user,data})=>{guard(user,['admin']);if(data.approved!==true)throw new HttpError(400,'Confirm this is approved public knowledge');const title=requireText(data.title,'Title',150),source=requireText(data.source,'Source',300);let content=data.content;if(data.file){const f=filePayload(data.file);if(f.mime==='application/pdf')content=await extractPdf(f.buf);else if(f.mime==='text/plain')content=f.buf.toString('utf8');else throw new HttpError(400,'Use PDF or TXT')}content=requireText(content,'Document content',200000);const doc={id:id(),title,source,content,created_at:now()};await q('INSERT INTO documents VALUES (?,?,?,?,?)',...Object.values(doc));await audit(user,'knowledge.add',doc.id);return{id:doc.id,title,source}});
- register('POST','/api/documents/delete',async({user,data})=>{guard(user,['admin']);await q('DELETE FROM documents WHERE id=?',String(data.id));await audit(user,'knowledge.delete',String(data.id));return{ok:true}});
+ const deleteDocument=async(user,documentId)=>{
+  guard(user,['admin']);documentId=requireText(documentId,'Document ID',80);
+  return db.transaction(async tx=>{const removed=await tx.query('DELETE FROM documents WHERE id=? RETURNING id',documentId);
+   if(removed.length)await tx.query('INSERT INTO audit VALUES (?,?,?,?,?)',id(),user.id,'knowledge.delete',documentId,now());return{ok:true}});
+ };
+ register('DELETE','/api/documents',({user,req})=>deleteDocument(user,new URL(req.url,'http://localhost').searchParams.get('id')));
+ register('POST','/api/documents/delete',({user,data})=>deleteDocument(user,data.id));
  register('GET','/api/audit',async({user})=>{guard(user,['admin']);return q("SELECT a.id,a.action,a.created_at FROM audit a JOIN users u ON u.id=a.actor WHERE a.action LIKE 'staff.%' OR a.action LIKE 'knowledge.%' ORDER BY a.created_at DESC LIMIT 100")});
  const gp2=await installGp2({db,config,register,guard,event,sendEmail,createUser,audit,filePayload});
  const server=createServer(async(req,res)=>{
@@ -127,12 +137,14 @@ export async function createApp(config={}){
    const url=new URL(req.url,'http://localhost'),path=url.pathname;
    if(req.method!=='GET'&&req.headers.origin){const origin=new URL(req.headers.origin);if(origin.host!==req.headers.host)throw new HttpError(403,'Invalid origin')}
    if(path.startsWith('/api/')){
-    const raw=cookies(req).session;const user=raw?await one('SELECT u.* FROM users u JOIN sessions s ON u.id=s.user_id WHERE s.token=? AND s.expires>?',digest(raw),now()):null;
-    if(path==='/api/events'&&req.method==='GET'){guard(user);res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache',Connection:'keep-alive'});res.write('event: ready\ndata: {}\n\n');if(!subscribers.has(user.id))subscribers.set(user.id,new Set());subscribers.get(user.id).add(res);const timer=setInterval(()=>res.write(': heartbeat\n\n'),25000);res.on('close',()=>{clearInterval(timer);subscribers.get(user.id)?.delete(res)});return}
+    const raw=cookies(req).session,claims=verifyJwt(raw,signingKey);
+    const user=claims?await one('SELECT u.* FROM users u JOIN sessions s ON u.id=s.user_id WHERE s.token=? AND s.user_id=? AND s.expires>?',digest(raw),claims.sub,now()):null;
+    if(path==='/api/events'&&req.method==='GET'){guard(user);res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache',Connection:'keep-alive'});res.write('event: ready\ndata: {}\n\n');if(!subscribers.has(user.id))subscribers.set(user.id,new Set());subscribers.get(user.id).add(res);streamTokens.set(res,digest(raw));const timer=setInterval(()=>res.write(': heartbeat\n\n'),25000);const expiry=setTimeout(()=>res.end(),Math.max(1,claims.exp*1000-Date.now()));res.on('close',()=>{clearInterval(timer);clearTimeout(expiry);subscribers.get(user.id)?.delete(res)});return}
     if(path==='/api/download'&&req.method==='GET'){guard(user);const f=await one('SELECT * FROM attachments WHERE id=?',url.searchParams.get('id'));if(!f)throw new HttpError(404,'Attachment not found');await getTicket(user,f.ticket_id);res.writeHead(200,{'Content-Type':f.mime,'Content-Disposition':"attachment; filename*=UTF-8''"+encodeURIComponent(f.name),'Cache-Control':'no-store'});return res.end(Buffer.from(f.content,'base64'))}
     const handler=routes.get(req.method+' '+path);if(!handler)throw new HttpError(404,'Not found');
-    if(req.method==='POST'){const key=(user?.id||req.socket.remoteAddress)+'|'+path;const entry=limits.get(key);const limit=['/api/login','/api/register','/api/verify','/api/password/forgot','/api/password/reset','/api/verification/resend'].includes(path)?12:90;const time=Date.now();if(limits.size>20000)for(const [k,v] of limits)if(v.until<time)limits.delete(k);if(!entry||entry.until<time)limits.set(key,{count:1,until:time+60000});else if(++entry.count>limit)throw new HttpError(429,'Too many requests');if(!(req.headers['content-type']||'').startsWith('application/json'))throw new HttpError(415,'JSON required')}
-    const data=req.method==='POST'?await body(req):{};const result=await handler({req,res,user,data});if(res.headersSent)return;return output(res,200,result);
+    const jsonBody=req.method==='POST'||req.method==='PUT';
+    if(jsonBody||req.method==='DELETE'){const key=(user?.id||req.socket.remoteAddress)+'|'+path;const entry=limits.get(key);const limit=['/api/login','/api/register','/api/verify','/api/password/forgot','/api/password/reset','/api/verification/resend'].includes(path)?12:90;const time=Date.now();if(limits.size>20000)for(const [k,v] of limits)if(v.until<time)limits.delete(k);if(!entry||entry.until<time)limits.set(key,{count:1,until:time+60000});else if(++entry.count>limit)throw new HttpError(429,'Too many requests');if(jsonBody&&!(req.headers['content-type']||'').startsWith('application/json'))throw new HttpError(415,'JSON required')}
+    const data=jsonBody?await body(req):{};const result=await handler({req,res,user,data});if(res.headersSent)return;return output(res,200,result);
    }
    const allowed=['/','/index.html','/app.js','/gp2-ui.js','/styles.css','/manifest.json','/sw.js','/icon.svg','/just-logo.png'];if(req.method!=='GET'||!allowed.includes(path))throw new HttpError(404,'Not found');
    const file=path==='/'?'index.html':path.slice(1);res.writeHead(200,{'Content-Type':mimeTypes[extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(await readFile(join(root,file)));

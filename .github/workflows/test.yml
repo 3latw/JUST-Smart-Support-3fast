@@ -14,10 +14,38 @@ jobs:
           node-version: '24'
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: npm run check
+  postman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/postman-check.js work/postman-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: postman-rest-verification
+          path: work/postman-results.json
+          if-no-files-found: error
+
   postgres:
     runs-on: ubuntu-latest
     services:
-      postgres:
+      postman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/postman-check.js work/postman-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: postman-rest-verification
+          path: work/postman-results.json
+          if-no-files-found: error
+
+  postgres:
         image: postgres:17
         env:
           POSTGRES_DB: just_test
