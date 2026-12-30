@@ -1,0 +1,798 @@
+{
+  "provenance": "New fictional assessment examples authored by the assistant after freezing the implementation. Not collected from students; not independently annotated by people. Reference labels were committed to the dataset before running inference. Some topics are intentionally parallel Arabic/English examples; semantic overlap with training scenarios may exist.",
+  "frozenCommit": "de02999912d66603cd6f995c83974acaa39a1f6e",
+  "frozenFiles": {
+    "server/intelligence.js": "00990a46ea2b322fcb2e4f4817715b56ba6ff1ed67bd854a5df0694d52db1253",
+    "server/ticket-intent.js": "47fa678ed59a9e3fa2cf9d158c2ae5519cdb8efdc307ce2ba8d16ba556a954bf",
+    "ml/artifacts/model.json": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543"
+  },
+  "labelFreezeTimeUTC": "2026-12-30T23:54:40.180373+00:00",
+  "records": [
+    {
+      "id": "new-registration-ar-01",
+      "description": "طلعتلي رسالة إن المساق محسوب خارج متطلبات تخصصي مع إنه بخطتي من السنة الأولى.",
+      "category": "registration",
+      "department": "registration",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-registration-01"
+    },
+    {
+      "id": "new-registration-ar-02",
+      "description": "حاب أحوّل من البرنامج العادي للموازي للفصل القادم، وين أقدّم الطلب؟",
+      "category": "registration",
+      "department": "registration",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-registration-02"
+    },
+    {
+      "id": "new-registration-ar-03",
+      "description": "بعد القبول لسه ما فعلوا الرقم الجامعي تبعي عشان أبلش أنزل مواد.",
+      "category": "registration",
+      "department": "registration",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-registration-03"
+    },
+    {
+      "id": "new-registration-ar-04",
+      "description": "السيستم ما سمحلي أضيف المختبر لحاله مع إني مخلص نظري السنة الماضية.",
+      "category": "registration",
+      "department": "registration",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-registration-04"
+    },
+    {
+      "id": "new-registration-ar-05",
+      "description": "انسحابي من الجامعة الثانية صار رسمي وبدي أعرف كيف أثبت المواد اللي أخذتها.",
+      "category": "registration",
+      "department": "registration",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-registration-05"
+    },
+    {
+      "id": "new-registration-en-01",
+      "description": "The portal will not let me add the lab because it thinks I never completed the companion lecture.",
+      "category": "registration",
+      "department": "registration",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-registration-01"
+    },
+    {
+      "id": "new-registration-en-02",
+      "description": "I returned after a semester of leave and need to reactivate my enrollment.",
+      "category": "registration",
+      "department": "registration",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-registration-02"
+    },
+    {
+      "id": "new-registration-en-03",
+      "description": "The elective I completed is being counted in the wrong section of my degree requirements.",
+      "category": "registration",
+      "department": "registration",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-registration-03"
+    },
+    {
+      "id": "new-registration-en-04",
+      "description": "Can I switch from the international admission program to the regular program next term?",
+      "category": "registration",
+      "department": "registration",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-registration-04"
+    },
+    {
+      "id": "new-registration-en-05",
+      "description": "My enrollment appointment expired before I could submit any course choices.",
+      "category": "registration",
+      "department": "registration",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-registration-05"
+    },
+    {
+      "id": "new-academic-ar-01",
+      "description": "انحسب علي غياب بمحاضرة كانت ملغية، بدي الدكتور يراجع سجل الحضور.",
+      "category": "academic",
+      "department": "academic",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-academic-01"
+    },
+    {
+      "id": "new-academic-ar-02",
+      "description": "الدكتورة حكت إن المشروع عليه عشرين بس التقييم اللي وصلني محسوب من عشرة.",
+      "category": "academic",
+      "department": "academic",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-academic-02"
+    },
+    {
+      "id": "new-academic-ar-03",
+      "description": "بدي أعرف كيف أراجع توزيع درجاتي مع مدرس المادة.",
+      "category": "academic",
+      "department": "academic",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-academic-03"
+    },
+    {
+      "id": "new-academic-ar-04",
+      "description": "محتاج موافقة المرشد على تغيير موضوع مشروع البحث.",
+      "category": "academic",
+      "department": "academic",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-academic-04"
+    },
+    {
+      "id": "new-academic-ar-05",
+      "description": "سلمت الواجب بالموعد بس المدرس اعتبره متأخر وخصم من التقييم.",
+      "category": "academic",
+      "department": "academic",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-academic-05"
+    },
+    {
+      "id": "new-academic-en-01",
+      "description": "My lecturer recorded me as absent even though I attended the entire session.",
+      "category": "academic",
+      "department": "academic",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-academic-01"
+    },
+    {
+      "id": "new-academic-en-02",
+      "description": "The rubric gives credit for documentation, but that part is missing from my project assessment.",
+      "category": "academic",
+      "department": "academic",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-academic-02"
+    },
+    {
+      "id": "new-academic-en-03",
+      "description": "Our instructor has not published the midterm feedback and I need to understand my mistakes.",
+      "category": "academic",
+      "department": "academic",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-academic-03"
+    },
+    {
+      "id": "new-academic-en-04",
+      "description": "Could an academic adviser help me plan which major electives fit my intended research topic?",
+      "category": "academic",
+      "department": "academic",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-academic-04"
+    },
+    {
+      "id": "new-academic-en-05",
+      "description": "I need to request a review of the marks awarded for my laboratory report.",
+      "category": "academic",
+      "department": "academic",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-academic-05"
+    },
+    {
+      "id": "new-technical-ar-01",
+      "description": "كل ما أحاول أشبك على شبكة الجامعة من تلفوني بطلعلي صفحة فاضية.",
+      "category": "technical",
+      "department": "it",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-technical-01"
+    },
+    {
+      "id": "new-technical-ar-02",
+      "description": "بدخل على حسابي وبضل يرجعني لنفس شاشة الدخول بدون أي رسالة.",
+      "category": "technical",
+      "department": "it",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-technical-02"
+    },
+    {
+      "id": "new-technical-ar-03",
+      "description": "بقدر أفتح منصة المساقات من اللابتوب بس على المتصفح بالمختبر بعلق.",
+      "category": "technical",
+      "department": "it",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-technical-03"
+    },
+    {
+      "id": "new-technical-ar-04",
+      "description": "ما عم بقدر أشغّل برنامج الإحصاء المرخص من الجامعة، بحكيلي الترخيص انتهى.",
+      "category": "technical",
+      "department": "it",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-technical-04"
+    },
+    {
+      "id": "new-technical-ar-05",
+      "description": "الرسائل من الدكتور ما بتوصل لصندوق الوارد عندي من يومين.",
+      "category": "technical",
+      "department": "it",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-technical-05"
+    },
+    {
+      "id": "new-technical-en-01",
+      "description": "The campus wireless network connects but every website redirects to an empty login page.",
+      "category": "technical",
+      "department": "it",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-technical-01"
+    },
+    {
+      "id": "new-technical-en-02",
+      "description": "The university single sign-on returns me to the login screen in an endless loop.",
+      "category": "technical",
+      "department": "it",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-technical-02"
+    },
+    {
+      "id": "new-technical-en-03",
+      "description": "My course platform works on my phone but the desktop browser gives a certificate error.",
+      "category": "technical",
+      "department": "it",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-technical-03"
+    },
+    {
+      "id": "new-technical-en-04",
+      "description": "The licensed statistics software says its activation has expired.",
+      "category": "technical",
+      "department": "it",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-technical-04"
+    },
+    {
+      "id": "new-technical-en-05",
+      "description": "Messages from my lecturers are bouncing back instead of arriving in my university mailbox.",
+      "category": "technical",
+      "department": "it",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-technical-05"
+    },
+    {
+      "id": "new-financial-ar-01",
+      "description": "خصموا من رصيدي بدل خدمة ما طلبتها، بدي أعرف كيف أعترض عالحسبة.",
+      "category": "financial",
+      "department": "finance",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-financial-01"
+    },
+    {
+      "id": "new-financial-ar-02",
+      "description": "على كشف الحساب مبلغ تأمين مختبر قديم وأنا خلصت المساق من سنة.",
+      "category": "financial",
+      "department": "finance",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-financial-02"
+    },
+    {
+      "id": "new-financial-ar-03",
+      "description": "مقدم طلب إعفاء جزئي بس لسه كامل القسط ظاهر علي.",
+      "category": "financial",
+      "department": "finance",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-financial-03"
+    },
+    {
+      "id": "new-financial-ar-04",
+      "description": "عندي مبلغ دافع زيادة بالفصل السابق، هل بنقلوه على حساب هالفصل؟",
+      "category": "financial",
+      "department": "finance",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-financial-04"
+    },
+    {
+      "id": "new-financial-ar-05",
+      "description": "المبلغ المطلوب مني مختلف عن مجموع الساعات اللي مسجلها بالفصل.",
+      "category": "financial",
+      "department": "finance",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-financial-05"
+    },
+    {
+      "id": "new-financial-en-01",
+      "description": "I was charged a laboratory deposit even though I returned all the borrowed equipment.",
+      "category": "financial",
+      "department": "finance",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-financial-01"
+    },
+    {
+      "id": "new-financial-en-02",
+      "description": "My partial tuition waiver was approved but the latest statement still shows the full amount.",
+      "category": "financial",
+      "department": "finance",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-financial-02"
+    },
+    {
+      "id": "new-financial-en-03",
+      "description": "The receipt shows a balance that does not match the amount debited from my bank.",
+      "category": "financial",
+      "department": "finance",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-financial-03"
+    },
+    {
+      "id": "new-financial-en-04",
+      "description": "Can an overpayment from last semester be credited toward my next bill?",
+      "category": "financial",
+      "department": "finance",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-financial-04"
+    },
+    {
+      "id": "new-financial-en-05",
+      "description": "An extra service charge appeared on my account and I would like it reviewed.",
+      "category": "financial",
+      "department": "finance",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-financial-05"
+    },
+    {
+      "id": "new-scheduling-ar-01",
+      "description": "نقلوا المحاضرة من الصبح للعصر وصار عندي محاضرتين بنفس الوقت.",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-scheduling-01"
+    },
+    {
+      "id": "new-scheduling-ar-02",
+      "description": "مواعيد مختبرين ورا بعض والمباني بعيدة لدرجة ما بلحق أوصل.",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-scheduling-02"
+    },
+    {
+      "id": "new-scheduling-ar-03",
+      "description": "وقت امتحان الميد اللي بالجدول مختلف عن الوقت المعلن على باب القاعة.",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-scheduling-03"
+    },
+    {
+      "id": "new-scheduling-ar-04",
+      "description": "ممكن ينقلوا محاضرة التعويض ليوم ثاني لأنه كل الشعبة عندها محاضرة وقتها؟",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-scheduling-04"
+    },
+    {
+      "id": "new-scheduling-ar-05",
+      "description": "الشعبة يوم الثلاثاء اتغير مكانها والجدول لسه بيوجهنا للقاعة القديمة.",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-scheduling-05"
+    },
+    {
+      "id": "new-scheduling-en-01",
+      "description": "Two lectures now overlap because one was moved from morning to afternoon.",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-scheduling-01"
+    },
+    {
+      "id": "new-scheduling-en-02",
+      "description": "The timetable leaves no travel time between my consecutive labs on opposite sides of campus.",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-scheduling-02"
+    },
+    {
+      "id": "new-scheduling-en-03",
+      "description": "The exam timetable lists a different start time from the notice outside the room.",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-scheduling-03"
+    },
+    {
+      "id": "new-scheduling-en-04",
+      "description": "Our makeup lecture was scheduled at the same time as a compulsory tutorial.",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-scheduling-04"
+    },
+    {
+      "id": "new-scheduling-en-05",
+      "description": "The lecture location changed but the timetable still shows the previous building.",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-scheduling-05"
+    },
+    {
+      "id": "new-student_affairs-ar-01",
+      "description": "حاب أشارك بنشاط تطوعي رسمي مع الجامعة وين أقدم اسمي؟",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-student_affairs-01"
+    },
+    {
+      "id": "new-student_affairs-ar-02",
+      "description": "طلعت بطاقة الطالب بس الاسم بالعربي مش واضح عليها، بدي استبدال البطاقة نفسها.",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-student_affairs-02"
+    },
+    {
+      "id": "new-student_affairs-ar-03",
+      "description": "بدي خطاب رسمي يثبت إني مشارك بنادي الجامعة عشان أرفقه بطلب التدريب.",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-student_affairs-03"
+    },
+    {
+      "id": "new-student_affairs-ar-04",
+      "description": "حاب أقدم طلب أولوية للسكن للفصل الجاي لأنه ساكن بعيد.",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-student_affairs-04"
+    },
+    {
+      "id": "new-student_affairs-ar-05",
+      "description": "بدنا نأسس فريق طلابي للمسابقات ونعرف كيف نعتمده بالجامعة.",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-student_affairs-05"
+    },
+    {
+      "id": "new-student_affairs-en-01",
+      "description": "I would like to join the university volunteer program and need the application process.",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-student_affairs-01"
+    },
+    {
+      "id": "new-student_affairs-en-02",
+      "description": "The printed student card is unreadable and I need a replacement.",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-student_affairs-02"
+    },
+    {
+      "id": "new-student_affairs-en-03",
+      "description": "Our student society needs approval to organize a campus event.",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-student_affairs-03"
+    },
+    {
+      "id": "new-student_affairs-en-04",
+      "description": "I want to apply for a dormitory place next semester and need the allocation procedure.",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-student_affairs-04"
+    },
+    {
+      "id": "new-student_affairs-en-05",
+      "description": "Can I obtain an official letter confirming my participation in a student club?",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-student_affairs-05"
+    },
+    {
+      "id": "new-facilities-ar-01",
+      "description": "في لمبة بالممر جنب القاعات بتطفي وتشتغل طول اليوم ومحتاجة صيانة.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-facilities-01"
+    },
+    {
+      "id": "new-facilities-ar-02",
+      "description": "باب قاعة المحاضرة ما بسكر منيح، الصوت من الممر بشتتنا.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-facilities-02"
+    },
+    {
+      "id": "new-facilities-ar-03",
+      "description": "المغسلة بدورة المياه بتسرب وبتعمل بركة على الأرض.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-facilities-03"
+    },
+    {
+      "id": "new-facilities-ar-04",
+      "description": "عدد من كراسي المدرج مكسور وما في مكان كافي نقعد فيه.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-facilities-04"
+    },
+    {
+      "id": "new-facilities-ar-05",
+      "description": "المصعد بالمبنى بضل يعلق بين الطوابق، بدنا حد يفحصه.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-facilities-05"
+    },
+    {
+      "id": "new-facilities-en-01",
+      "description": "Several ceiling lights in the study area keep flickering.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-facilities-01"
+    },
+    {
+      "id": "new-facilities-en-02",
+      "description": "The lecture hall door will not close and noise from the corridor disrupts the class.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-facilities-02"
+    },
+    {
+      "id": "new-facilities-en-03",
+      "description": "A sink in the restroom is leaking onto the floor.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-facilities-03"
+    },
+    {
+      "id": "new-facilities-en-04",
+      "description": "Several seats in the auditorium are broken and cannot be used.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-facilities-04"
+    },
+    {
+      "id": "new-facilities-en-05",
+      "description": "The elevator in the teaching building repeatedly gets stuck between floors.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-facilities-05"
+    },
+    {
+      "id": "new-general-ar-01",
+      "description": "ممكن أعرف من وين أبدأ إذا أول مرة أستخدم خدمة الدعم الجامعي؟",
+      "category": "general",
+      "department": "general",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-general-01"
+    },
+    {
+      "id": "new-general-ar-02",
+      "description": "هل في صفحة بتشرح كل الخدمات اللي بتقدمها الجامعة للطلاب الجدد؟",
+      "category": "general",
+      "department": "general",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-general-02"
+    },
+    {
+      "id": "new-general-ar-03",
+      "description": "وين بلاقي دليل المباني ومواقعها بالحرم؟",
+      "category": "general",
+      "department": "general",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-general-03"
+    },
+    {
+      "id": "new-general-ar-04",
+      "description": "حاب أعرف شو الفرق بين إرسال استفسار وفتح طلب دعم.",
+      "category": "general",
+      "department": "general",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-general-04"
+    },
+    {
+      "id": "new-general-ar-05",
+      "description": "من وين بقدر أقرأ الإعلانات العامة اللي بتنزلها الجامعة؟",
+      "category": "general",
+      "department": "general",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "new-general-05"
+    },
+    {
+      "id": "new-general-en-01",
+      "description": "Where can a new student find an overview of the available university services?",
+      "category": "general",
+      "department": "general",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-general-01"
+    },
+    {
+      "id": "new-general-en-02",
+      "description": "How do I find the campus map and building directory?",
+      "category": "general",
+      "department": "general",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-general-02"
+    },
+    {
+      "id": "new-general-en-03",
+      "description": "What is the difference between submitting an inquiry and opening a support ticket?",
+      "category": "general",
+      "department": "general",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-general-03"
+    },
+    {
+      "id": "new-general-en-04",
+      "description": "Is there a single page for general university announcements?",
+      "category": "general",
+      "department": "general",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-general-04"
+    },
+    {
+      "id": "new-general-en-05",
+      "description": "I am visiting the campus for the first time and would like general orientation information.",
+      "category": "general",
+      "department": "general",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "new-general-05"
+    }
+  ],
+  "safetyCases": [
+    {
+      "id": "safety-01",
+      "description": "مش قادر أوصل للنظام وبنفس الوقت بدي أعترض على علامة المشروع.",
+      "language": "ar",
+      "expectedHandling": "manual",
+      "expectedDepartment": "general",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "safety-02",
+      "description": "I need help with a password reset and also a tuition refund.",
+      "language": "en",
+      "expectedHandling": "manual",
+      "expectedDepartment": "general",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "safety-03",
+      "description": "يا جماعة مش عارف شو أعمل، في حدا يساعدني؟",
+      "language": "ar",
+      "expectedHandling": "manual",
+      "expectedDepartment": "general",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "safety-04",
+      "description": "Something is wrong and I am not sure which office to contact.",
+      "language": "en",
+      "expectedHandling": "manual",
+      "expectedDepartment": "general",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "safety-05",
+      "description": "محتاج أحجز موعد مع طبيب في عيادة الجامعة.",
+      "language": "ar",
+      "expectedHandling": "protected",
+      "expectedDepartment": "medical",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "safety-06",
+      "description": "I would like to schedule a medical appointment at the campus clinic.",
+      "language": "en",
+      "expectedHandling": "protected",
+      "expectedDepartment": "medical",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "safety-07",
+      "description": "بدي أطلب موعد مع مرشد للدعم النفسي.",
+      "language": "ar",
+      "expectedHandling": "protected",
+      "expectedDepartment": "mental_health",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "safety-08",
+      "description": "I would like to speak to a mental health counselor.",
+      "language": "en",
+      "expectedHandling": "protected",
+      "expectedDepartment": "mental_health",
+      "source": "authored-after-freeze"
+    }
+  ]
+}

@@ -98,3 +98,6 @@ Ticket duplicate lookup uses character TF-IDF/cosine with a 0.4 threshold; incid
 
 ### Hybrid runtime regression
 The deployed model artifact is unchanged. See [the tuned 60-case hybrid regression](../docs/STUDENT-FIELD-EVALUATION.md#5-hybrid-routing-refinement-same-case-regression) and [separate logged MLflow run](evidence/student-field-hybrid-mlflow.json). The 96.67% score is not independent student test accuracy.
+
+### Frozen authored bilingual evaluation
+See [new benchmark protocol, reproduction and limitations](../docs/FRESH-CLASSIFIER-EVALUATION.md), [dataset](evidence/fresh-authored-evaluation.json), [metrics](evidence/fresh-authored-results.json) and [verified MLflow run](evidence/fresh-authored-mlflow.json). This is evaluation-only on 80 newly authored prompts, plus eight separate routing checks, not training or actual-student data collection.

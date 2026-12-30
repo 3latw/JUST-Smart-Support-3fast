@@ -113,6 +113,7 @@ The three classifier training runs are tracked with MLflow; the selected Linear 
 ## Documentation
 
 - [Student-origin dataset, frozen-model evaluation and mixed-data training experiment](docs/STUDENT-FIELD-EVALUATION.md) — 60 examples; the original frozen SVM achieved 48.33%. Refined hybrid routing scored 58/60 (96.67%) on those SAME inspected examples, not a new holdout; the remaining two go to manual review. The experimental mixed model was not promoted. [Hybrid results and tracked run](ml/evidence/student-field-hybrid-mlflow.json).
+- [Newly authored bilingual frozen benchmark](docs/FRESH-CLASSIFIER-EVALUATION.md) — 66/80 categories correct (82.5%), versus 61/80 raw SVM. Conservative routing accepted 17/80; 6/8 separate routing probes passed. Not new actual-student data; limitations and MLflow evidence included.
 - [GP2 delivery and project management board](https://github.com/users/3latw/projects/1) (created 31 December 2026; milestones and remaining tasks).
 - [Actual local Ollama verification results](docs/ollama-live-results.json) and [test scope and limitations](docs/VERIFICATION.md#actual-ollama-test-and-launcher-fix--31-december-2026).
 

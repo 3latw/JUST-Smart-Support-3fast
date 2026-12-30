@@ -75,3 +75,7 @@ The production runtime now combines the original, unchanged linear SVM artifact 
 Reproduce with `node scripts/field-evaluation.js ml/evidence/student-field-evaluation.json work/hybrid-results.json --hybrid`. Log a separate run using `python ml/log_field_evaluation.py --result work/hybrid-results.json --output work/hybrid-run.json --tracking-dir work/hybrid-tracking`.
 
 [Measured regression results](../ml/evidence/student-field-hybrid-results.json) · [MLflow run and metrics](../ml/evidence/student-field-hybrid-mlflow.json). The MLflow record is tagged tuned-regression and does not represent new model training.
+
+## 6. Newly authored bilingual frozen benchmark
+
+A separate, post-freeze benchmark uses 80 fictional new prompts, balanced across Arabic/English and the eight ordinary categories, plus eight uncertainty/protected-routing probes. The hybrid classifier matched 66/80 (82.50%) versus 61/80 (76.25%) for the raw SVM of the frozen implementation. It automatically routed 17/80 correctly with zero incorrect automatic decisions, but sent 63/80 to review. The separate policy checks passed 6/8, exposing an Arabic combined-issue routing failure and an Arabic protected mental-health routing failure. See [new benchmark, evidence and limitations](FRESH-CLASSIFIER-EVALUATION.md). The authored prompts are not new real student responses or independently adjudicated field data.
