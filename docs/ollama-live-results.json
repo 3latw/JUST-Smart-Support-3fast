@@ -1,0 +1,105 @@
+{
+  "executedAt": "2026-12-30T23:24:17.645Z",
+  "model": "qwen2.5:1.5b",
+  "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "ollamaVersion": "0.40.26",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logicalCPUs": 9,
+    "memoryGiB": 9.73,
+    "threads": 3,
+    "keepAlive": "2m",
+    "node": "v24.24.0"
+  },
+  "cases": [
+    {
+      "name": "Launcher startup with installed model",
+      "pass": true,
+      "build": "gp2-jwt-rest-6",
+      "ollamaEnabled": true,
+      "launcherReady": true
+    },
+    {
+      "name": "Existing server recognized",
+      "pass": true,
+      "exitCode": 0
+    },
+    {
+      "name": "Unauthenticated assistant blocked",
+      "pass": true,
+      "httpStatus": 401
+    },
+    {
+      "name": "English programming (JSON)",
+      "pass": true,
+      "question": "Explain pointers in C++ with a short example.",
+      "language": "en",
+      "httpStatus": 200,
+      "mode": "local-ai",
+      "elapsedMs": 15129,
+      "firstPreviewMs": null,
+      "previewCount": 0,
+      "answer": "In C++, a pointer is a variable that holds the memory address of another variable. It is a type of variable that can store the memory address of another variable. Pointers are used to manipulate and access the memory of other variables, and they can be used to dynamically allocate and deallocate memory.",
+      "links": [
+        {
+          "title": "E-learning",
+          "url": "https://elearn.just.edu.jo"
+        },
+        {
+          "title": "E-learning sign-in guide",
+          "url": "https://elearn.just.edu.jo/help/elearning.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Arabic programming (stream)",
+      "pass": true,
+      "question": "اشرحلي المؤشر في C++ مع مثال صغير.",
+      "language": "ar",
+      "httpStatus": 200,
+      "mode": "local-ai",
+      "elapsedMs": 10608,
+      "firstPreviewMs": 7316,
+      "previewCount": 57,
+      "answer": "في C++, المؤشر هو نوع من العناصر التي تستخدم لنقل البيانات بين المصفوفات أو المجموعات. على سبيل المثال، يمكنك استخدام المؤشر لنقل البيانات من المصفوفة إلى المجموعة أو العكس. هنا مثال صغير:",
+      "links": []
+    },
+    {
+      "name": "University guidance (stream)",
+      "pass": true,
+      "question": "كيف أسترجع كلمة مرور نظام التعلم الإلكتروني؟",
+      "language": "ar",
+      "httpStatus": 200,
+      "mode": "local-ai",
+      "elapsedMs": 3231,
+      "firstPreviewMs": 639,
+      "previewCount": 39,
+      "answer": "عذراً، لا يمكنني مساعدتك في استعادة كلمة المرور الخاصة بك. يرجى التواصل مع الدعم الفني للنظام لمساعدتك في هذا الأمر.",
+      "links": [
+        {
+          "title": "دليل الطالب",
+          "url": "https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/student-guide.aspx"
+        }
+      ]
+    }
+  ],
+  "loadedModels": [
+    {
+      "name": "qwen2.5:1.5b",
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "size": 1173136342,
+      "sizeVram": 0,
+      "contextLength": 4096
+    }
+  ],
+  "launcherLog": [
+    "Ollama is ready with qwen2.5:1.5b.",
+    "JUST Smart Support listening on port 43133 (demo)",
+    "Keep this window open while using the website. Press Ctrl+C to stop the website.",
+    "Open http://127.0.0.1:43133/"
+  ],
+  "passed": 6,
+  "failed": 0
+}

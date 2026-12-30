@@ -136,3 +136,31 @@ The API adds PUT /api/ticket?id=… for authorized ticket status replacement, DE
 **Actual Postman collection execution:** Newman 6.2.1 executed 16 HTTP requests and 29 assertions; zero failures. The [collection](postman/JUST-Smart-Support.postman_collection.json) and [sanitized results](postman/results.json) are included. Reproduce using `node scripts/postman-check.js`. The runner provisions and removes its own demo SQLite database, omits raw cookie/token/body data from its published summary, and is also configured in CI.
 
 **Local concurrent-user load check:** 1,440 authenticated HTTP requests across 1, 10, 25 and 50 concurrent synthetic users, with zero failures. At 50 users (800 requests), measured p95 latency was 178.45 ms and throughput 515.18 requests/second. All profiles met the proposed local criterion of zero errors and p95 under 2,000 ms. Latency increased as concurrency rose; therefore the result does not claim absence of degradation. The measured environment was Linux x64, Node 24.24.0, AMD EPYC 7763, 9 available parallel workers, local disk SQLite and loopback HTTP. Login/registration setup, live Ollama, email and external network latency were excluded. Reproduce using `node scripts/load-check.js`; [raw measurements](load-results.json) contain no private data. Higher concurrency and sustained production capacity remain unverified.
+
+
+## Actual Ollama test and launcher fix — 31 December 2026
+
+Executed using the actual official Ollama **0.40.26**, not a mock or a cloud LLM, with the installed **qwen2.5:1.5b** model (Q4_K_M; digest `65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b`). Test used an isolated demo database and local JWT-authenticated HTTP requests; the actual student assistant API returned `mode: local-ai` for all three questions. The Ollama process reported the model loaded on CPU (0 bytes of GPU VRAM), context 4096; Linux x64 AMD EPYC 7763, 9 logical CPUs, 9.73 GiB RAM, three inference threads, two-minute retention. No actual student data or external email was used.
+
+**Before fix:** the real service and model were detected but the Windows launcher's Node.js entry point exited with code 1 and “JUST Smart Support did not respond on port 3097.” The cause was a stale expected build identifier after JWT changes. **After fix:** both `/api/config` and `start-local.js` read one shared build constant. Fresh startup and repeat launch with the same running server passed; a new automated regression test covers the launcher without needing Ollama. The Windows CMD wrapper itself was not executed on Linux. After the fix, the full local `npm run check` passed: **108 automated tests, zero failures or skips**, and the documentation inventory check passed (22 tables and 56 routes).
+
+| Live test | Observed result | Total time | First preview |
+|---|---|---:|---:|
+| Start with installed Ollama model | Model detected, application ready | — | — |
+| Start again against same server | Recognized running server; exit 0 | — | — |
+| Unauthenticated assistant call | HTTP 401 | — | — |
+| English C++ pointer question (JSON) | HTTP 200, local-ai | 15.129 s | not streamed |
+| Arabic C++ pointer question (NDJSON) | HTTP 200, local-ai, 57 preview events | 10.608 s | 7.316 s |
+| Arabic e-learning password question (NDJSON) | HTTP 200, local-ai, 39 preview events | 3.231 s | 0.639 s |
+
+**Transport/integration smoke test: 6/6 passed**; the pass condition checks application readiness, access control, non-empty real model answers, and streaming where required. It does not measure answer accuracy. Manual inspection: the English pointer definition is broadly correct but lacks a requested code example and shows unrelated e-learning links; the Arabic pointer explanation is inaccurate and omits an example; the password response refers to support rather than providing useful recovery steps. This is a small-model quality limitation; the model is not a reliable substitute for approved university guidance. These timings are from this Linux environment, not the team's Windows laptop, and should not be generalized.
+
+Reproduce with the actual local service and the model installed:
+```sh
+ollama pull qwen2.5:1.5b
+node scripts/ollama-live-check.js work/ollama-live-results.json
+```
+
+Ensure Ollama is already running before executing the script. It creates its own isolated temporary demo in memory, authenticates via a demo account, checks the HTTP API, and stops that application process at the end. [Raw measured results](ollama-live-results.json) contain only synthetic example questions, answers and timing metadata; no JWTs, passwords, or actual ticket records. On the user's Windows computer use Start-JUST.cmd for the normal demo.
+
+[GP2 delivery board](https://github.com/users/3latw/projects/1) created and linked to the repository on 31 December 2026. It records retrospective completed milestones and outstanding tasks, not invented dated sprint histories. The team opted not to configure external email for the demo; in-system notifications remain. External email was originally requested by the supervisor, so approval of its omission is still to be confirmed. Actual student problem examples and independent real-data evaluation remain pending.

@@ -1,3 +1,4 @@
+import {APP_BUILD} from './build-info.js';
 import {spawn} from 'node:child_process';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
@@ -21,7 +22,7 @@ async function appStatus(){
  const response=await probe(appUrl+'api/config');
  if (!response)return 'offline';
  const info=response.ok?await response.json().catch(()=>null):null;
- if(info?.version===2 && info.appName==='JUST Smart Support 3')return info.build==='ollama-fast-incidents-review-5'?(info.ollamaEnabled?'ready':'ready-no-ollama'):'outdated';
+ if(info?.version===2 && info.appName==='JUST Smart Support 3')return info.build===APP_BUILD?(info.ollamaEnabled?'ready':'ready-no-ollama'):'outdated';
  return 'occupied';
 }
 

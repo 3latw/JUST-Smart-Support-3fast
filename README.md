@@ -112,6 +112,9 @@ The three classifier training runs are tracked with MLflow; the selected Linear 
 
 ## Documentation
 
+- [GP2 delivery and project management board](https://github.com/users/3latw/projects/1) (created 31 December 2026; milestones and remaining tasks).
+- [Actual local Ollama verification results](docs/ollama-live-results.json) and [test scope and limitations](docs/VERIFICATION.md#actual-ollama-test-and-launcher-fix--31-december-2026).
+
 - [GP2 implementation report and supervisor requirement mapping](docs/GP2-REPORT.md)
 - [API contracts](docs/API.md), [generated route inventory](docs/API-inventory.md), and [Postman collection](docs/postman/JUST-Smart-Support.postman_collection.json) with [execution evidence](docs/postman/results.json).
 - [Local concurrent-user benchmark](docs/load-results.json), reproduced using `node scripts/load-check.js` (no real accounts or live Ollama).

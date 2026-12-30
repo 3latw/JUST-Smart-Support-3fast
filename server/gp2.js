@@ -1,3 +1,4 @@
+import {APP_BUILD} from './build-info.js';
 import {id,now,HttpError,requireText,emailOf,passwordOf,safeUser,canAccess,sensitive} from './security.js';
 import {createTicketService,ticketSelect} from './ticket-service.js';
 import {ticketCategories,protectedCategories,priorities,departmentDefinitions,canonicalDepartment,cosineMatches,incidentReview,normalizeText} from './intelligence.js';
@@ -18,7 +19,7 @@ export async function installGp2(ctx){
  const {register,db,guard,config,createUser,audit}=ctx,s=await createTicketService(ctx);
  if(config.demo)await seedFaqs(db);
  installDataset(ctx);
- register('GET','/api/config',async()=>({demo:config.demo??false,...(config.demo?{demoAccounts,demoPassword}:{}),aiEnabled:!!(config.ollamaModel||(config.aiKey&&config.aiModel)),cloudChatAvailable:!!(config.cloudChatEnabled&&config.aiKey&&config.aiModel),categories:[...ticketCategories,...protectedCategories],departments:(await db.query('SELECT * FROM departments ORDER BY id')).map(d=>({id:d.id,ar:d.name_ar,en:d.name_en})),priorities,model:s.model?{name:s.model.name,trainingSource:s.model.trainingSource,threshold:s.model.threshold}:null,version:2,build:'gp2-jwt-rest-6',ollamaEnabled:!!config.ollamaModel,appName:'JUST Smart Support 3'}));
+ register('GET','/api/config',async()=>({demo:config.demo??false,...(config.demo?{demoAccounts,demoPassword}:{}),aiEnabled:!!(config.ollamaModel||(config.aiKey&&config.aiModel)),cloudChatAvailable:!!(config.cloudChatEnabled&&config.aiKey&&config.aiModel),categories:[...ticketCategories,...protectedCategories],departments:(await db.query('SELECT * FROM departments ORDER BY id')).map(d=>({id:d.id,ar:d.name_ar,en:d.name_en})),priorities,model:s.model?{name:s.model.name,trainingSource:s.model.trainingSource,threshold:s.model.threshold}:null,version:2,build:APP_BUILD,ollamaEnabled:!!config.ollamaModel,appName:'JUST Smart Support 3'}));
  register('POST','/api/classify',async({user,data})=>{guard(user);return s.suggest(requireText(data.text,'Text',6000))});
  register('POST','/api/tickets',({user,data})=>s.create(user,data));
  register('GET','/api/tickets',async({user,req})=>{
