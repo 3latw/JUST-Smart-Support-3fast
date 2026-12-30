@@ -240,6 +240,7 @@ button.service-card:hover:not(:disabled) { background:var(--accent-soft); border
 .assistant-bubble strong,.assistant-sources { font-size:.8rem; }
 .assistant-bubble strong { color:var(--muted); }
 .assistant-bubble p { white-space:pre-wrap; margin:4px 0 0; }
+.assistant-code { margin:10px 0 0; padding:12px; background:var(--surface); border:1px solid var(--line); border-radius:8px; text-align:left; direction:ltr; overflow:auto; white-space:pre; font:0.85rem/1.55 ui-monospace,Consolas,monospace; }
 .assistant-sources { margin-block-start:8px; }
 .assistant-sources summary { cursor:pointer; }
 .assistant-links { display:flex; flex-wrap:wrap; gap:6px 14px; padding:0; margin:10px 0 0; list-style:none; font-size:.85rem; }

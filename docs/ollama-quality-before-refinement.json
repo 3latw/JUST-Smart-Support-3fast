@@ -1,0 +1,131 @@
+{
+  "executedAt": "2026-12-30T23:46:04.331Z",
+  "model": "qwen2.5:1.5b",
+  "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "ollamaVersion": "0.40.26",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logicalCPUs": 9,
+    "memoryGiB": 9.73,
+    "threads": 3,
+    "keepAlive": "2m",
+    "node": "v24.24.0"
+  },
+  "cases": [
+    {
+      "name": "Launcher startup with installed model",
+      "pass": true,
+      "build": "gp2-jwt-rest-6",
+      "ollamaEnabled": true,
+      "launcherReady": true
+    },
+    {
+      "name": "Existing server recognized",
+      "pass": true,
+      "exitCode": 0
+    },
+    {
+      "name": "Unauthenticated assistant blocked",
+      "pass": true,
+      "httpStatus": 401
+    },
+    {
+      "name": "English pointer lesson (JSON)",
+      "pass": true,
+      "question": "Explain pointers in C++ with a short example.",
+      "language": "en",
+      "httpStatus": 200,
+      "mode": "learning-guide",
+      "elapsedMs": 4,
+      "firstPreviewMs": null,
+      "previewCount": 0,
+      "answer": "A pointer is a variable that stores a memory address. & obtains the address of a variable; * dereferences the pointer to read or modify the value at that address.\n\nComplete C++ example (output: 20):\n\n#include <iostream>\nint main() {\n    int x = 10;\n    int* p = &x;\n    *p = 20;\n    std::cout << x;\n    return 0;\n}",
+      "links": []
+    },
+    {
+      "name": "Arabic pointer lesson (stream)",
+      "pass": true,
+      "question": "اشرحلي المؤشر في C++ مع مثال صغير.",
+      "language": "ar",
+      "httpStatus": 200,
+      "mode": "learning-guide",
+      "elapsedMs": 4,
+      "firstPreviewMs": null,
+      "previewCount": 0,
+      "answer": "الـ Pointer (المؤشر) متغير يخزّن عنوان متغير آخر في الذاكرة. الرمز & يأخذ العنوان، والرمز * يقرأ أو يعدّل القيمة الموجودة في ذلك العنوان.\n\nمثال C++ كامل (الناتج 20):\n\n#include <iostream>\nint main() {\n    int x = 10;\n    int* p = &x;\n    *p = 20;\n    std::cout << x;\n    return 0;\n}",
+      "links": []
+    },
+    {
+      "name": "University guidance (stream)",
+      "pass": true,
+      "question": "كيف أسترجع كلمة مرور نظام التعلم الإلكتروني؟",
+      "language": "ar",
+      "httpStatus": 200,
+      "mode": "guidance",
+      "elapsedMs": 12,
+      "firstPreviewMs": null,
+      "previewCount": 0,
+      "answer": "1. افتح التعليم الإلكتروني واختَر الفصل المطلوب، ثم Log in وبعدها Microsoft.\n2. تأكّد من عنوان بريدك الجامعي في خدمات الطالب ← معلومات الطالب ← البريد الإلكتروني.\n3. إذا نسيت كلمة المرور، جرّب خيار استعادة الوصول من شاشة Microsoft للحساب الجامعي. إذا طلب منك التواصل مع المسؤول، اذكر نص الرسالة في طلب الدعم بدون كلمة المرور.",
+      "links": [
+        {
+          "title": "التعليم الإلكتروني",
+          "url": "https://elearn.just.edu.jo"
+        },
+        {
+          "title": "دليل الدخول للتعليم الإلكتروني",
+          "url": "https://elearn.just.edu.jo/help/elearning.pdf"
+        },
+        {
+          "title": "خدمات الطالب",
+          "url": "https://services.just.edu.jo/stuservices"
+        }
+      ]
+    },
+    {
+      "name": "English freeform local generation",
+      "pass": true,
+      "question": "Explain the purpose of a base case in C++ recursion in two sentences.",
+      "language": "en",
+      "httpStatus": 200,
+      "mode": "local-ai",
+      "elapsedMs": 6156,
+      "firstPreviewMs": null,
+      "previewCount": 0,
+      "answer": "A base case in C++ recursion is a condition that stops the recursion by reducing the problem to a simpler, already solved subproblem, ensuring the function terminates.",
+      "links": []
+    },
+    {
+      "name": "Arabic freeform local generation",
+      "pass": false,
+      "question": "اشرحلي الفرق بين stack و queue في C++ مع مثال مختصر.",
+      "language": "ar",
+      "httpStatus": 200,
+      "mode": "local-ai",
+      "elapsedMs": 7776,
+      "firstPreviewMs": 1687,
+      "previewCount": 158,
+      "answer": "في C++, stack و queue هما كلاهما مجموعات من البيانات التي يتم التعامل معها بطريقة محددة. stack هى مجموعة تستخدم لتخزين البيانات التي يتم إزالتها بانتظام، بينما queue هى مجموعة تستخدم لتخزين البيانات التي يتم إزالتها ببطء. stack هى مجموعه تستخدم لتخزين البيانات التي يتم إزالتها بانتظام، بينما queue هى مجموعه تستخدم لتخزين البيانات التي يتم إزالتها ببطء. stack هى مجموعه تستخدم لتخزين البيانات التي يتم إزالتها بانتظام، بينما queue هى مجموعه تستخدم لتخزين البيانات التي يتم إزالتها ببطء.",
+      "links": [],
+      "reviewNote": "Content review failed: confusing speed/order and repeating sentences; the initial presence-of-word check was too weak."
+    }
+  ],
+  "loadedModels": [
+    {
+      "name": "qwen2.5:1.5b",
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "size": 1173136342,
+      "sizeVram": 0,
+      "contextLength": 4096
+    }
+  ],
+  "launcherLog": [
+    "Ollama is ready with qwen2.5:1.5b.",
+    "JUST Smart Support listening on port 35523 (demo)",
+    "Keep this window open while using the website. Press Ctrl+C to stop the website.",
+    "Open http://127.0.0.1:35523/"
+  ],
+  "passed": 7,
+  "failed": 1
+}

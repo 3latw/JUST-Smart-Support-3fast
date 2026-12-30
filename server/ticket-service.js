@@ -1,7 +1,7 @@
 import {id,now,HttpError,requireText,canAccess,sensitive} from './security.js';
 import {assessPriority} from './ollama-priority.js';
 import {migrateGp2} from './gp2-schema.js';
-import {loadClassifier,predict,detectPriority,canonicalCategory,canonicalDepartment,ticketCategories,protectedCategories,priorities,departmentFor} from './intelligence.js';
+import {loadClassifier,predictTicket,detectPriority,canonicalCategory,canonicalDepartment,ticketCategories,protectedCategories,priorities,departmentFor} from './intelligence.js';
 
 export const ticketSelect='SELECT t.*,m.* FROM tickets t JOIN ticket_meta m ON m.ticket_id=t.id';
 export async function createTicketService(ctx){
@@ -31,7 +31,7 @@ export async function createTicketService(ctx){
  };
  const mutate=async fn=>{const recipients=new Set();const result=await db.transaction(async tx=>{notificationRecipients.set(tx,recipients);return fn(tx)});for(const uid of recipients)event(uid);return result};
  const deadlines=async(tx,p,stamp)=>{const policy=await tx.one('SELECT * FROM sla_policies WHERE priority=?',p);return {due:new Date(+new Date(stamp)+policy.response_minutes*60000).toISOString(),resolution:new Date(+new Date(stamp)+policy.resolution_minutes*60000).toISOString()}};
- const suggest=async text=>{const classification=predict(text,model);return {...classification,...await assessPriority(text,classification.category,config),mode:model?'tfidf':'manual'}};
+ const suggest=async text=>{const classification=predictTicket(text,model);return {...classification,...await assessPriority(text,classification.category,config),mode:model?'hybrid':'manual'}};
  const list=async(t,user,tx=db)=>({...t,
   ...(user.role==='student'?{}:{student:await tx.one('SELECT name,university_id FROM users WHERE id=?',t.user_id)}),
   replies:await tx.query('SELECT r.id,r.message,r.created_at,u.role AS sender_role,u.name AS sender_name FROM replies r JOIN users u ON u.id=r.user_id WHERE r.ticket_id=? ORDER BY r.created_at',t.id),
@@ -53,7 +53,7 @@ export async function createTicketService(ctx){
    await tx.query('INSERT INTO tickets VALUES (?,?,?,?,?,?,?,?,?,?)',tid,user.id,title,description,cat,p,'open',stamp,stamp,null);
    await tx.query('INSERT INTO ticket_meta VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',tid,department,suggestion.category,suggestion.priority,suggestion.model,suggestion.confidence,department==='general'||protectedTicket?1:0,due.due,due.resolution,null,null,stamp);
    for(const f of validated)await tx.query('INSERT INTO attachments VALUES (?,?,?,?,?)',id(),tid,f.name,f.mime,f.data);
-   await history(tx,tid,user.id,'created',{suggestedCategory:suggestion.category,category:cat,suggestedPriority:suggestion.priority,priority:p,department,model:suggestion.model,categoryConfirmed:reviewed,priorityReason:suggestion.reason,prioritySource:suggestion.prioritySource,ollamaStatus:suggestion.ollamaStatus});
+   await history(tx,tid,user.id,'created',{suggestedCategory:suggestion.category,category:cat,suggestedPriority:suggestion.priority,priority:p,department,model:suggestion.model,classificationSource:suggestion.classificationSource||'protected-or-manual',categoryConfirmed:reviewed,priorityReason:suggestion.reason,prioritySource:suggestion.prioritySource,ollamaStatus:suggestion.ollamaStatus});
    if(data.recommendationId){const rec=await tx.one('SELECT * FROM recommendations WHERE id=? AND user_id=?',data.recommendationId,user.id);if(!rec)throw new HttpError(404,'Recommendation not found');if(rec.ticket_id||rec.resolved===1)throw new HttpError(409,'Recommendation already completed');await tx.query('UPDATE recommendations SET ticket_id=?,resolved=0,feedback_at=? WHERE id=?',tid,stamp,rec.id)}
    const ticket=await get(user,tid,tx);await inform(tx,ticket,'New support ticket / طلب دعم جديد',user.id);return ticket;
   });

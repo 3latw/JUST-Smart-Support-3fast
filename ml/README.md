@@ -95,3 +95,6 @@ The validator requires eight general categories, ar/en, the four priorities, an 
 ## Similarity thresholds
 
 Ticket duplicate lookup uses character TF-IDF/cosine with a 0.4 threshold; incident review uses a 0.25 hybrid heuristic with normalized descriptions and shared issue signals; FAQ retrieval uses 0.3. They are documented initial development settings, not validated production optima. Review positive and negative real examples with the supervisor before deployment. Linking incidents always requires a human; FAQ success always requires student confirmation.
+
+### Hybrid runtime regression
+The deployed model artifact is unchanged. See [the tuned 60-case hybrid regression](../docs/STUDENT-FIELD-EVALUATION.md#5-hybrid-routing-refinement-same-case-regression) and [separate logged MLflow run](evidence/student-field-hybrid-mlflow.json). The 96.67% score is not independent student test accuracy.

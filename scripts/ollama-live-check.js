@@ -54,9 +54,13 @@ try{
  const login=await post('/api/login',{identifier:student.identifier,password:demoPassword});
  assert.equal(login.status,200);cookie=login.headers.get('set-cookie').split(';')[0];
  const prompts=[
-  {name:'English programming (JSON)',question:'Explain pointers in C++ with a short example.',lang:'en',stream:false,wantsModel:true},
-  {name:'Arabic programming (stream)',question:'اشرحلي المؤشر في C++ مع مثال صغير.',lang:'ar',stream:true,wantsModel:true},
-  {name:'University guidance (stream)',question:'كيف أسترجع كلمة مرور نظام التعلم الإلكتروني؟',lang:'ar',stream:true,wantsModel:false},
+  {name:'English pointer lesson (JSON)',question:'Explain pointers in C++ with a short example.',lang:'en',stream:false,wantsModel:false,expectedMode:'learning-guide',quality:/memory address[\s\S]*int\* p = &x;[\s\S]*\*p = 20;/i},
+  {name:'Arabic pointer lesson (stream)',question:'اشرحلي المؤشر في C++ مع مثال صغير.',lang:'ar',stream:true,wantsModel:false,expectedMode:'learning-guide',quality:/عنوان[\s\S]*int\* p = &x;[\s\S]*\*p = 20;/},
+  {name:'University guidance (stream)',question:'كيف أسترجع كلمة مرور نظام التعلم الإلكتروني؟',lang:'ar',stream:true,wantsModel:false,expectedMode:'guidance',quality:/Microsoft[\s\S]*استعادة/},
+  {name:'English freeform local generation',question:'Explain the purpose of a base case in C++ recursion in two sentences.',lang:'en',stream:false,wantsModel:true,quality:/base case[\s\S]*(?:stop|terminat)/i},
+  {name:'Arabic stack and queue lesson',question:'اشرحلي الفرق بين stack و queue في C++ مع مثال مختصر.',lang:'ar',stream:true,wantsModel:false,expectedMode:'learning-guide',quality:/LIFO[\s\S]*FIFO[\s\S]*s\.top\(\)[\s\S]*q\.front\(\)/},
+  {name:'Arabic freeform recursion generation',question:'اشرح بالعربية لماذا نحتاج شرط إيقاف في recursion في C++ بجملة واحدة.',lang:'ar',stream:true,wantsModel:true,quality:/(?=.*(?:توقف|إيقاف|ايقاف|إنهاء|انهاء|تنتهي|تتوقف|توقّف|توقُّف))(?=.*(?:تكرار|استدعاء|تعاود|recursion|عودي|لا نهائي|لانهاية|الذات))/i},
+  {name:'Arabic local and global variable lesson',question:'ما الفرق بين متغير محلي ومتغير global في C++؟ اشرح بجملة قصيرة.',lang:'ar',stream:true,wantsModel:false,expectedMode:'learning-guide',quality:/محلي[\s\S]*(?:دال|نطاق|كتل|داخل)[\s\S]*(?:عام|global|عالمي|خارج)/i},
  ];
  for(const p of prompts){
   const start=performance.now();
@@ -76,7 +80,7 @@ try{
      }
     }
    }else final=await response.json();
-   const pass=response.ok&&typeof final?.answer==='string'&&final.answer.trim().length>10&&(!p.wantsModel||final.mode==='local-ai')&&(!p.stream||!p.wantsModel||previewCount>0);
+   const pass=response.ok&&typeof final?.answer==='string'&&final.answer.trim().length>10&&(!p.wantsModel||final.mode==='local-ai')&&(!p.stream||!p.wantsModel||previewCount>0)&&(!p.expectedMode||final.mode===p.expectedMode)&&(!p.quality||p.quality.test(final.answer));
    add(p.name,pass,{question:p.question,language:p.lang,httpStatus:response.status,mode:final?.mode??null,elapsedMs:Math.round(performance.now()-start),firstPreviewMs,previewCount,answer:final?.answer??null,links:final?.links??[]});
   }catch(error){add(p.name,false,{question:p.question,error:String(error),elapsedMs:Math.round(performance.now()-start)})}
  }

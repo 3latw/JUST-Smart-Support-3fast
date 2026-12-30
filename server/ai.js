@@ -8,6 +8,7 @@ import {matchUniversityKnowledge} from './university-knowledge.js';
 import {socialConversation} from './social-conversation.js';
 import {campusDirectoryAnswer} from './campus-directory.js';
 import {matchStudentLifeKnowledge} from './student-life-knowledge.js';
+import {programmingLesson} from './programming-lessons.js';
 
 export const categories={
  registration:['register','registration','enroll','withdraw','تسجيل','انسحاب','سحب','إضافة','اضافه'],
@@ -81,13 +82,15 @@ function usefulModelAnswer(value){
 
 // Keep the approved answer and department; use local AI to add tailored next steps.
 export async function answer(question,docs,config={}){
+ const lesson=programmingLesson(question,config.lang);
+ if(lesson)return {answer:lesson.answer,sources:[],links:[],mode:'learning-guide',code:lesson.code,answerSource:lesson.id,category:'general',support:{department:config.lang==='en'?'General':'عام',status:'answered',offerTicket:false}};
  const personal=interpersonalReply(question,config);
  if(personal)return personal;
  let attempted=false;
  const turnConfig={...config,onOllamaAttempt:()=>{attempted=true}};
  const result=await answerBase(question,docs,turnConfig);
  // Never retry a failed or rejected model answer in the enhancement pass.
- if(attempted||!config.ollamaModel||!config.ollamaEnhance||!['guidance','clarify','official-knowledge','retrieval'].includes(result.mode)||result.support?.status==='resolved'||['medical','mental_health'].includes(result.category))return result;
+ if(attempted||result.answerSource==='verified-account-recovery'||result.support?.offerTicket===false||!config.ollamaModel||!config.ollamaEnhance||!['guidance','clarify','official-knowledge','retrieval'].includes(result.mode)||result.support?.status==='resolved'||['medical','mental_health'].includes(result.category))return result;
  const turns=Array.isArray(config.history)?config.history.slice(-4).filter(t=>['user','assistant'].includes(t?.role)&&typeof t.content==='string').map(t=>({role:t.role,content:t.content.slice(0,350)})):[];
  const protectedHistory=Array.isArray(config.history)&&config.history.some(t=>t?.role==='user'&&typeof t.content==='string'&&['medical','mental_health'].includes(findJustCase(t.content)?.category||studentTopic(t.content)?.category||classify(t.content).category));
  const local=await requestOllama('chat',{format:'json',options:{temperature:0.2,num_predict:320},messages:[
@@ -153,6 +156,7 @@ async function answerBase(question,docs,config={}){
   caseSources:matchedCase?.category===key?matchedCase.sources:undefined});
 
  function finish(response, outcome, modelCategory, matchedCase){
+  if(programmingQuestion)return {...response,category:'general',sources:[],links:[],support:{department:ar?'عام':'General',status:outcome,offerTicket:false}};
   const proposed = matchedCase?.category || (category === 'general' && !knownCase && !nonSupportQuestion && Object.hasOwn(supportDepartments,modelCategory) ? modelCategory : category);
   const department=supportDepartments[proposed][ar?0:1];
   const status = explicitOutcome || outcome;
@@ -170,6 +174,7 @@ async function answerBase(question,docs,config={}){
   return finish({answer:hit.excerpt,sources:[],mode:'guidance'},'answered',undefined,{category:hit.department==='general'?category:hit.department,sources:hit.keys});
  }
 
+ if (['learningPasswordReset','reset'].includes(interpreted?.step))return {...finish(guidance,interpreted.step==='missingLink'?'needs-support':'try-step'),answerSource:'verified-account-recovery'};
  if (explicitOutcome==='resolved') return finish({answer:ar?'تمام، منيح إنها زبطت. إذا صار معك إشي ثاني احكيلي.':'Glad it worked. Let me know if anything else comes up.',sources:[],mode:'guidance'},'resolved');
  const referenceFollowup=/^(?:طيب\s+)?(?:شو|وين|ايش)\s+(?:ال)?رابط(?:ه|ها|هم)?[؟?!.\s]*$|^(?:what(?:'s| is)|where is) (?:the |its )?link[?!.\s]*$/i.test(normalize(question));
  const knowledgeQuestion=referenceFollowup && previousQuestions.length ? previousQuestions.at(-1) : question;
@@ -199,8 +204,8 @@ async function answerBase(question,docs,config={}){
   ? 'بما إن الخطوة الأولى ما نفعت، افتح نفس الخدمة من الرابط الرسمي تحت الرد. شوف إذا المشكلة إن الخيار مش ظاهر، أو ظهر خطأ، أو الطلب لسه قيد المراجعة. إذا بدها متابعة من القسم، اذكر أي حالة ظهرت وشو جرّبت بالطلب.'
   : 'Since the first step did not work, reopen the service from its official link below. Check whether an option is missing, there is an error, or the request is pending. If the department needs to check, include what you saw and tried in the ticket.',sources:[],mode:'guidance'},'needs-support');
  if (interpreted?.step) return finish(guidance,handoffStep?'needs-support':'try-step');
- let sources = retrieve(question,docs);
- if (!sources.length && currentCategory === 'general' && previousQuestions.length) {
+ let sources = programmingQuestion?[]:retrieve(question,docs);
+ if (!programmingQuestion && !sources.length && currentCategory === 'general' && previousQuestions.length) {
   sources = retrieve(conversationQuestion,docs);
  }
  const officialMatches=(!nonSupportQuestion || (termRequest&&!programmingQuestion)) && !explicitOutcome && !mentionsDemo(question)
@@ -210,7 +215,7 @@ async function answerBase(question,docs,config={}){
    (!nextGuide || closestGuide.score>=nextGuide.score*1.2) && (closestGuide.matched>=2 || termRequest)) {
   return fromOfficialGuide(closestGuide);
  }
- if (activeTopic && !sources.length) {
+ if (!programmingQuestion && activeTopic && !sources.length) {
   const needsReview = sensitiveCategory(category) || ['payments','aid','records','campus','activities','id'].includes(activeTopic.key);
   return finish({...guidance,answer:activeTopic.guidance[ar?0:1],mode:'guidance'},needsReview?'needs-support':'try-step');
  }
@@ -219,9 +224,9 @@ async function answerBase(question,docs,config={}){
  const instructions = language === 'Arabic'
   ? 'أنت مساعد محادثة لطلبة جامعة العلوم والتكنولوجيا الأردنية. جاوب مباشرة وبعربي واضح. ابدأ بخطوات عملية للمشكلة، واذكر اسم الشاشة أو الخيار إذا هو موثّق. إذا في أكثر من احتمال، اعطِ خطوة مناسبة لكل حالة واضحة واسأل سؤال متابعة محدد عند الحاجة. لا تكتفي بالإحالة للدعم. لا تعيد الخطوات اللي جرّبها الطالب. في البرمجة استعمل اللغة المطلوبة وأعط مثالًا قصيرًا مكتملًا. حقائق الجامعة ومواعيدها من المصادر المعتمدة فقط. لا تخترع روابط أو جهات. ميّز البيانات التجريبية ولا تدّعي إنك فحصت موقعًا أو حسابًا. لا تطلب كلمات مرور أو رموز تحقق ولا تقدّم تشخيصًا طبيًا.'
   : 'You assist Jordan University of Science and Technology students. Start with concrete steps for the issue, including screen and option names when documented. When there are several likely causes, give a first step for each and ask one focused follow-up when needed. Do not merely refer the student to support. Move past steps already attempted. Use the programming language requested and give a short, complete example. Use only approved sources for university facts and dates. Do not invent links or offices. Label demo data and never claim to have checked a website or account. Do not request credentials or give medical diagnoses.';
- const officialSources=[...searchExtendedKnowledge(question,lang),...officialMatches.map(({title,url,excerpt})=>({title,url,excerpt}))].slice(0,5);
- const reference = JSON.stringify([...sources,...officialSources,...referencesFor(category)].slice(0,5).map(source => ({...source,excerpt:(source.excerpt||'').slice(0,450)})));
- const safeSteps = guidance.mode === 'guidance' ? guidance.answer : '';
+ const officialSources=programmingQuestion?[]:[...searchExtendedKnowledge(question,lang),...officialMatches.map(({title,url,excerpt})=>({title,url,excerpt}))].slice(0,5);
+ const reference = JSON.stringify([...sources,...officialSources,...(programmingQuestion?[]:referencesFor(category))].slice(0,5).map(source => ({...source,excerpt:(source.excerpt||'').slice(0,450)})));
+ const safeSteps = !programmingQuestion&&guidance.mode === 'guidance' ? guidance.answer : '';
  const modelHistory = history.map(turn => turn.role === 'user' ? {...turn,content:clarifyProgrammingNames(turn.content)} : turn);
  const formatInstruction = 'Return one JSON object with keys answer, category, outcome. answer is your concise, useful reply (include a short code example if requested). category must be one of '+Object.keys(supportDepartments).join(', ')+'. Use student_affairs for financial and campus services, and course for issues with classes or assessments. outcome is answered, try-step (an actionable step to try), clarify (one targeted question), or needs-support (you cannot solve it, lack evidence, or staff must check it). If asked for a university-specific procedure, deadline or contact and the excerpts do not contain it, say you cannot verify it and set outcome to needs-support. Never say a ticket was sent.';
  const messages = [{role:'system',content:`${instructions}\n${formatInstruction}\n${ar ? 'مقتطفات المصادر المعتمدة:' : 'Approved source excerpts:'} ${reference}\n${ar ? 'خطوات دعم ممكن تساعد:' : 'Relevant general helpdesk steps:'} ${safeSteps}`},...modelHistory,{role:'user',content:clarifyProgrammingNames(question)}];
@@ -239,13 +244,16 @@ async function answerBase(question,docs,config={}){
  }
  const candidates = !nonSupportQuestion && !sources.length && !mentionsDemo(question) ? candidateJustCases(category,question) : [];
  const shortMessages=[messages[0],...messages.slice(1,-1).slice(-4).map(turn=>({...turn,content:turn.content.slice(0,350)})),messages.at(-1)];
- const localMessages=candidates.length ? [
+ const programmingInstructions=ar
+  ? 'أنت مدرس برمجة. أجب بالعربية الفصحى البسيطة عن السؤال مباشرة. عرّف المفهوم واذكر كيف يعمل والسبب الصحيح، لا تستخدم وصفاً عاماً أو تعيد نفس الجملة. احتفظ بالمصطلح التقني بالإنجليزية بين قوسين. إذا طلب مثالاً، أعط كوداً قصيراً ومكتملاً باللغة المطلوبة مع الناتج المتوقع. إذا لم تعرف، قل ذلك. أرجع JSON فقط بمفتاح answer.'
+  : 'Answer only the programming question. Explain the concept in two sentences. If an example is requested, provide a short complete code example in the requested language and its expected output. Do not invent facts. Return JSON with the single key answer.';
+ const localMessages=programmingQuestion?[{role:'system',content:programmingInstructions},...shortMessages.slice(1)]:candidates.length ? [
   {...messages[0],content:messages[0].content+
    '\nIf the student clearly describes one of these service cases in different words, add its numeric caseId to the JSON. Leave caseId unset for vague or unrelated questions. Do not choose based only on the department. Cases: '+
    JSON.stringify(candidates.map(entry=>({id:entry.id,ar:entry.labels.ar,en:entry.labels.en})))},
   ...shortMessages.slice(1)
  ] : shortMessages;
- const result = await requestOllama('chat',{messages:localMessages,format:'json',options:{temperature:0.1,num_predict:320}},{...config,onAnswerPreview:protectedTopic?undefined:config.onAnswerPreview});
+ const result = await requestOllama('chat',{messages:localMessages,format:'json',options:{temperature:0.1,num_predict:320,repeat_penalty:1.15}},{...config,onAnswerPreview:protectedTopic?undefined:config.onAnswerPreview});
  const content=result?.message?.content;
  const caseId=modelReply(content)?.caseId;
  const suggested=candidates.find(entry=>entry.id===caseId);
@@ -270,6 +278,7 @@ async function answerBase(question,docs,config={}){
    : 'I did not find a clear definition in the available guides. Share the term as it appears or tell me where you saw it.',
    sources:[],mode:'clarify'},'clarify');
  }
+ if(programmingQuestion)return finish({answer:ar?'ما قدرت أولّد شرح موثوق لهالسؤال حالياً. حدّد المفهوم أو ابعث الكود اللي بدك أشرحه.':'I could not generate a reliable explanation right now. Specify the concept or share the code you want explained.',sources:[],mode:'clarify'},'clarify');
  if (!sources.length) return finish(guidance,'needs-support');
  // Approved public excerpts only; never user text or private tickets.
  const summary = await requestOpenAI([

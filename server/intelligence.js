@@ -1,5 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {matchJustCases,supportConcepts} from './just-cases.js';
+import {domainIntent,protectedIntent} from './ticket-intent.js';
 
 export const ticketCategories=['registration','academic','technical','financial','scheduling','student_affairs','facilities','general'];
 export const protectedCategories=['medical','mental_health'];
@@ -22,7 +23,7 @@ export function characterCounts(text){
  return counts;
 }
 export function detectPriority(text,category='general'){
- const s=normalizeText(text);const humanRequired=protectedCategories.includes(category)||/medical|emergency|suicid|self harm|انتحار|طبي|طبية|نفسي|طوارئ/.test(s);
+ const s=normalizeText(text);const humanRequired=protectedCategories.includes(category)||!!protectedIntent(text);
  // Assess impact, deadline and necessity independently, rather than requiring an exact phrase.
  const issue=/cannot|can t|unable|error|wrong|failed|blocked|locked|closed|unavailable|not working|مش قادر|ما بقدر|ما بشتغل|مش راضي|خطا|مشكله|مشكلة|عطل|مش زابط|ما بزبط|ما بفتح|مسكر|مغلق|مقفل|محظور|بسكر|بسّكر|علق|عالق|رافض|مش فاتح|ما بيفتح|مش متاح|ما قدرت|مش قادره|ما زبط|انمنعت|وقف|ممنوع/.test(s);
  const necessity=/لازم|ضروري|مضطر|بدي الحق|بدّي الحق|قبل ما|ما معي وقت|رح يروح علي|رح يفوتني|must|need to|have to|before|will miss/.test(s);
@@ -143,7 +144,7 @@ export async function loadClassifier(path=new URL('../ml/artifacts/model.json',i
 }
 export function predict(text,model){
  const normalized=normalizeText(text);
- const sensitive=/counseling|mental health|suicid|self harm|hurt myself|انتحار|نفسي|ارشاد نفسي/.test(normalized)?'mental_health':/medical|clinic|health problem|emergency|طبي|عيادة|صحي|طوارئ/.test(normalized)?'medical':null;
+ const sensitive=protectedIntent(text);
  if(sensitive)return {category:sensitive,department:departmentFor(sensitive),confidence:1,reviewRequired:true,model:'protected-human-routing'};
  if(!model)return {category:'general',department:'general',confidence:0,reviewRequired:true,model:'manual-fallback'};
  const x=[];let norm=0;
@@ -153,4 +154,25 @@ export function predict(text,model){
  const confidence=1-Math.exp(-Math.max(0,ranked[0].score-ranked[1].score));
  const reviewRequired=!x.length||confidence<model.threshold;
  return {category:ranked[0].category,department:reviewRequired?'general':departmentFor(ranked[0].category),confidence,reviewRequired,model:model.name,trainingSource:model.trainingSource};
+}
+
+// Keep raw portable inference available for MLflow parity. The production
+// classifier combines it with auditable category evidence for dialect text.
+export function predictTicket(text,model){
+ const svm=predict(text,model);
+ if(protectedCategories.includes(svm.category)||!model)return svm;
+ const cue=domainIntent(text);
+ if(cue.score>=4&&cue.runnerUp>=4&&/\band (?:also |want|need|have)|\balso\b|وكمان|وايضا|وأيضاً|وبدي/.test(text.toLowerCase()))return {...svm,department:'general',reviewRequired:true,model:'hybrid-domain-svm',classificationSource:'multiple-requests',matchedSignals:cue.signals,svmCategory:svm.category,svmConfidence:svm.confidence};
+ if(cue.score>=4&&cue.score-cue.runnerUp>=2){
+  const agrees=cue.category===svm.category;
+  // The heuristic score is not a probability. Retain explicit human review
+  // when the evidence is ambiguous; no invented calibrated confidence.
+  return {category:cue.category,department:departmentFor(cue.category),confidence:agrees?svm.confidence:0,confidenceKind:agrees?'svm-margin':'not-calibrated',routingEvidenceScore:cue.score,reviewRequired:false,model:'hybrid-domain-svm',trainingSource:model.trainingSource,classificationSource:agrees?'rules-and-svm':'domain-rules',matchedSignals:cue.signals,svmCategory:svm.category,svmConfidence:svm.confidence};
+ }
+ if(cue.score>=3&&cue.runnerUp>=3&&cue.score-cue.runnerUp<2)return {...svm,category:cue.category,department:'general',reviewRequired:true,model:'hybrid-domain-svm',classificationSource:'conflicting-domain-signals',matchedSignals:cue.signals,svmCategory:svm.category,svmConfidence:svm.confidence};
+ // An unmatched dialect phrase is not evidence of a correct routing decision.
+ // Retain the SVM suggestion and require human review if the margin is weak
+ // or the description has no specific domain evidence.
+ const reviewRequired=svm.reviewRequired||cue.score===0||cue.category!==svm.category;
+ return {...svm,department:reviewRequired?'general':svm.department,reviewRequired,classificationSource:'svm',matchedSignals:cue.signals};
 }

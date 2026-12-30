@@ -1,0 +1,156 @@
+{
+  "executedAt": "2026-12-30T23:49:22.248Z",
+  "model": "qwen2.5:1.5b",
+  "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "ollamaVersion": "0.40.26",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logicalCPUs": 9,
+    "memoryGiB": 9.73,
+    "threads": 3,
+    "keepAlive": "2m",
+    "node": "v24.24.0"
+  },
+  "cases": [
+    {
+      "name": "Launcher startup with installed model",
+      "pass": true,
+      "build": "gp2-jwt-rest-7",
+      "ollamaEnabled": true,
+      "launcherReady": true
+    },
+    {
+      "name": "Existing server recognized",
+      "pass": true,
+      "exitCode": 0
+    },
+    {
+      "name": "Unauthenticated assistant blocked",
+      "pass": true,
+      "httpStatus": 401
+    },
+    {
+      "name": "English pointer lesson (JSON)",
+      "pass": true,
+      "question": "Explain pointers in C++ with a short example.",
+      "language": "en",
+      "httpStatus": 200,
+      "mode": "learning-guide",
+      "elapsedMs": 4,
+      "firstPreviewMs": null,
+      "previewCount": 0,
+      "answer": "A pointer is a variable that stores a memory address. & obtains the address of a variable; * dereferences the pointer to read or modify the value at that address.\n\nComplete C++ example (output: 20):\n\n#include <iostream>\nint main() {\n    int x = 10;\n    int* p = &x;\n    *p = 20;\n    std::cout << x;\n    return 0;\n}",
+      "links": []
+    },
+    {
+      "name": "Arabic pointer lesson (stream)",
+      "pass": true,
+      "question": "اشرحلي المؤشر في C++ مع مثال صغير.",
+      "language": "ar",
+      "httpStatus": 200,
+      "mode": "learning-guide",
+      "elapsedMs": 6,
+      "firstPreviewMs": null,
+      "previewCount": 0,
+      "answer": "الـ Pointer (المؤشر) متغير يخزّن عنوان متغير آخر في الذاكرة. الرمز & يأخذ العنوان، والرمز * يقرأ أو يعدّل القيمة الموجودة في ذلك العنوان.\n\nمثال C++ كامل (الناتج 20):\n\n#include <iostream>\nint main() {\n    int x = 10;\n    int* p = &x;\n    *p = 20;\n    std::cout << x;\n    return 0;\n}",
+      "links": []
+    },
+    {
+      "name": "University guidance (stream)",
+      "pass": true,
+      "question": "كيف أسترجع كلمة مرور نظام التعلم الإلكتروني؟",
+      "language": "ar",
+      "httpStatus": 200,
+      "mode": "guidance",
+      "elapsedMs": 13,
+      "firstPreviewMs": null,
+      "previewCount": 0,
+      "answer": "1. افتح التعليم الإلكتروني واختَر الفصل المطلوب، ثم Log in وبعدها Microsoft.\n2. تأكّد من عنوان بريدك الجامعي في خدمات الطالب ← معلومات الطالب ← البريد الإلكتروني.\n3. إذا نسيت كلمة المرور، جرّب خيار استعادة الوصول من شاشة Microsoft للحساب الجامعي. إذا طلب منك التواصل مع المسؤول، اذكر نص الرسالة في طلب الدعم بدون كلمة المرور.",
+      "links": [
+        {
+          "title": "التعليم الإلكتروني",
+          "url": "https://elearn.just.edu.jo"
+        },
+        {
+          "title": "دليل الدخول للتعليم الإلكتروني",
+          "url": "https://elearn.just.edu.jo/help/elearning.pdf"
+        },
+        {
+          "title": "خدمات الطالب",
+          "url": "https://services.just.edu.jo/stuservices"
+        }
+      ]
+    },
+    {
+      "name": "English freeform local generation",
+      "pass": true,
+      "question": "Explain the purpose of a base case in C++ recursion in two sentences.",
+      "language": "en",
+      "httpStatus": 200,
+      "mode": "local-ai",
+      "elapsedMs": 5023,
+      "firstPreviewMs": null,
+      "previewCount": 0,
+      "answer": "A base case is used to terminate the recursive process, ensuring that it does not continue indefinitely by providing an immediate solution when certain conditions are met.",
+      "links": []
+    },
+    {
+      "name": "Arabic stack and queue lesson",
+      "pass": true,
+      "question": "اشرحلي الفرق بين stack و queue في C++ مع مثال مختصر.",
+      "language": "ar",
+      "httpStatus": 200,
+      "mode": "learning-guide",
+      "elapsedMs": 6,
+      "firstPreviewMs": null,
+      "previewCount": 0,
+      "answer": "الـ Stack يعمل بمبدأ LIFO: آخر عنصر يدخل هو أول عنصر يخرج. أما Queue فتعمل بمبدأ FIFO: أول عنصر يدخل هو أول عنصر يخرج.\n\nمثال C++ كامل: نضيف 10 ثم 20؛ المكدس يعطينا 20 والطابور 10. الناتج 20 10.\n\n#include <iostream>\n#include <stack>\n#include <queue>\nint main() {\n    std::stack<int> s;\n    std::queue<int> q;\n    s.push(10); s.push(20);\n    q.push(10); q.push(20);\n    std::cout << s.top() << \" \" << q.front();\n    return 0;\n}",
+      "links": []
+    },
+    {
+      "name": "Arabic freeform recursion generation",
+      "pass": true,
+      "question": "اشرح بالعربية لماذا نحتاج شرط إيقاف في recursion في C++ بجملة واحدة.",
+      "language": "ar",
+      "httpStatus": 200,
+      "mode": "local-ai",
+      "elapsedMs": 4821,
+      "firstPreviewMs": 2392,
+      "previewCount": 48,
+      "answer": "في recursion في لغات مثل C++, الشرط الإيقاف يضمن أن تكون عملية التكرار محدودة، مما يساعد على تجنب الازدياد غير المقصود وتجنب الأخطاء.",
+      "links": []
+    },
+    {
+      "name": "Arabic freeform variable generation",
+      "pass": false,
+      "question": "ما الفرق بين متغير محلي ومتغير global في C++؟ اشرح بجملة قصيرة.",
+      "language": "ar",
+      "httpStatus": 200,
+      "mode": "local-ai",
+      "elapsedMs": 2773,
+      "firstPreviewMs": 741,
+      "previewCount": 48,
+      "answer": "في C++, متغير محلي هو المتغير الذي يحتفظ بأولويته الخاصة، بينما متغير الواجهة (أو عالم) هو المتغير الذي يمكنه الوصول إلى جميع المتغيرات في البرنامج.",
+      "links": []
+    }
+  ],
+  "loadedModels": [
+    {
+      "name": "qwen2.5:1.5b",
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "size": 1173136342,
+      "sizeVram": 0,
+      "contextLength": 4096
+    }
+  ],
+  "launcherLog": [
+    "Ollama is ready with qwen2.5:1.5b.",
+    "JUST Smart Support listening on port 33969 (demo)",
+    "Keep this window open while using the website. Press Ctrl+C to stop the website.",
+    "Open http://127.0.0.1:33969/"
+  ],
+  "passed": 9,
+  "failed": 1
+}

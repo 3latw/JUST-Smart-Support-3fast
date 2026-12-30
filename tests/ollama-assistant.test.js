@@ -46,7 +46,7 @@ test('expanded bilingual question bank includes verified sources for new areas',
 
 test('failed answer never invokes Ollama a second time for the same message',async()=>{
  let calls=0;
- const result=await answer('Explain pointers in C++ with an example',[],{lang:'en',ollamaModel:'test',ollamaEnhance:true,fetcher:async()=>{calls++;return new Response('',{status:503})}});
+ const result=await answer('Explain recursion in C++ with an example',[],{lang:'en',ollamaModel:'test',ollamaEnhance:true,fetcher:async()=>{calls++;return new Response('',{status:503})}});
  assert.equal(calls,1);
  assert.notEqual(result.mode,'local-ai');
 });
@@ -55,10 +55,10 @@ test('streaming preserves JSON escapes, Arabic and the final response',async()=>
  const {partialAnswer}=await import('../server/ai.js');
  assert.equal(partialAnswer('{"answer":"مرحبا \\u06'),'مرحبا ');
  assert.equal(partialAnswer('{"answer":"مرحبا \\nworld'), 'مرحبا \nworld');
- const parts=['{"answer":"A pointer ', 'stores an address. ', 'Example: int* p = &x;","category":"general","outcome":"answered"}'];
+ const parts=['{"answer":"A base case ', 'stops recursion. ', 'Example: if (n == 0) return 1;","category":"general","outcome":"answered"}'];
  const previews=[];
  let calls=0;
- const result=await answer('Explain pointers in C++ with an example',[],{lang:'en',ollamaModel:'test',ollamaEnhance:true,onAnswerPreview:value=>previews.push(value),fetcher:async(_url,options)=>{
+ const result=await answer('Explain recursion in C++ with an example',[],{lang:'en',ollamaModel:'test',ollamaEnhance:true,onAnswerPreview:value=>previews.push(value),fetcher:async(_url,options)=>{
   calls++;
   const body=JSON.parse(options.body);
   assert.equal(body.stream,true);assert.equal(body.keep_alive,'2m');assert.equal(body.options.num_thread,3);assert.equal(body.options.num_predict,320);
@@ -69,7 +69,7 @@ test('streaming preserves JSON escapes, Arabic and the final response',async()=>
  assert.equal(calls,1);
  assert.equal(result.mode,'local-ai');
  assert.ok(previews.length>=2);
- assert.equal(previews[0],'A pointer ');
+ assert.equal(previews[0],'A base case ');
  assert.equal(previews.at(-1),result.answer);
 });
 
@@ -77,22 +77,22 @@ test('HTTP stream respects authentication and emits previews before final while 
  const {createApp}=await import('../server/app.js');
  let release;
  const gate=new Promise(resolve=>{release=resolve});
- const data={answer:'A pointer stores a memory address.',category:'general',outcome:'answered'};
+ const data={answer:'A base case stops recursive calls.',category:'general',outcome:'answered'};
  const app=await createApp({demo:true,file:':memory:',schedulerInterval:0,ollamaModel:'test',ollamaEnhance:true,fetcher:async(_url,opts)=>{
   if(!JSON.parse(opts.body).stream)return Response.json({message:{content:JSON.stringify(data)}});
   const encoder=new TextEncoder();
   const row=(message,done=false)=>encoder.encode(JSON.stringify({message:{content:message},done})+'\n');
   return new Response(new ReadableStream({async start(controller){
-   controller.enqueue(row('{"answer":"A pointer '));
+   controller.enqueue(row('{"answer":"A base case '));
    await gate;
-   controller.enqueue(row('stores a memory address.","category":"general","outcome":"answered"}'));
+   controller.enqueue(row('stops recursive calls.","category":"general","outcome":"answered"}'));
    controller.enqueue(row('',true));controller.close();
   }}),{headers:{'Content-Type':'application/x-ndjson'}});
  }});
  await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
  t.after(async()=>{release();await app.close()});
  const base='http://127.0.0.1:'+app.server.address().port;
- const question={question:'Explain pointers in C++ with an example',lang:'en'};
+ const question={question:'Explain recursion in C++ with an example',lang:'en'};
  const post=(path,body,headers={})=>fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)});
  const anonymous=await post('/api/assistant',question,{Accept:'application/x-ndjson'});
  assert.equal(anonymous.status,401);

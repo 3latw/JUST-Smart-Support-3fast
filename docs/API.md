@@ -33,7 +33,7 @@ Student category confirmation does not override protected routing detected from 
 
 | Endpoint | Input | Output / rule |
 |---|---|---|
-| POST `/api/classify` | `text` | `category,department,priority,reason,confidence,reviewRequired,model,mode`; confidence is a transformed score margin, not a calibrated probability |
+| POST `/api/classify` | `text` | `category,department,priority,reason,confidence,reviewRequired,model,mode`; classificationSource and matchedSignals identify hybrid evidence; confidence is an SVM margin transform, not a calibrated probability (0 with confidenceKind=not-calibrated for rule-only routing) |
 | POST `/api/tickets` | `title,description`, optional `category,categoryConfirmed,recommendationId,files` | Ticket and metadata. Suggested and final labels stored separately. A sufficiently confident suggested/corrected category routes by mapping; model uncertainty or absence always routes to general review, even after student confirmation. Academic requests route to the Academic department through the category mapping; no additional student selector is used. |
 | GET `/api/tickets` | `q,category,priority,status,department,from,to,sort,offset,limit` | Scoped array. Sort: updated/created/priority/oldest. Default 50, maximum 200 per page. ISO date bounds include timestamps; UI converts end date to end of day UTC. |
 | GET `/api/ticket?id=…` | Ticket ID | Ticket, assigned department, SLA timestamps, replies, attachments, event history and optional incident |
@@ -46,7 +46,7 @@ Student category confirmation does not override protected routing detected from 
 | POST `/api/rate` | `ticketId,rating` | Owner student, closed ticket, integer 1–5 |
 | POST `/api/draft` | `ticketId,lang` | Staff-only optional editable reply draft, never automatically sent |
 | GET `/api/download?id=…` | Attachment ID | Authorized attachment with Content-Disposition and no-store |
-| POST `/api/assistant` | `question`, optional `lang,history,allowCloudChat` | Existing source-grounded conversation; optional external model sharing remains opt-in. The trained ticket classifier is independent. Send `Accept: application/x-ndjson` for streaming preview events followed by one final result; otherwise the original JSON response is returned. |
+| POST `/api/assistant` | `question`, optional `lang,history,allowCloudChat` | Existing source-grounded conversation; mode distinguishes local-ai generation, verified guidance and learning-guide (checked local C++ example, with optional code). Optional external model sharing remains opt-in. The trained ticket classifier is independent. Send `Accept: application/x-ndjson` for streaming preview events followed by one final result; otherwise the original JSON response is returned. |
 
 Files: at most two PDF, PNG, JPEG or TXT attachments, maximum 3 MB decoded each. File payload is `{name,mime,data}` where data is base64. Signature checks apply to images/PDF.
 

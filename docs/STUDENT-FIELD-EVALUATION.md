@@ -59,3 +59,19 @@ python ml/verify_tracking.py --index work/field-evaluation/mixed-candidate/mlflo
 node scripts/field-evaluation.js ml/evidence/student-field-evaluation.json work/field-evaluation/candidate-subset.json work/field-evaluation/mixed-candidate/model.json work/field-evaluation/mixed-candidate/split-manifest.json
 ```
 Reproduction creates new MLflow run IDs. Do not overwrite the deployed model or the synthetic baseline evidence. On a fresh checkout create the `work` directory before generating output files. Results are technical evaluation evidence, not real-user satisfaction results.
+
+## 5. Hybrid routing refinement (same-case regression)
+
+The production runtime now combines the original, unchanged linear SVM artifact with bilingual weighted domain phrase groups. A strong specific signal can override the SVM; conflicting signals, explicit multiple issues and vague descriptions require human review. Explicit medical and mental-health routing remains protected. Whole-word matching fixes the earlier false medical match inside the Arabic word for application. Rule evidence is not a calibrated probability; the API exposes the source and signal names and stores a zero confidence sentinel for rule-only overrides.
+
+| Measure | Original historical SVM evaluation | Refined hybrid, SAME inspected 60 cases |
+|---|---:|---:|
+| Correct category | 29/60 (48.33%) | 58/60 (96.67%) |
+| Correct automatically routed | 27/50 (54%) | 58/58 (100%) |
+| Manual review | 10 | 2 |
+
+**This is tuned regression evidence, not an independent test.** The 60 cases were inspected while refining domain cues, so the improvement does not estimate accuracy on future student requests. Both mismatched categories are routed to General Review. New Arabic and English descriptions, independent annotation and an untouched holdout remain necessary. The original synthetic model results and candidate-training run IDs are preserved. No additional model training is claimed.
+
+Reproduce with `node scripts/field-evaluation.js ml/evidence/student-field-evaluation.json work/hybrid-results.json --hybrid`. Log a separate run using `python ml/log_field_evaluation.py --result work/hybrid-results.json --output work/hybrid-run.json --tracking-dir work/hybrid-tracking`.
+
+[Measured regression results](../ml/evidence/student-field-hybrid-results.json) · [MLflow run and metrics](../ml/evidence/student-field-hybrid-mlflow.json). The MLflow record is tagged tuned-regression and does not represent new model training.
