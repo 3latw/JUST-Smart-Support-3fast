@@ -1,5 +1,5 @@
 import {createApp} from '../server/app.js';
-import {id,digest,now,token} from '../server/security.js';
+import {id,digest,now} from '../server/security.js';
 import {issueJwt,jwtKey} from '../server/jwt.js';
 import {mkdtemp,rm,mkdir,writeFile} from 'node:fs/promises';
 import {join,dirname} from 'node:path';

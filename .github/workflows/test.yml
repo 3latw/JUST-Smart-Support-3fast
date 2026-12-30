@@ -31,21 +31,7 @@ jobs:
   postgres:
     runs-on: ubuntu-latest
     services:
-      postman:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - run: node scripts/postman-check.js work/postman-results.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: postman-rest-verification
-          path: work/postman-results.json
-          if-no-files-found: error
-
-  postgres:
+      postgres:
         image: postgres:17
         env:
           POSTGRES_DB: just_test
@@ -116,4 +102,3 @@ jobs:
           curl --fail http://127.0.0.1:3000/
       - if: always()
         run: docker logs just-support-test || true
-

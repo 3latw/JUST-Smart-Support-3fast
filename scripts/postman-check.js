@@ -12,7 +12,9 @@ try{
  const raw=join(dir,'report.json');
  const base='http://127.0.0.1:'+app.server.address().port;
  const args=['exec','--yes','--package=newman@6.2.1','--','newman','run','docs/postman/JUST-Smart-Support.postman_collection.json','--env-var','baseUrl='+base,'--reporters','cli,json','--reporter-json-export',raw,'--timeout-request','10000'];
- const code=await new Promise((r,j)=>{const proc=spawn(process.platform==='win32'?'npm.cmd':'npm',args,{stdio:'inherit',shell:process.platform==='win32'});proc.once('error',j);proc.once('exit',r)});
+ const windows=process.platform==='win32';
+ const npmCli=join(dirname(process.execPath),'node_modules','npm','bin','npm-cli.js');
+ const code=await new Promise((r,j)=>{const proc=spawn(windows?process.execPath:'npm',windows?[npmCli,...args]:args,{stdio:'inherit'});proc.once('error',j);proc.once('exit',r)});
  const report=JSON.parse(await readFile(raw,'utf8'));
  // Only save redacted summary; never copy raw request headers, cookies, response bodies or tokens.
  const sanitized={executedDate:new Date().toISOString().slice(0,10),runner:'Newman 6.2.1',requests:report.run.stats.requests,assertions:report.run.stats.assertions,failed:report.run.failures.length,
