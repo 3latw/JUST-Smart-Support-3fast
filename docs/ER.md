@@ -1,6 +1,6 @@
 # Entity relationship diagram
 
-Generated from actual declared foreign keys. `users.department` is a legacy text field validated by application code, not a database foreign key. Event actor can be a user ID or `system`.
+Generated from actual declared foreign keys. `users.department` is a legacy text field validated by application code, not a database foreign key. Event actor can be a user ID or `system`. Cardinalities follow declared nullability and uniqueness; solid lines denote identifying relationships.
 
 ```mermaid
 erDiagram
@@ -113,7 +113,7 @@ erDiagram
         INTEGER reminder_percent
     }
     ticket_meta {
-        TEXT ticket_id PK
+        TEXT ticket_id PK, FK
         TEXT department_id FK
         TEXT suggested_category
         TEXT suggested_priority
@@ -143,7 +143,7 @@ erDiagram
         TEXT resolved_at
     }
     incident_links {
-        TEXT ticket_id PK
+        TEXT ticket_id PK, FK
         TEXT incident_id FK
         TEXT linked_at
     }
@@ -181,24 +181,24 @@ erDiagram
         INTEGER attempts
         TEXT created_at
     }
-    users ||--o{ sessions : "user_id"
-    users ||--o{ codes : "user_id"
-    users ||--o{ tickets : "user_id"
-    tickets ||--o{ replies : "ticket_id"
-    users ||--o{ replies : "user_id"
-    tickets ||--o{ attachments : "ticket_id"
-    users ||--o{ notifications : "user_id"
-    users ||--o{ appointments : "user_id"
-    departments ||--o{ dataset_submissions : "department"
+    users ||..o{ sessions : "user_id"
+    users ||..o{ codes : "user_id"
+    users ||..o{ tickets : "user_id"
+    tickets ||..o{ replies : "ticket_id"
+    users ||..o{ replies : "user_id"
+    tickets ||..o{ attachments : "ticket_id"
+    users ||..o{ notifications : "user_id"
+    users ||..o{ appointments : "user_id"
+    departments ||..o{ dataset_submissions : "department"
     tickets ||--o| ticket_meta : "ticket_id"
-    departments ||--o{ ticket_meta : "department_id"
-    tickets ||--o{ ticket_events : "ticket_id"
-    users ||--o{ incidents : "created_by"
+    departments ||..o{ ticket_meta : "department_id"
+    tickets ||..o{ ticket_events : "ticket_id"
+    users ||..o{ incidents : "created_by"
     tickets ||--o| incident_links : "ticket_id"
-    incidents ||--o{ incident_links : "incident_id"
-    users ||--o{ recommendations : "user_id"
-    faqs ||--o{ recommendations : "faq_id"
-    tickets ||--o{ recommendations : "ticket_id"
-    tickets ||--o{ job_events : "ticket_id"
-    users ||--o{ mail_outbox : "user_id"
+    incidents ||..o{ incident_links : "incident_id"
+    users ||..o{ recommendations : "user_id"
+    faqs ||..o{ recommendations : "faq_id"
+    tickets |o..o{ recommendations : "ticket_id"
+    tickets ||..o{ job_events : "ticket_id"
+    users ||..o{ mail_outbox : "user_id"
 ```

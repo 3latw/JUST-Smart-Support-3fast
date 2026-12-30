@@ -10,14 +10,14 @@ import {campusQuestionBank} from '../server/campus-question-bank.js';
 const root=new URL('../',import.meta.url),check=process.argv.includes('--check');
 const tables=[...schema,...gp2Schema].filter(s=>s.startsWith('CREATE TABLE')).map(sql=>{const [,name,body]=sql.match(/CREATE TABLE IF NOT EXISTS (\w+) \((.*)\)$/);return {name,columns:body.split(/,(?![^()]*\))/).map(c=>c.trim())}});
 const dictionary=['# Database dictionary','','Generated from `server/db.js` and `server/gp2-schema.js`; regenerate with `npm run docs`. Text timestamps use ISO 8601 UTC; booleans use integers for shared SQLite/PostgreSQL SQL.',''];
-const er=['# Entity relationship diagram','','Generated from actual declared foreign keys. `users.department` is a legacy text field validated by application code, not a database foreign key. Event actor can be a user ID or `system`.','','```mermaid','erDiagram'];
+const er=['# Entity relationship diagram','','Generated from actual declared foreign keys. `users.department` is a legacy text field validated by application code, not a database foreign key. Event actor can be a user ID or `system`. Cardinalities follow declared nullability and uniqueness; solid lines denote identifying relationships.','','```mermaid','erDiagram'];
 for(const table of tables){
  dictionary.push('## '+table.name,'','| Column | SQL declaration |','|---|---|',...table.columns.map(c=>{const [name,...rest]=c.split(' ');return '| '+name+' | '+rest.join(' ')+' |'}),'');
  er.push('    '+table.name+' {');
- for(const column of table.columns){const [name,type]=column.split(' ');er.push('        '+type+' '+name+(/PRIMARY KEY/.test(column)?' PK':/REFERENCES/.test(column)?' FK':''))}
+ for(const column of table.columns){const [name,type]=column.split(' ');er.push('        '+type+' '+name+(/PRIMARY KEY/.test(column)&&/REFERENCES/.test(column)?' PK, FK':/PRIMARY KEY/.test(column)?' PK':/REFERENCES/.test(column)?' FK':''))}
  er.push('    }');
 }
-for(const table of tables)for(const column of table.columns){const match=column.match(/^(\w+).*REFERENCES (\w+)\((\w+)\)/);if(match)er.push(`    ${match[2]} ||--${/PRIMARY KEY/.test(column)?'o|':'o{'} ${table.name} : "${match[1]}"`)}
+for(const table of tables)for(const column of table.columns){const match=column.match(/^(\w+).*REFERENCES (\w+)\((\w+)\)/);if(match){const primary=/PRIMARY KEY/.test(column),required=primary||/NOT NULL/.test(column),unique=primary||/\bUNIQUE\b/.test(column);er.push(`    ${match[2]} ${required?'||':'|o'}${primary?'--':'..'}${unique?'o|':'o{'} ${table.name} : "${match[1]}"`)}}
 er.push('```','');
 const routes=[];
 for(const name of ['server/app.js','server/gp2.js','server/dataset.js']){const content=await readFile(new URL(name,root),'utf8');for(const match of content.matchAll(/register\('(GET|POST|PUT|DELETE)','(\/api\/[^']+)'/g))routes.push({method:match[1],path:match[2],file:name})}
