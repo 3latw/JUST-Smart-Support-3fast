@@ -26,7 +26,6 @@ flowchart LR
     Similarity --> DB
     Corpus --> DB
     Jobs[Periodic SLA and mail outbox task] --> DB
-    Jobs --> Email[Optional generic transactional email]
     Train[Offline grouped Python experiment] --> Artifact[Trained JSON weights]
     Artifact --> NLP
 ```
@@ -83,7 +82,7 @@ Duplicate candidates use character TF-IDF and cosine similarity (initial thresho
 
 FAQ recommendations compare the student's text with approved public questions (initial threshold 0.3), display source-backed answers and request resolved/unresolved feedback. A resolved outcome avoids a new ticket. An unresolved answer can be linked to the submitted ticket. Displaying an answer alone does not count as success. The demo includes eight bilingual starter answers checked against public IT/account and e-learning sources; production requires staff-approved content.
 
-The scheduler scans stored timestamps at startup and every minute. It separately tracks first staff response and latest-cycle resolution. Durable unique job keys prevent repeated in-app reminders/escalations after restart. Escalation from every department targets administrators; staff access remains limited to their department. Generic email notifications use a persisted retry queue; external mail delivery is not claimed to be exactly once.
+The scheduler scans stored timestamps at startup and every minute. It separately tracks first staff response and latest-cycle resolution. Durable unique job keys prevent repeated in-app reminders/escalations after restart. Escalation from every department targets administrators; staff access remains limited to their department. Students receive in-app notifications.
 
 The dashboard filters by date, department, category, priority, status and query, and displays totals, distributions, overdue counts, satisfaction, incident-linked ticket counts, successful unique recommendation requests, weekly/monthly trends, frequent normalized titles and mean response/resolution minutes. Time means concern the latest service cycle; past cycles remain in event history. Recommendation-only resolutions are attributed to General Review and are not exposed to unrelated department staff.
 
@@ -122,7 +121,7 @@ Use [DATABASE.md](DATABASE.md), [ER.md](ER.md), [API.md](API.md) and [API-invent
 
 ### Automated functional acceptance
 
-A separate [functional acceptance execution](acceptance/README.md) tested the actual UI in Chromium on five independent synthetic account sessions. All eight scenarios passed, including the multi-student incident and shared reply flow. The linked report includes actual observations, screenshots and a machine-readable record. The scripted timings and sample service rating are not human usability/satisfaction measurements; live Ollama and real email delivery were not tested in this run.
+A separate [functional acceptance execution](acceptance/README.md) tested the actual UI in Chromium on five independent synthetic account sessions. All eight scenarios passed, including the multi-student incident and shared reply flow. The linked report includes actual observations, screenshots and a machine-readable record. The scripted timings and sample service rating are not human usability/satisfaction measurements; live Ollama was not tested in this run.
 
 
 ### User Acceptance Testing (UAT): five real participants
@@ -143,7 +142,7 @@ These results are preliminary, self-reported usability feedback relayed by the p
 
 ### Other verification and limitations
 
-See [VERIFICATION.md](VERIFICATION.md) for executed tests, browser observations and unexecuted environment checks. Tests include migration, permissions after transfer, protected routing, ownership, rollback, model parity, shared incidents, SLA restart behavior and research data review. The software is a runnable GP2 prototype. Institutional deployment approval and further independent real data collection remain team responsibilities. External email was omitted from the demo; the team later confirmed supervisor approval to use in-app notifications instead.
+See [VERIFICATION.md](VERIFICATION.md) for executed tests, browser observations and unexecuted environment checks. Tests include migration, permissions after transfer, protected routing, ownership, rollback, model parity, shared incidents, SLA restart behavior and research data review. The software is a runnable GP2 prototype. Institutional deployment approval and further independent real data collection remain team responsibilities.
 
 Public starter sources checked on 7 December 2026: [IT help](https://www.just.edu.jo/ar/Centers/cic/Pages/Help.aspx), [accounts and password services](https://www.just.edu.jo/ar/Centers/cic/Pages/category-services.aspx?CID=1), [official e-learning sign-in guide](https://elearn.just.edu.jo/help/elearning.pdf). Answers are summarized, retain source links and avoid hard-coded university dates or invented policy.
 
@@ -153,7 +152,7 @@ The final GP2 system restores the GP1 JWT sign-in mechanism with a fixed HS256 s
 
 The REST API checklist is now implemented: GET (retrieval), POST (creation), PUT (ticket status update), and DELETE (approved knowledge removal / FAQ retirement). The generated inventory contains 56 routes; legacy POST action endpoints are retained for compatibility. Newman 6.2.1 executed the submitted Postman collection: 16 requests, 29 assertions, all passed. Tests and reproducible commands are in [API documentation](API.md) and [verification record](VERIFICATION.md).
 
-In a separate local load experiment, 1, 10, 25 and 50 concurrent synthetic authenticated users issued 1,440 HTTP requests with no failures. The 50-user profile completed 800 requests, with p95 latency 178.45 ms and measured throughput 515.18 requests/s. These measured results satisfy the stated local test criterion of p95 at most 2 seconds and zero errors, but latency increased with concurrency. Production scalability, Ollama inference speed and real email delivery are not established. See [load results](load-results.json).
+In a separate local load experiment, 1, 10, 25 and 50 concurrent synthetic authenticated users issued 1,440 HTTP requests with no failures. The 50-user profile completed 800 requests, with p95 latency 178.45 ms and measured throughput 515.18 requests/s. These measured results satisfy the stated local test criterion of p95 at most 2 seconds and zero errors, but latency increased with concurrency. Production scalability and Ollama inference speed are not established. See [load results](load-results.json).
 
 The complete local Node.js suite subsequently passed all 108 tests, with no failures or skips. The Python/MLflow evidence and earlier browser acceptance results remain separate evidence; the final revision is revalidated in the repository CI. Human feedback and experiments remain reported separately without invented user observations.
 
@@ -161,7 +160,7 @@ The complete local Node.js suite subsequently passed all 108 tests, with no fail
 
 [Actual student-origin field evaluation and mixed MLflow training](STUDENT-FIELD-EVALUATION.md): 60 new Arabic examples (team-reported source/permission), 960 synthetic original records, 1,020 combined experimental records. The frozen deployed SVM achieved 48.33% category accuracy (29/60). Mixed candidate selected SVM achieved 90.48% on the combined 189-record holdout, but just 40% (6/15) on its student-origin subset compared with 33.33% (5/15) for the original model on that same subset. The deployed artifact remains unchanged. No population-level accuracy is claimed.
 
-[Actual Ollama verification and 108 automated tests](VERIFICATION.md#actual-ollama-test-and-launcher-fix--31-december-2026); [public project board](https://github.com/users/3latw/projects/1). The team opted not to configure external email in the demonstration. The team confirms supervisor approval to retain in-app notifications instead; written confirmation and the precise meeting date were not supplied.
+[Actual Ollama verification and 108 automated tests](VERIFICATION.md#actual-ollama-test-and-launcher-fix--31-december-2026); [public project board](https://github.com/users/3latw/projects/1).
 
 ### Post-field refinement
 The frozen SVM remains the same trained artifact. A bilingual, deterministic domain-signal layer now complements it for classification/routing, with ambiguous requests reviewed by staff. On the same inspected 60 student-origin examples, 58 categories matched (96.67%), 58 were routed correctly, and two were assigned to General Review. These are tuned regression results, not held-out field accuracy. The original 89.06% synthetic-holdout result and the earlier 48.33% frozen-SVM field measurement remain distinct. See [field evaluation](STUDENT-FIELD-EVALUATION.md) and [tracked hybrid regression](../ml/evidence/student-field-hybrid-mlflow.json).
@@ -177,9 +176,16 @@ Build gp2-jwt-rest-8 expands bilingual routing cues, explicitly protects psychol
 
 ## Final submission documents — 31 December 2026
 
-The team confirms the frontend/backend allocation described in the [final GP2 report](GP-2026-032_Report.pdf) and approved scope changes (responsive web instead of native mobile, scrypt with restored JWT, and in-app notifications instead of live email). No dated individual work logs or signed supervisor minutes were supplied. The report links to actual browser screenshots in [acceptance evidence](acceptance/README.md) rather than embedding screenshots, in accordance with the university report template. [Final poster](JUST_Smart_Support_Poster.pdf) and [submission checklist](SUBMISSION-CHECKLIST.md) use the same verified results. The final Windows laptop demo and final video remain team tasks.
+The team confirms the frontend/backend allocation described in the [final GP2 report](GP-2026-032_Report.pdf) and approved scope changes (responsive web instead of native mobile, scrypt with restored JWT, and in-app notifications). No dated individual work logs or signed supervisor minutes were supplied. The report links to actual browser screenshots in [acceptance evidence](acceptance/README.md) rather than embedding screenshots, in accordance with the university report template. [Final poster](JUST_Smart_Support_Poster.pdf) and [submission checklist](SUBMISSION-CHECKLIST.md) use the same verified results. The final Windows laptop demo and final video remain team tasks.
 
 
 ## Final student-origin evaluation update — 31 December 2026
 
 The second batch adds 50 anonymized student-origin Arabic examples (110 in both batches; 1,070 collected with 960 synthetic). The initial frozen hybrid achieved 29/50 (58%), with 15/18 correct automatic routes and 32 reviews. A subsequently refined bilingual service-intent and guidance layer, using inspected complaints, matched 49/50 (98%) on the same batch; 49/49 accepted routes were correct and one required review. Rule priority agreement increased from 17/50 to 30/50. This is regression evidence, not generalization. The original model weights are unchanged. On the refined 12-case live replay, every response was an explicit local service guide, and 8/12 priorities agreed; an open-ended programming probe still reached real local AI. 132 Node tests passed locally. [Detailed methodology, limitations, and MLflow runs](STUDENT-FIELD-B-EVALUATION.md).
+
+
+## Official university contact lookup and conversation context — 31 December 2026
+
+The assistant now resolves public professional contacts from a reviewed, source-linked local snapshot of 112 distinct staff identities across six IT departments (one partial staff list), seven leadership roles and 12 office or professional contacts. Known contact queries return directly without waiting for Ollama. Recent conversation context resolves follow-ups such as “his email” to the referenced person or department; ambiguous or missing identities lead to clarification or an official source rather than fabricated information. The UI distinguishes official-directory answers from local generation. Open questions can still use Ollama. This is a dated and partial snapshot, not a live university-wide roster; changes in staff appointments require re-verification.
+
+The application revision [eb53728457536ea2bfda401fc94daad7b4f24437](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eb53728457536ea2bfda401fc94daad7b4f24437) passed 138 Node.js tests, including six new contact regression tests; [GitHub Actions run 53020451578](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53020451578) passed all five jobs (SQLite, PostgreSQL, Docker, machine-learning and Postman). Contact checks exercise Arabic/English lookup, short follow-ups, unavailable or ambiguous identities, fabricated-contact rejection and authenticated HTTP responses without a model call. These are deterministic regression checks, not a new live Ollama benchmark or new classifier training. See [official directory and source notes](OFFICIAL-CONTACT-DIRECTORY.md). The updated 42-page report and poster preserve the earlier ML evaluation results and their limitations.

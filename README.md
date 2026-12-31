@@ -145,3 +145,8 @@ Based on [3latw/JUST-Smart-Support](https://github.com/3latw/JUST-Smart-Support)
 ### Additional student-origin feedback and faster support (build gp2-jwt-rest-9)
 
 The team supplied another 50 de-identified student-origin Arabic examples, yielding **110 student-origin cases** across both batches plus 960 synthetic (1,070 collected). On batch B, the frozen hybrid scored 29/50 (58%); after inspecting those same cases, the refined service-intent layer matched 49/50 (98%) and correctly auto-routed 49/49 accepted cases, leaving one for review. This is a same-case regression, not independent accuracy. Rule priority agreement rose from 17/50 to 30/50. Detailed recognized service issues receive focused bilingual local guidance and rule priorities without running Ollama unnecessarily; other questions retain the local Ollama workflow. No model weights, Start-JUST.cmd or model download changed. 132 Node tests passed locally. See [batch B methodology, limitations and MLflow evidence](docs/STUDENT-FIELD-B-EVALUATION.md).
+
+
+### Official-contact feature and updated GP2 evidence
+
+Application revision [eb5372845753](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eb53728457536ea2bfda401fc94daad7b4f24437) passed 138 Node.js tests and all five jobs in [GitHub Actions run 53020451578](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53020451578). The [official contact directory](docs/OFFICIAL-CONTACT-DIRECTORY.md) and recent-conversation lookups answer known public contact requests directly, without Ollama; uncertain queries are clarified rather than guessed. The final report, poster and submission checklist document this update. No classifier retraining or model download change is involved.

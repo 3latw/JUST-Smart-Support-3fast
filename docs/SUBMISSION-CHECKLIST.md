@@ -7,18 +7,19 @@ Project **GP-2026-032**, Application Track, Computer Science, 2026/2027.
 | Item | Evidence |
 | --- | --- |
 | Public repository | [JUST-Smart-Support-3fast](https://github.com/3latw/JUST-Smart-Support-3fast) |
-| Fixed application revision evaluated in the report | [32b0eccfdd145e68a9e2583c47fc2d4293cb6d95](https://github.com/3latw/JUST-Smart-Support-3fast/commit/32b0eccfdd145e68a9e2583c47fc2d4293cb6d95) (later documentation-only commits do not change the code) |
+| Fixed application revision evaluated in the report | [eb53728457536ea2bfda401fc94daad7b4f24437](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eb53728457536ea2bfda401fc94daad7b4f24437) (later documentation-only commits do not change the code) |
 | GP2 report | [PDF](GP-2026-032_Report.pdf), [editable DOCX](GP-2026-032_Report.docx); 29 main-chapter pages, 42 total |
 | Poster | [Print PDF](JUST_Smart_Support_Poster.pdf), [PNG](JUST_Smart_Support_Poster.png); QR verified to the public repo |
 | Setup and API | [README](../README.md), [API](API.md), [Postman collection](postman/JUST-Smart-Support.postman_collection.json) |
-| CI and Docker | [Run #15](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/52878607258), [run #18](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/52928360350), [Dockerfile](../Dockerfile) |
-| Application testing | [Verification record](VERIFICATION.md): 129 Node.js tests, 29 Postman assertions, eight earlier browser scenarios, human feedback (five users) |
+| CI and Docker | [Application CI run 53020451578](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53020451578) (5/5 succeeded), [Dockerfile](../Dockerfile) |
+| Application testing | [Verification record](VERIFICATION.md): 138 Node.js tests, 29 Postman assertions, eight earlier browser scenarios, human feedback (five users) |
 | Browser screenshots | [Acceptance record and original images](acceptance/README.md), earlier revision, real browser with synthetic accounts |
 | MLflow | [Reproduce and restore evidence](../ml/README.md), [training run IDs](../ml/evidence/mlflow-runs.json), [student-origin evaluation](STUDENT-FIELD-EVALUATION.md), [frozen evaluations and routing refinement](ROUTING-REFINEMENT.md) |
 | Local AI | [Actual Ollama quality evidence](ASSISTANT-QUALITY.md); 10 targeted checks passed, including two generated answers |
+| Official directory and context | [Public source notes](OFFICIAL-CONTACT-DIRECTORY.md), six contact regression tests; direct answers without Ollama for verified contacts |
 | Project management | [Public Projects board](https://github.com/users/3latw/projects/1); retrospective milestones and outstanding work |
 
-The team confirms supervisor approval for deferring native mobile development, retaining scrypt instead of bcrypt with restored JWT, and using in-system notifications rather than live external email. Written confirmation was not provided. The team's actual allocation is frontend (Ala'aldin) and backend (Abdallah), not independently verified individual commit attribution. Do not fabricate dated records.
+The team confirms supervisor approval for deferring native mobile development, retaining scrypt instead of bcrypt with restored JWT, and using in-system notifications. Written confirmation was not provided. The team's actual allocation is frontend (Ala'aldin) and backend (Abdallah), not independently verified individual commit attribution. Do not fabricate dated records.
 
 ## Remaining team actions (not claimed complete)
 
@@ -37,4 +38,8 @@ Additional independent real-student data, production-level security/scalability,
 
 [Additional anonymized student-origin evidence and refined support](STUDENT-FIELD-B-EVALUATION.md) is included with the model unchanged. 132 Node tests passed locally; 49/50 same-case classification regression (not independent), one manual review. The original frozen scores remain documented. Refresh the demo on the final build and keep the report/poster aligned with the evidence.
 
-The refreshed 42-page Word/PDF report and poster PDF/PNG are pinned to application commit `db3b1434725c012c79881f78dce285ff9a315bd8`. Code CI [run 53013246574](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53013246574) completed successfully: SQLite, PostgreSQL, Docker, machine-learning and Postman (5/5). The report and poster distinguish frozen results from the same-case refinement.
+The previous batch B evaluation was pinned to application commit `db3b1434725c012c79881f78dce285ff9a315bd8`. Code CI [run 53013246574](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53013246574) completed successfully: SQLite, PostgreSQL, Docker, machine-learning and Postman (5/5). The report and poster distinguish frozen results from the same-case refinement.
+
+### Official contact feature and current submission revision
+
+The final report and poster now document official, direct contact lookup and recent conversational follow-ups. They are aligned with the fixed [application revision](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eb53728457536ea2bfda401fc94daad7b4f24437) and its [passing 5-job CI run](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53020451578). The full repository snapshot containing these documentation updates can be submitted as an immutable commit link. The directory is a reviewed partial snapshot, not a live university-wide roster. Before recording, test a named instructor or department followed by a short “his email” question; compare the answer to the official source.
