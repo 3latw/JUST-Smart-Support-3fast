@@ -37,10 +37,6 @@ docker compose up --build
 
 The local demo binds port 3000 to loopback and persists SQLite in a named volume. The image includes Poppler for PDF extraction and the trained JSON model. Training is performed outside the runtime image. Never expose the demo publicly.
 
-### Full containerized AI demonstration (independent)
-
-Use `Start-Docker.cmd` on Windows or `docker compose -p just-support-ai -f docker-compose.ollama.yml up --build -d --wait --wait-timeout 1800`. This distinct option runs the app and the pinned Ollama image on an internal network, with a separate model volume, SQLite volume and loopback port 3001. Use `Stop-Docker.cmd` to stop both containers, preserving the volumes. The earlier Docker configuration and direct Windows launcher remain available. See [Docker + Ollama instructions and integration-test evidence](DOCKER-OLLAMA.md).
-
 ## Production configuration
 
 Use a fresh database without demo accounts. Set `NODE_ENV=production`, `DEMO_MODE=false`, `COOKIE_SECURE=true`, and initial `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Set `JWT_SECRET` to 64 random hexadecimal characters. Generate it once privately with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`; protect it like a password. Never commit it. In demo mode the app generates an ephemeral key automatically if none is configured. On this upgrade, previous opaque session cookies require a new sign-in; users, tickets and existing password hashes are preserved. A new unconfigured demo process also requires a new sign-in after restart. Configure the institution's approved email domain through `UNIVERSITY_DOMAIN` after confirming it. Keep secrets in deployment environment configuration, never Git or tickets.

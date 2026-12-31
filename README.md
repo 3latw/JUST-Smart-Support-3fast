@@ -62,14 +62,6 @@ For troubleshooting, compatibility, a manual CLI start, and database backup/upgr
 5. ظهور `Ollama is ready with qwen2.5:1.5b.` يعني أن الخدمة والموديل جاهزان. لا يلزم نفس إصدار Ollama بالضبط إذا كان الإصدار متوافقاً، لكن الموديل مطلوب لردود الذكاء الاصطناعي.
 6. لإيقاف الموقع اضغط Ctrl+C في نافذة تشغيل المشروع، ولإيقاف الموديل اكتب `ollama stop qwen2.5:1.5b` في CMD.
 
-## Alternative: run Docker and Ollama together
-
-For a reproducible container demonstration, install [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Linux containers and double-click **`Start-Docker.cmd`**. Both the application and Ollama run inside Docker, with the same lightweight `qwen2.5:1.5b` model. No separate Windows Node.js or Ollama installation is needed for this option. The first run downloads the Docker images and model into separate volumes. Open [http://127.0.0.1:3001/](http://127.0.0.1:3001/) after readiness; run **`Stop-Docker.cmd`** to stop both containers. The original `Start-JUST.cmd` on port 3000 and its local database are unchanged. Docker mode uses an independent demo database.
-
-**بالعربي:** ثبّت Docker Desktop وشغّله، ثم افتح `Start-Docker.cmd`. انتظر تنزيل الصور والموديل أول مرة. يفتح الموقع على المنفذ 3001، ولإيقاف التطبيق وأولاما معًا افتح `Stop-Docker.cmd`. لا تشغّل النسختين معًا على جهاز ضعيف.
-
-[Full instructions and verification](docs/DOCKER-OLLAMA.md).
-
 ## Authentication (GP2 final)
 
 Login now issues an expiring signed JWT in an HttpOnly cookie. Logout/password reset revoke it, and the server checks current roles and ownership on every request. Existing tickets and scrypt password hashes are preserved. After updating, sign in again. Demo mode works without a configured secret; production requires a strong private `JWT_SECRET` (see [deployment](docs/DEPLOYMENT.md)).
