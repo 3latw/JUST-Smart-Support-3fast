@@ -22,8 +22,15 @@ echo Docker did not become ready. Open Docker Desktop and wait until the engine 
 goto failure
 
 :engine_ready
-docker info --format "{{.OSType}}" | findstr /i /x "linux" >nul
-if errorlevel 1 (
+set "DOCKER_OS="
+for /f "delims=" %%O in ('docker version --format "{{.Server.Os}}" 2^>nul') do set "DOCKER_OS=%%O"
+if not defined DOCKER_OS (
+    echo Could not determine the Docker server OS. Check the output below:
+    docker version
+    goto failure
+)
+echo Docker server OS: %DOCKER_OS%
+if /i not "%DOCKER_OS%"=="linux" (
     echo Switch Docker Desktop to Linux containers and try again.
     goto failure
 )
