@@ -1,0 +1,45 @@
+name: Docker + Ollama integration
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'docker-compose.ollama.yml'
+      - 'Start-Docker.cmd'
+      - 'Stop-Docker.cmd'
+      - 'scripts/docker-ollama-smoke.mjs'
+      - '.github/workflows/docker-ollama.yml'
+      - 'Dockerfile'
+permissions:
+  contents: read
+jobs:
+  local-ai-container-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate Compose file
+        run: docker compose -p just-support-ai -f docker-compose.ollama.yml config --quiet
+      - name: Build app and start actual Ollama with the 1.5B model
+        run: docker compose -p just-support-ai -f docker-compose.ollama.yml up --build -d --wait --wait-timeout 900
+      - name: Prove container-to-container connection and model
+        run: |
+          docker compose -p just-support-ai -f docker-compose.ollama.yml ps
+          docker compose -p just-support-ai -f docker-compose.ollama.yml exec -T ollama ollama list
+          docker compose -p just-support-ai -f docker-compose.ollama.yml exec -T app node -e "fetch('http://ollama:11434/api/tags').then(r=>r.json()).then(x=>{if(!x.models.some(m=>m.name==='qwen2.5:1.5b'))process.exit(1);console.log('Container model available');}).catch(e=>{console.error(e);process.exit(1)})"
+      - name: Verify genuine Ollama reply through the authenticated application
+        run: node scripts/docker-ollama-smoke.mjs work/docker-ollama-results.json
+      - name: Upload integration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-ollama-integration
+          path: work/docker-ollama-results.json
+          if-no-files-found: warn
+      - name: Show logs and remove only test containers
+        if: always()
+        run: |
+          docker compose -p just-support-ai -f docker-compose.ollama.yml logs --tail 80 || true
+          docker compose -p just-support-ai -f docker-compose.ollama.yml down -v || true

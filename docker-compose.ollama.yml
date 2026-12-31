@@ -1,0 +1,77 @@
+# Independent local GP2 demonstration: both the app and Ollama run in Docker.
+services:
+  ollama:
+    image: ollama/ollama:0.40.26
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "2m"
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 8s
+      retries: 30
+      start_period: 10s
+    # Port 11434 stays private on the Compose network; no Windows Ollama conflict.
+
+  model-init:
+    image: ollama/ollama:0.40.26
+    environment:
+      OLLAMA_HOST: "http://ollama:11434"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        if ollama show qwen2.5:1.5b >/dev/null 2>&1; then
+          echo "Ollama model qwen2.5:1.5b is already installed."
+        else
+          echo "Downloading qwen2.5:1.5b into the Docker model volume..."
+          ollama pull qwen2.5:1.5b
+        fi
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      DEMO_MODE: "true"
+      SQLITE_FILE: "/app/data/support.sqlite"
+      OLLAMA_URL: "http://ollama:11434"
+      OLLAMA_MODEL: "qwen2.5:1.5b"
+      OLLAMA_NUM_THREAD: "3"
+      OLLAMA_KEEP_ALIVE: "2m"
+      OLLAMA_WARMUP: "false"
+      OPENAI_CHAT_ENABLED: "false"
+    volumes:
+      - support-ai-data:/app/data
+    depends_on:
+      ollama:
+        condition: service_healthy
+      model-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          Promise.all([
+            fetch('http://127.0.0.1:3000/api/config').then(r=>r.ok?r.json():Promise.reject(Error('app HTTP '+r.status))),
+            fetch('http://ollama:11434/api/tags').then(r=>r.ok?r.json():Promise.reject(Error('Ollama HTTP '+r.status)))
+          ]).then(([c,t])=>{if(!c.demo||!c.ollamaEnabled||!t.models.some(m=>m.name==='qwen2.5:1.5b'))process.exit(1)}).catch(()=>process.exit(1))
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+
+volumes:
+  ollama-models:
+  support-ai-data:

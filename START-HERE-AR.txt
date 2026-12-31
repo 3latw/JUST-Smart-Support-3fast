@@ -9,6 +9,14 @@ JUST Smart Support GP2
    يظهر الرد تدريجياً أثناء التوليد، وتظهر عبارة Ollama المحلي على الرد النهائي الذي ساهم فيه النموذج.
 4. افتح http://127.0.0.1:3000
 
+تشغيل بديل لمناقشة Docker:
+1. ثبّت Docker Desktop (Linux containers) وشغّله.
+2. اضغط Start-Docker.cmd. أول مرة سيحتاج تنزيل صور Docker والموديل qwen2.5:1.5b داخل Docker.
+3. افتح http://127.0.0.1:3001 ؛ التطبيق وأولاما يعملان داخل Docker دون الحاجة إلى Node.js أو Ollama على Windows.
+4. لإيقاف الحاويتين اضغط Stop-Docker.cmd. البيانات والموديل محفوظان في Docker volumes منفصلة.
+   التشغيل القديم Start-JUST.cmd على 3000 لم يتغيّر. لا تشغّلهما معًا على جهاز ضعيف.
+   راجع docs/DOCKER-OLLAMA.md للتفاصيل والفحص.
+
 حسابات العرض التجريبي:
 الطالب: student@demo.test
 الإدارة: admin@demo.test
