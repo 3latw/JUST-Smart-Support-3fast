@@ -230,7 +230,7 @@ const screens={
    const code=!isUser&&turn.mode==='learning-guide'&&typeof turn.code==='string'&&turn.content.endsWith(turn.code)?turn.code:null;
    const body=code?[el('p',{dir:'auto'},turn.content.slice(0,-code.length).trim()),el('pre',{class:'assistant-code',dir:'ltr'},el('code',{},code))]:[el('p',{dir:'auto'},turn.content)];
    return el('article',{class:'assistant-bubble '+(isUser?'from-user':'from-assistant')},
-    el('strong',{},isUser?tx('أنت','You'):turn.mode==='local-ai'?tx('المساعد · Ollama المحلي','Assistant · Local Ollama'):turn.mode==='learning-guide'?tx('المساعد · شرح برمجي محلي','Assistant · Local programming guide'):tx('المساعد','Assistant')),...body,links,sources,next);
+    el('strong',{},isUser?tx('أنت','You'):turn.mode==='local-ai'?tx('المساعد · Ollama المحلي','Assistant · Local Ollama'):turn.mode==='learning-guide'?tx('المساعد · شرح برمجي محلي','Assistant · Local programming guide'):turn.answerSource==='verified-public-contact-directory'?tx('المساعد · دليل الجامعة الرسمي','Assistant · Official university directory'):tx('المساعد','Assistant')),...body,links,sources,next);
   }
 
   let rendered=0;
@@ -269,7 +269,7 @@ const screens={
     const history=chat.turns.slice(-7,-1).map(({role,content})=>({role,content}));
     const response=await assistantApi({question:latest.content,history,lang,allowCloudChat:chat.allowCloudChat},content=>{chat.preview=content;chat.refresh?.()});
     chat.category=response.category || 'general';
-    chat.turns.push({role:'assistant',content:response.answer,mode:response.mode,code:response.code,sources:response.sources,links:response.links,support:response.support,category:response.category});
+    chat.turns.push({role:'assistant',content:response.answer,mode:response.mode,answerSource:response.answerSource,code:response.code,sources:response.sources,links:response.links,support:response.support,category:response.category});
    } catch {
     chat.error=tx('تعذّر جلب الرد. جرّب مرة ثانية.','Could not get a reply. Please try again.');
    } finally {

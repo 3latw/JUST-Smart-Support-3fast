@@ -85,3 +85,23 @@ Generated from the university knowledge, student life and campus directory modul
 | الهندسة الميكانيكية | [department-engineering-mechanicalengineering](https://www.just.edu.jo/facultiesanddepartments/FacultyofEngineering/Departments/MechanicalEngineering) | 2026-12-08 |
 | الهندسة النووية | [department-engineering-nuclearengineering](https://www.just.edu.jo/facultiesanddepartments/FacultyofEngineering/Departments/NuclearEngineering) | 2026-12-08 |
 | دليل أعضاء هيئة التدريس — علوم الحاسوب | [cs-academic-staff](https://www.just.edu.jo/FacultiesandDepartments/it/Departments/cs/Pages/DepartmentStaff.aspx) | 2026-12-08 |
+| Official academic staff — it-cs | [public-staff-it-cs](https://www.just.edu.jo/ar/FacultiesandDepartments/it/Departments/cs/Pages/departmentstaff.aspx) | 2026-12-31 |
+| Official academic staff — it-se | [public-staff-it-se](https://www.just.edu.jo/ar/FacultiesandDepartments/it/Departments/SE/Pages/departmentstaff.aspx) | 2026-12-31 |
+| Official academic staff — it-cis | [public-staff-it-cis](https://www.just.edu.jo/ar/FacultiesandDepartments/it/Departments/cis/Pages/departmentstaff.aspx) | 2026-12-31 |
+| Official academic staff — it-cybersec | [public-staff-it-cybersec](https://www.just.edu.jo/ar/FacultiesandDepartments/it/Departments/CyberSec/Pages/departmentstaff.aspx) | 2026-12-31 |
+| Official academic staff — it-cpe | [public-staff-it-cpe](https://www.just.edu.jo/ar/FacultiesandDepartments/it/Departments/cpe/Pages/departmentstaff.aspx) | 2026-12-31 |
+| Official academic staff — it-nes | [public-staff-it-nes](https://www.just.edu.jo/FacultiesandDepartments/it/Departments/NES/Pages/departmentstaff.aspx) | 2026-12-31 |
+| قسم علوم الحاسوب | [public-contact-it-cs](https://www.just.edu.jo/FacultiesandDepartments/it/Departments/cs/Pages/Contacts.aspx) | 2026-12-31 |
+| قسم نظم المعلومات الحاسوبية | [public-contact-it-cis](https://www.just.edu.jo/FacultiesandDepartments/it/Departments/cis/Pages/Contacts.aspx) | 2026-12-31 |
+| كلية تكنولوجيا الحاسوب والمعلومات | [public-contact-it](https://www.just.edu.jo/FacultiesandDepartments/it/Pages/Contacts.aspx) | 2026-12-31 |
+| وحدة القبول والتسجيل | [public-contact-registration](https://www.just.edu.jo/Admission/Pages/contacts.aspx) | 2026-12-31 |
+| عمادة شؤون الطلبة | [public-contact-student-affairs](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Pages/Contacts.aspx) | 2026-12-31 |
+| الدعم الفني للجامعة | [public-contact-helpdesk](https://www.just.edu.jo/centers/cic/Pages/default.aspx) | 2026-12-31 |
+| مركز تكنولوجيا المعلومات والاتصالات | [public-contact-itcc](https://www.just.edu.jo/Centers/cic/Pages/Help.aspx) | 2026-12-31 |
+| التواصل العام مع الجامعة | [public-contact-university](https://www.just.edu.jo/aboutjust/Pages/Contacts.aspx) | 2026-12-31 |
+| عاصم فؤاد كنعان — مدير وحدة الشؤون المالية | [public-contact-finance](https://www.just.edu.jo/Units_and_offices/Units/FinancialAffairsUnit/Pages/ContactInformation.aspx) | 2026-12-31 |
+| وحدة المكتبة المئوية | [public-contact-library](https://www.just.edu.jo/library/Pages/default.aspx) | 2026-12-31 |
+| كلية الطب | [public-contact-medicine](https://www.just.edu.jo/FacultiesandDepartments/FacultyofMedicine/Pages/Contacts.aspx) | 2026-12-31 |
+| منصة إمكانية الوصول والتعليم الدامج | [public-contact-accessibility](https://www.just.edu.jo/accessibility/Pages/contact-us.aspx) | 2026-12-31 |
+| كلية تكنولوجيا الحاسوب والمعلومات — العمادة ورؤساء الأقسام | [official-leadership](https://www.just.edu.jo/ar/FacultiesandDepartments/it/Pages/Deanship.aspx) | 2026-12-31 |
+| دليل الهاتف الرسمي — البحث بالاسم | [official-tel-dir](https://www.just.edu.jo/TelDir/Pages/SearchByName.aspx) | 2026-12-31 |
