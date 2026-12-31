@@ -36,3 +36,5 @@ Additional independent real-student data, production-level security/scalability,
 ### Batch B follow-up
 
 [Additional anonymized student-origin evidence and refined support](STUDENT-FIELD-B-EVALUATION.md) is included with the model unchanged. 132 Node tests passed locally; 49/50 same-case classification regression (not independent), one manual review. The original frozen scores remain documented. Refresh the demo on the final build and keep the report/poster aligned with the evidence.
+
+The refreshed 42-page Word/PDF report and poster PDF/PNG are pinned to application commit `db3b1434725c012c79881f78dce285ff9a315bd8`. Code CI [run 53013246574](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53013246574) completed successfully: SQLite, PostgreSQL, Docker, machine-learning and Postman (5/5). The report and poster distinguish frozen results from the same-case refinement.

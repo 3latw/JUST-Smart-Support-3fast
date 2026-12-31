@@ -188,3 +188,5 @@ The 42-page report has 29 numbered main-chapter pages, with interface screenshot
 ## Additional batch B verification — 31 December 2026
 
 Frozen evaluation: raw 27/50, hybrid 29/50. Actual 12-case local Ollama baseline: 12 nonempty responses, 11 local AI, 2 judged adequate by one AI-assisted review. After inspecting errors, 49/50 category matches on the same 50, 49 correct accepted routes and one manual review; rule priority agreement 30/50. Refined live replay: 12/12 local guides, 8/12 priority agreement; no generated responses for those recognized cases. Distinct open-ended query returned real local AI. Local npm check: 132 pass, 0 fail. New scores are development regression, not independent accuracy. [Evidence and MLflow](STUDENT-FIELD-B-EVALUATION.md).
+
+The refreshed 42-page Word/PDF report and poster PDF/PNG are pinned to application commit `db3b1434725c012c79881f78dce285ff9a315bd8`. Code CI [run 53013246574](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53013246574) completed successfully: SQLite, PostgreSQL, Docker, machine-learning and Postman (5/5). The report and poster distinguish frozen results from the same-case refinement.
