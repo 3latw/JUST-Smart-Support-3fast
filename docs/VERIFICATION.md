@@ -163,7 +163,7 @@ node scripts/ollama-live-check.js work/ollama-live-results.json
 
 Ensure Ollama is already running before executing the script. It creates its own isolated temporary demo in memory, authenticates via a demo account, checks the HTTP API, and stops that application process at the end. [Raw measured results](ollama-live-results.json) contain only synthetic example questions, answers and timing metadata; no JWTs, passwords, or actual ticket records. On the user's Windows computer use Start-JUST.cmd for the normal demo.
 
-[GP2 delivery board](https://github.com/users/3latw/projects/1) created and linked to the repository on 31 December 2026. It records retrospective completed milestones and outstanding tasks, not invented dated sprint histories. The team opted not to configure external email for the demo; in-system notifications remain. External email was originally requested by the supervisor, so approval of its omission is still to be confirmed. See the following dated section for the subsequent student-origin evaluation.
+[GP2 delivery board](https://github.com/users/3latw/projects/1) created and linked to the repository on 31 December 2026. It records retrospective completed milestones and outstanding tasks, not invented dated sprint histories. The team opted not to configure external email for the demo; in-system notifications remain. External email was originally requested by the supervisor; approval of its omission was not confirmed at the time of this initial entry. The team subsequently confirmed supervisor approval to use in-app notifications instead (no written confirmation supplied). See the following dated section for the subsequent student-origin evaluation.
 
 ## Student-origin evaluation and experimental retraining — 31 December 2026
 
@@ -178,3 +178,8 @@ Build `gp2-jwt-rest-7`: the frozen SVM artifact is unchanged; the runtime combin
 
 ## Routing refinement (build gp2-jwt-rest-8)
 129 automated tests passed. Tested new Arabic counseling requests, protected explicit selection and mixed request handling through real HTTP routes; ordinary General Review staff could not access the protected ticket. Same inspected 80-case regression: 79/80 categories, 70 correct routes, 10 manual; 8/8 previous policy checks. Additional authored benchmark evidence and original failure are retained. [Protocol, results, MLflow IDs and browser limitation](ROUTING-REFINEMENT.md).
+
+
+## Final submission documentation check — 31 December 2026
+
+The 42-page report has 29 numbered main-chapter pages, with interface screenshots preserved in the [actual browser acceptance evidence](acceptance/README.md) and linked in Section 4.2. The updated poster identifies 129 passing Node.js tests, 960 synthetic plus 60 student-origin examples, 89.06% original synthetic-holdout accuracy, and the distinct 29/60 initial versus 58/60 same-case tuned result. The final poster PNG was independently QR-decoded to `https://github.com/3latw/JUST-Smart-Support-3fast`; the PDF link has the same destination. The fixed application revision's CI run #15 and documentation-only run #18 each completed all five jobs successfully. Earlier visual acceptance and live CPU-only Ollama checks remain qualified as such, not evidence of a new Windows-laptop test. Signatures and the demonstration video remain the team's responsibility.

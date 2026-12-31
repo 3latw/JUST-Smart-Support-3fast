@@ -112,6 +112,10 @@ The three classifier training runs are tracked with MLflow; the selected Linear 
 
 ## Documentation
 
+- [Final GP2 report (PDF)](docs/GP-2026-032_Report.pdf) and [editable Word source](docs/GP-2026-032_Report.docx).
+- [Final poster (print PDF)](docs/JUST_Smart_Support_Poster.pdf) and [poster image](docs/JUST_Smart_Support_Poster.png).
+- [Submission and final Windows demonstration checklist](docs/SUBMISSION-CHECKLIST.md).
+
 - [Student-origin dataset, frozen-model evaluation and mixed-data training experiment](docs/STUDENT-FIELD-EVALUATION.md) — 60 examples; the original frozen SVM achieved 48.33%. Refined hybrid routing scored 58/60 (96.67%) on those SAME inspected examples, not a new holdout; the remaining two go to manual review. The experimental mixed model was not promoted. [Hybrid results and tracked run](ml/evidence/student-field-hybrid-mlflow.json).
 - [Newly authored bilingual frozen benchmark](docs/FRESH-CLASSIFIER-EVALUATION.md) — 66/80 categories correct (82.5%), versus 61/80 raw SVM. Conservative routing accepted 17/80; 6/8 separate routing probes passed. Not new actual-student data; limitations and MLflow evidence included.
 - [Routing refinement and protected request checks](docs/ROUTING-REFINEMENT.md) — on the same inspected 80 prompts, 79/80 categories matched, 70 correct automatic routes, 10 review-required; separate final 16-prompt smoke test and policy probes. No independent real-student accuracy claim.
@@ -128,7 +132,7 @@ The three classifier training runs are tracked with MLflow; the selected Linear 
 
 ## Important limits
 
-More independently collected student examples, supervisor agreement on research/operational policy and final official department names must come from the team. External email is not configured for the demo; supervisor approval of the omission remains to be confirmed. The original GP1 report/ER/API files were not supplied; this repository provides implementation-aligned replacements and a reconciliation guide, rather than claiming to have edited unseen files.
+More independently collected student examples, supervisor agreement on research/operational policy and final official department names must come from the team. External email is not configured for the demo; the team confirms supervisor approval to retain in-app notifications instead (written confirmation was not provided). The initial audit did not have the GP1 report; the later final report reconciles the supplied GP1 requirements with the delivered system and implementation-aligned API and ER documentation.
 
 Use a fresh private production database, approved university content and HTTPS before real deployment. The application makes no medical diagnosis or autonomous emergency decision. Protect student data and keep the training corpus separate from private ticket contents.
 
