@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {matchJustCases,supportConcepts} from './just-cases.js';
 import {domainIntent,protectedIntent,multipleIntents} from './ticket-intent.js';
+import {fieldService} from './field-support.js';
 
 export const ticketCategories=['registration','academic','technical','financial','scheduling','student_affairs','facilities','general'];
 export const protectedCategories=['medical','mental_health'];
@@ -33,6 +34,13 @@ export function detectPriority(text,category='general'){
  const immediate=/one hour|1 hour|within an hour|in an hour|60 minutes|after an hour|بعد ساعة|خلال ساعة|بعد ساعه|هسا|الان|now|minutes|دقائق/.test(s);
  if(exam&&immediate)return {priority:'critical',reason:'Immediate exam issue in the description / مشكلة امتحان قريبة بحسب الوصف',humanRequired};
  if(/urgent|deadline|عاجل|فوري/.test(s)||(issue&&(urgentTime||necessity))||(urgentTime&&necessity&&timeBoundTask))return {priority:'high',reason:'Urgency expressed in the description / استعجال مذكور في الوصف',humanRequired};
+ const service=fieldService(text);
+ // Wording that indicates a material disruption, even without an explicit
+ // time word. Routine queries about the same service remain non-urgent.
+ if(service&&(['compromised-account','attendance-appeal','exam-appeal','schedule-discrepancy'].includes(service.id)||
+  (service.id==='maintenance'&&/مش قادر|ما بقدر|cannot access|accessib/.test(s))||
+  (['training-registration','registration-portal-failure','payment-service'].includes(service.id)&&/مش راضي|غير موجود|خطا|رفض|blocked|not found|error/.test(s))))return {priority:'high',reason:'Specific material disruption / تعطل أو أثر مهم محدد في الوصف',humanRequired};
+ if(service&&['printing','student-events','transport-and-food','grading-option','documents','advisor'].includes(service.id)&&!urgentTime&&!necessity&&!/خطر|danger|تهديد|threat/.test(s))return {priority:'low',reason:'Routine service or non-blocking issue / خدمة اعتيادية أو مشكلة غير مانعة',humanRequired};
  if(!issue&&/when|where|what are|متي|وين|اين|شو موعد|next semester|الفصل القادم/.test(s))return {priority:'low',reason:'Routine information request / استفسار غير عاجل',humanRequired};
  return {priority:'medium',reason:'Standard support request / طلب دعم اعتيادي',humanRequired};
 }

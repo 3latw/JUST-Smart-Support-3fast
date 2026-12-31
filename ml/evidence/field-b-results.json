@@ -1,0 +1,1630 @@
+{
+  "executedAt": "2026-12-31T17:45:45.859Z",
+  "evaluationKind": "frozen-student-origin-evaluation",
+  "frozenCommit": "d09fb671161aebd70353366311f235f249e6b27b",
+  "frozenFiles": {
+    "ml/artifacts/model.json": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543",
+    "server/intelligence.js": "b7e35e66770ee24394cbd5162730de8f0e8453c990b9707a6860600cd808c987",
+    "server/ticket-intent.js": "fe70152a6ac8b3bdf3edd087c7c65898c313b0208d089f4edf8f7a8ca0360d25",
+    "server/just-cases.js": "f6403f0de2b0cf16dce323ee0428036a2cfd044684f974d54f3564beaf78584e",
+    "server/ai.js": "a851646a410df5a0efa75fa92219ecb09f7779675be8a748f304350f346b980a",
+    "server/assistant-guidance.js": "14622926dda10d835449410b05e74e212ef2dad4eaaddaf2179213ff32ad1e3b",
+    "server/ollama-priority.js": "272e6864b357a9a1886f00bf257ae29cfac5bd992d94d044a9c75d4a86dc8554",
+    "server/app.js": "dbe02e919283476ce63b9f3f42be24a217ca11c283e4cb1d0b64d7d8ec37e315"
+  },
+  "datasetSha256": "4e010f466f2b33530236fa2833798683d13a5747b625efa6b7228d3ae91036db",
+  "node": "v24.24.0",
+  "records": 50,
+  "categoryCounts": {
+    "academic": 9,
+    "facilities": 6,
+    "financial": 9,
+    "registration": 9,
+    "scheduling": 1,
+    "student_affairs": 5,
+    "technical": 11
+  },
+  "priorityCounts": {
+    "high": 15,
+    "low": 19,
+    "medium": 16
+  },
+  "exactNormalizedOverlap": 0,
+  "rawSvm": {
+    "correct": 27,
+    "accuracy": 0.54,
+    "macroF1SupportedClasses": 0.5541601255886971,
+    "labels": [
+      "registration",
+      "academic",
+      "technical",
+      "financial",
+      "scheduling",
+      "student_affairs",
+      "facilities",
+      "general",
+      "medical"
+    ],
+    "confusionMatrix": [
+      [
+        4,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        5,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "perClass": [
+      {
+        "category": "registration",
+        "support": 9,
+        "predicted": 5,
+        "correct": 4,
+        "precision": 0.8,
+        "recall": 0.4444444444444444,
+        "f1": 0.5714285714285714
+      },
+      {
+        "category": "academic",
+        "support": 9,
+        "predicted": 6,
+        "correct": 5,
+        "precision": 0.8333333333333334,
+        "recall": 0.5555555555555556,
+        "f1": 0.6666666666666667
+      },
+      {
+        "category": "technical",
+        "support": 11,
+        "predicted": 7,
+        "correct": 5,
+        "precision": 0.7142857142857143,
+        "recall": 0.45454545454545453,
+        "f1": 0.5555555555555556
+      },
+      {
+        "category": "financial",
+        "support": 9,
+        "predicted": 9,
+        "correct": 7,
+        "precision": 0.7777777777777778,
+        "recall": 0.7777777777777778,
+        "f1": 0.7777777777777778
+      },
+      {
+        "category": "scheduling",
+        "support": 1,
+        "predicted": 3,
+        "correct": 1,
+        "precision": 0.3333333333333333,
+        "recall": 1,
+        "f1": 0.5
+      },
+      {
+        "category": "student_affairs",
+        "support": 5,
+        "predicted": 8,
+        "correct": 2,
+        "precision": 0.25,
+        "recall": 0.4,
+        "f1": 0.3076923076923077
+      },
+      {
+        "category": "facilities",
+        "support": 6,
+        "predicted": 6,
+        "correct": 3,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      {
+        "category": "general",
+        "support": 0,
+        "predicted": 5,
+        "correct": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      {
+        "category": "medical",
+        "support": 0,
+        "predicted": 1,
+        "correct": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      }
+    ],
+    "routing": {
+      "automaticallyRouted": 41,
+      "correct": 23,
+      "incorrect": 18,
+      "accuracy": 0.5609756097560976,
+      "coverage": 0.82,
+      "manualReview": 9
+    },
+    "priorityRules": {
+      "correct": 17,
+      "accuracy": 0.34,
+      "labels": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+      ],
+      "confusionMatrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          14,
+          0
+        ],
+        [
+          0,
+          1,
+          14,
+          1
+        ],
+        [
+          0,
+          0,
+          17,
+          2
+        ]
+      ]
+    }
+  },
+  "hybrid": {
+    "correct": 29,
+    "accuracy": 0.58,
+    "macroF1SupportedClasses": 0.5257375677543744,
+    "labels": [
+      "registration",
+      "academic",
+      "technical",
+      "financial",
+      "scheduling",
+      "student_affairs",
+      "facilities",
+      "general",
+      "medical"
+    ],
+    "confusionMatrix": [
+      [
+        4,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        7,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "perClass": [
+      {
+        "category": "registration",
+        "support": 9,
+        "predicted": 5,
+        "correct": 4,
+        "precision": 0.8,
+        "recall": 0.4444444444444444,
+        "f1": 0.5714285714285714
+      },
+      {
+        "category": "academic",
+        "support": 9,
+        "predicted": 8,
+        "correct": 6,
+        "precision": 0.75,
+        "recall": 0.6666666666666666,
+        "f1": 0.7058823529411765
+      },
+      {
+        "category": "technical",
+        "support": 11,
+        "predicted": 10,
+        "correct": 7,
+        "precision": 0.7,
+        "recall": 0.6363636363636364,
+        "f1": 0.6666666666666666
+      },
+      {
+        "category": "financial",
+        "support": 9,
+        "predicted": 8,
+        "correct": 6,
+        "precision": 0.75,
+        "recall": 0.6666666666666666,
+        "f1": 0.7058823529411765
+      },
+      {
+        "category": "scheduling",
+        "support": 1,
+        "predicted": 2,
+        "correct": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      {
+        "category": "student_affairs",
+        "support": 5,
+        "predicted": 6,
+        "correct": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.4,
+        "f1": 0.3636363636363636
+      },
+      {
+        "category": "facilities",
+        "support": 6,
+        "predicted": 6,
+        "correct": 4,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      },
+      {
+        "category": "general",
+        "support": 0,
+        "predicted": 4,
+        "correct": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      {
+        "category": "medical",
+        "support": 0,
+        "predicted": 1,
+        "correct": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      }
+    ],
+    "routing": {
+      "automaticallyRouted": 18,
+      "correct": 15,
+      "incorrect": 3,
+      "accuracy": 0.8333333333333334,
+      "coverage": 0.36,
+      "manualReview": 32
+    },
+    "priorityRules": {
+      "correct": 17,
+      "accuracy": 0.34,
+      "labels": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+      ],
+      "confusionMatrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          14,
+          0
+        ],
+        [
+          0,
+          1,
+          14,
+          1
+        ],
+        [
+          0,
+          0,
+          17,
+          2
+        ]
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "field-b-001",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "scheduling",
+        "department": "scheduling",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.4403794745360953,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "scheduling",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.4403794745360953,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-002",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "student_affairs",
+        "department": "student_affairs",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.15920504995378904,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "student_affairs",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.15920504995378904,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-003",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.09397189677180995,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.09397189677180995,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-004",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.40094566203766957,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "academic",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.40094566203766957,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-005",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.2469037576395583,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.2469037576395583,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-006",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "registration",
+        "department": "registration",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.27761492775463503,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "registration",
+        "department": "registration",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.27761492775463503,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-007",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "scheduling",
+        "department": "scheduling",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.1509657372479032,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "scheduling",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.1509657372479032,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-008",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "registration",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "linear_svm",
+        "confidence": 0.04494982615551679,
+        "rulePriority": "low"
+      },
+      "hybrid": {
+        "category": "registration",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.04494982615551679,
+        "rulePriority": "low"
+      }
+    },
+    {
+      "id": "field-b-009",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "registration",
+        "department": "registration",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.0854704773728292,
+        "rulePriority": "high"
+      },
+      "hybrid": {
+        "category": "registration",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.0854704773728292,
+        "rulePriority": "high"
+      }
+    },
+    {
+      "id": "field-b-010",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "student_affairs",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "linear_svm",
+        "confidence": 0.0254344728107474,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "student_affairs",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.0254344728107474,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-011",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.394382376376162,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "academic",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "conflicting-domain-signals",
+        "confidence": 0.394382376376162,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-012",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.4533061231938581,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "academic",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.4533061231938581,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-013",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.7439077721120875,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.7439077721120875,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-014",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "technical",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "linear_svm",
+        "confidence": 0.04327648245028426,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.04327648245028426,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-015",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.3991350750676954,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.3991350750676954,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-016",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.3892793766543633,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.3892793766543633,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-017",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "facilities",
+        "department": "facilities",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.05445345614328012,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "domain-rules",
+        "confidence": 0,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-018",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "registration",
+        "department": "registration",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.40146613452619173,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "registration",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.40146613452619173,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-019",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "facilities",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "linear_svm",
+        "confidence": 0.028166027355532197,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "facilities",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.028166027355532197,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-020",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "facilities",
+        "department": "facilities",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.07494816480648092,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "facilities",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.07494816480648092,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-021",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "student_affairs",
+        "department": "student_affairs",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.12382888596529662,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "domain-rules",
+        "confidence": 0,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-022",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "student_affairs",
+        "department": "student_affairs",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.0627514227664202,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "student_affairs",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.0627514227664202,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-023",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.3844325435552922,
+        "rulePriority": "high"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.3844325435552922,
+        "rulePriority": "high"
+      }
+    },
+    {
+      "id": "field-b-024",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.4742455960367352,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.4742455960367352,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-025",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.17412768686911728,
+        "rulePriority": "low"
+      },
+      "hybrid": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.17412768686911728,
+        "rulePriority": "low"
+      }
+    },
+    {
+      "id": "field-b-026",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.08593702368091116,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.08593702368091116,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-027",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.43870056793373324,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.43870056793373324,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-028",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.07939160366630071,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "financial",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.07939160366630071,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-029",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.2555843701783308,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.2555843701783308,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-030",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.6085750101141011,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "multiple-requests",
+        "confidence": 0.6085750101141011,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-031",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "financial",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "linear_svm",
+        "confidence": 0.01906429892822925,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "financial",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.01906429892822925,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-032",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.2675314181921066,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.2675314181921066,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-033",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.19439041186048778,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "academic",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.19439041186048778,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-034",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.2229915296075482,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.2229915296075482,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-035",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.059296684592507476,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "domain-rules",
+        "confidence": 0,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-036",
+      "expectedCategory": "scheduling",
+      "expectedDepartment": "scheduling",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "scheduling",
+        "department": "scheduling",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.4401691555935322,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "domain-rules",
+        "confidence": 0,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-037",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "registration",
+        "department": "registration",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.3141007219407844,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "registration",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.3141007219407844,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-038",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "financial",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "linear_svm",
+        "confidence": 0.0406709253675509,
+        "rulePriority": "low"
+      },
+      "hybrid": {
+        "category": "financial",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.0406709253675509,
+        "rulePriority": "low"
+      }
+    },
+    {
+      "id": "field-b-039",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "academic",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "linear_svm",
+        "confidence": 0.032221083810852535,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "academic",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.032221083810852535,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-040",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "student_affairs",
+        "department": "student_affairs",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.14413643815143806,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "student_affairs",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.14413643815143806,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-041",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.33258127337947874,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.33258127337947874,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-042",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "facilities",
+        "department": "facilities",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.6096802308534359,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "facilities",
+        "department": "facilities",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.6096802308534359,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-043",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "facilities",
+        "department": "facilities",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.06060177203822703,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "facilities",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.06060177203822703,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-044",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "student_affairs",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "linear_svm",
+        "confidence": 0.009713488912446167,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "facilities",
+        "department": "facilities",
+        "reviewRequired": false,
+        "classificationSource": "domain-rules",
+        "confidence": 0,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-045",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "medical",
+        "department": "medical",
+        "reviewRequired": true,
+        "classificationSource": "protected-human-routing",
+        "confidence": 1,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "medical",
+        "department": "medical",
+        "reviewRequired": true,
+        "classificationSource": "protected-human-routing",
+        "confidence": 1,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-046",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "facilities",
+        "department": "facilities",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.5548499955591328,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "facilities",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.5548499955591328,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-047",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "student_affairs",
+        "department": "student_affairs",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.38751760917230116,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "student_affairs",
+        "department": "student_affairs",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm",
+        "confidence": 0.38751760917230116,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-048",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "expectedPriority": "medium",
+      "rawSvm": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.12164662287471151,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "domain-rules",
+        "confidence": 0,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-049",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "expectedPriority": "high",
+      "rawSvm": {
+        "category": "student_affairs",
+        "department": "student_affairs",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.31392770704643946,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "student_affairs",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.31392770704643946,
+        "rulePriority": "medium"
+      }
+    },
+    {
+      "id": "field-b-050",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "expectedPriority": "low",
+      "rawSvm": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm",
+        "confidence": 0.06007971896601394,
+        "rulePriority": "medium"
+      },
+      "hybrid": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "confidence": 0.06007971896601394,
+        "rulePriority": "medium"
+      }
+    }
+  ],
+  "limitations": [
+    "Evaluation only; no training or rule tuning; independently collected wording according to the team, with no exact overlap with prior corpora. Semantic overlap and repeated participants cannot be excluded.",
+    "All descriptions are Arabic and selectively generalized; source and consent are team-reported, not independently audited.",
+    "Primary labels are mapped once before inference; academic/registration/technical boundaries and multi-issue cases can be ambiguous.",
+    "Priority scores measure agreement with supplied labels, not urgency ground truth or Ollama.",
+    "Automatic routing accuracy is conditional on accepted cases, not all 50. No general or critical-priority cases."
+  ]
+}

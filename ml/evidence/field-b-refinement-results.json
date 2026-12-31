@@ -1,0 +1,881 @@
+{
+  "evaluationKind": "same-case-development-regression",
+  "datasetSha256": "4e010f466f2b33530236fa2833798683d13a5747b625efa6b7228d3ae91036db",
+  "baselineCommit": "d09fb671161aebd70353366311f235f249e6b27b",
+  "files": {
+    "ml/artifacts/model.json": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543",
+    "server/intelligence.js": "a14bd31ea333df01fad44a01fe343080466796dd5da4574f314521a517e996b4",
+    "server/ticket-intent.js": "877929367b61b0dc2c14a08cc0044b2f79f85c30bd48ea63035697ada928fc2c",
+    "server/field-support.js": "fe6c9fcf732694315620a3f00d7491206dc5c9d7786d6fc163af57b6737503b2",
+    "server/ai.js": "a1125eb82a0a5c4af9edb39cd981b41c05f2a78a36174e14f884a68eb85ffcb8",
+    "server/ollama-priority.js": "07e12e7956b4ff2b58fe4f6ee9c778598388046fef453c4d6149d76364d7ed93"
+  },
+  "summary": {
+    "records": 50,
+    "categoryCorrect": 49,
+    "autoRouted": 49,
+    "autoCorrect": 49,
+    "autoIncorrect": 0,
+    "manualReview": 1,
+    "priorityAgreement": 30,
+    "assistantNonempty": 50,
+    "studentInformedGuide": 48
+  },
+  "cases": [
+    {
+      "id": "field-b-001",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "medium",
+      "category": "registration",
+      "department": "registration",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "registration",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "قارن الشعب البديلة ووقتها والمقاعد المتاحة قبل تغيير تسجيلك. إذا النظام ما سمح، اطلب من التسجيل مراجعة رمز المادة والشعبة الحالية والبديلة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-002",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "high",
+      "category": "academic",
+      "department": "academic",
+      "reviewRequired": false,
+      "priority": "high",
+      "assistant": {
+        "category": "academic",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "قارن سجل الحضور مع المحاضرات اللي حضرتها، واحتفظ بأي عذر أو إثبات رسمي بشكل خاص. اطلب من مدرس المادة أو القسم الأكاديمي مراجعة سجل الغياب والحرمان، ولا تنتظر إذا في مهلة اعتراض.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-003",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "medium",
+      "category": "registration",
+      "department": "registration",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "registration",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "شيّك حالة قائمة الانتظار والمقعد في بوابة التسجيل. إذا ظهر مقعد بدون تسجيلك، احتفظ برمز المادة والشعبة ووقت ظهور المقعد واطلب من التسجيل مراجعة ترتيبك؛ ظهور مقعد لا يضمن التسجيل.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-004",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "high",
+      "category": "registration",
+      "department": "registration",
+      "reviewRequired": false,
+      "priority": "high",
+      "assistant": {
+        "category": "registration",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "شيّك متطلبات تسجيل التدريب وعدد الساعات المعتمدة وحالة موافقة القسم. إذا الموافقة غائبة أو رفض النظام التسجيل، اطلب مراجعة التسجيل مع رمز التدريب ونص الخطأ؛ لا تفترض أن استيفاء الساعات يعني الموافقة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-005",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "high",
+      "category": "registration",
+      "department": "registration",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "registration",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "قبل الانسحاب من الفصل، اطلب من التسجيل توضيح إجراء الانسحاب والمهلة، ومن المالية تأكيد أثره على الرسوم. لا تفترض استردادًا تلقائيًا أو تسحب المواد قبل معرفة الإجراء.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-006",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "low",
+      "category": "registration",
+      "department": "registration",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "registration",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "شيّك الشعب البديلة وحالتها في بوابة التسجيل. إذا كل الشعب ممتلئة، اطلب من التسجيل مراجعة إمكانية فتح شعبة أو قائمة انتظار مع رمز المساق وموعد السحب والإضافة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-007",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "medium",
+      "category": "registration",
+      "department": "registration",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "registration",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "راجع متطلبات القبول والتسجيل الخاصة بطلبك، واذكر نوع طلب المعادلة أو الدراسة كطالب زائر، والفصل والوثيقة المقدمة. اطلب تأكيد الموافقة قبل تغيير تسجيلك.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-008",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "low",
+      "category": "registration",
+      "department": "registration",
+      "reviewRequired": false,
+      "priority": "low",
+      "assistant": {
+        "category": "registration",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "راجع متطلبات القبول والتسجيل الخاصة بطلبك، واذكر نوع طلب المعادلة أو الدراسة كطالب زائر، والفصل والوثيقة المقدمة. اطلب تأكيد الموافقة قبل تغيير تسجيلك.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-009",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "medium",
+      "category": "registration",
+      "department": "registration",
+      "reviewRequired": false,
+      "priority": "high",
+      "assistant": {
+        "category": "registration",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "قارن الشعب البديلة ووقتها والمقاعد المتاحة قبل تغيير تسجيلك. إذا النظام ما سمح، اطلب من التسجيل مراجعة رمز المادة والشعبة الحالية والبديلة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-010",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "high",
+      "category": "academic",
+      "department": "academic",
+      "reviewRequired": false,
+      "priority": "high",
+      "assistant": {
+        "category": "academic",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "قارن سجل الحضور مع المحاضرات اللي حضرتها، واحتفظ بأي عذر أو إثبات رسمي بشكل خاص. اطلب من مدرس المادة أو القسم الأكاديمي مراجعة سجل الغياب والحرمان، ولا تنتظر إذا في مهلة اعتراض.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-011",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "low",
+      "category": "academic",
+      "department": "academic",
+      "reviewRequired": false,
+      "priority": "low",
+      "assistant": {
+        "category": "academic",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "راجع بيانات المرشد في حسابك. إذا بدك تبدله أو ما قدرت تتواصل معه، اطلب من القسم الأكاديمي تحديد جهة تعتمد جدولك أو تراجع طلب تغيير المرشد.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-012",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "high",
+      "category": "academic",
+      "department": "academic",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "academic",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "تأكد من حالة تسجيل مجموعة مشروع التخرج وموافقة المشرف. إذا الاسم أو المجموعة غير ظاهرين، ارفع طلب للقسم الأكاديمي واذكر رمز المشروع والمشكلة دون بيانات شخصية في الشات.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-013",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "medium",
+      "category": "technical",
+      "department": "it",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "technical",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "تأكد من اسم الشبكة وإعدادات Eduroam من دليل الجامعة الرسمي. جرّب جهازًا أو مكانًا آخر وسجّل نص خطأ المصادقة. إذا استمر، اطلب دعم الشبكة؛ لا ترسل كلمة المرور أو رمز التحقق.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-014",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "low",
+      "category": "technical",
+      "department": "it",
+      "reviewRequired": false,
+      "priority": "low",
+      "assistant": {
+        "category": "technical",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "شيّك رصيد الطباعة والحساب المستخدم في المختبر. احتفظ بإثبات الشحن ووقت ظهور الخطأ واطلب من الدعم التقني مراجعة الرصيد قبل إعادة الشحن.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-015",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "low",
+      "category": "technical",
+      "department": "it",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "technical",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "جرّب تنزيل الملف من المتصفح الرسمي أو جهاز آخر. إذا الملف نفسه فاضي أو الرابط معطّل عند غيرك، بلّغ المدرس والدعم التقني باسم المساق والملف ورسالة الخطأ.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-016",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "high",
+      "category": "technical",
+      "department": "it",
+      "reviewRequired": false,
+      "priority": "high",
+      "assistant": {
+        "category": "technical",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "غيّر كلمة مرور الحساب من الصفحة الرسمية إذا ما عملت، وراجع جلسات الدخول وخيارات التحقق الرسمية. بلّغ الدعم التقني فورًا عن الرسائل غير المصرّح بها، ولا تفتح روابط مشبوهة أو تشارك رموزًا.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-017",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "low",
+      "category": "technical",
+      "department": "it",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "technical",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "إذا المشكلة بالتفعيل، تأكد من الحساب الجامعي والترخيص المتاح لك. إذا في مكتبات برمجية ناقصة بالمختبر، اذكر اسم المكتبة والإصدار وجهاز المختبر للدعم التقني. لا تثبّت برامج غير مرخصة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-018",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "high",
+      "category": "technical",
+      "department": "it",
+      "reviewRequired": false,
+      "priority": "high",
+      "assistant": {
+        "category": "technical",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "قبل تكرار التأكيد شيّك هل المساقات انحفظت فعلًا. جرّب متصفحًا ثانيًا من رابط التسجيل الرسمي ودوّن نص الخطأ ووقت المحاولة للدعم التقني. إذا قربت المهلة، بلّغ التسجيل أيضًا.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-019",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "medium",
+      "category": "technical",
+      "department": "it",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "technical",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "إذا المشكلة بالتفعيل، تأكد من الحساب الجامعي والترخيص المتاح لك. إذا في مكتبات برمجية ناقصة بالمختبر، اذكر اسم المكتبة والإصدار وجهاز المختبر للدعم التقني. لا تثبّت برامج غير مرخصة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-020",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "low",
+      "category": "technical",
+      "department": "it",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "technical",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "تأكد من اختيار الكاميرا الصحيحة في برنامج المحاضرة وصلاحياتها. إذا عطل جهاز القاعة نفسه، اذكر القاعة والجهاز ووقت المشكلة للدعم التقني.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-021",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "medium",
+      "category": "technical",
+      "department": "it",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "technical",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "شيّك البريد غير المرغوب فيه والفلاتر ومساحة التخزين والحساب الجامعي الصحيح. إذا الإعلانات لا تصل رغم ذلك، اطلب من الدعم التقني مراجعة وصول الرسائل والقوائم البريدية.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-022",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "low",
+      "category": "technical",
+      "department": "it",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "technical",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "راجع خيار تحديث بيانات الاتصال في حسابك الرسمي. إذا مش متاح أو التنبيهات ما بتوصل، اطلب من الدعم التقني مساعدتك في تحديث الرقم عبر قناة موثوقة دون كتابة أرقام أو رموز تحقق في المحادثة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-023",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "expectedPriority": "high",
+      "category": "technical",
+      "department": "it",
+      "reviewRequired": false,
+      "priority": "high",
+      "assistant": {
+        "category": "technical",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "جرّب فتح متصفح الامتحان بالطريقة المعتمدة في تعليمات المساق، وتحقق من الإصدار المتوافق. وثّق رسالة الخطأ وتواصل مع الدعم التقني والمدرس قبل الامتحان؛ لا تحاول تجاوز ضوابط الامتحان.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-024",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "high",
+      "category": "financial",
+      "department": "finance",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "financial",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "شيّك حالة المنحة أو القرض والرصيد المالي في حسابك. إذا الموافقة موجودة لكن الرصيد ما تغير، اطلب من المالية مراجعة حالة التحويل واسم برنامج الدعم؛ ما بقدر أؤكد موعد الصرف.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-025",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "medium",
+      "category": "financial",
+      "department": "finance",
+      "reviewRequired": false,
+      "priority": "low",
+      "assistant": {
+        "category": "financial",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "شيّك حالة المنحة أو القرض والرصيد المالي في حسابك. إذا الموافقة موجودة لكن الرصيد ما تغير، اطلب من المالية مراجعة حالة التحويل واسم برنامج الدعم؛ ما بقدر أؤكد موعد الصرف.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-026",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "low",
+      "category": "financial",
+      "department": "finance",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "financial",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "راجع حالة الدفع واحتفظ بمرجع الإيصال. اطلب من المالية التأكد من تسجيل العملية وربطها بالخدمة المطلوبة؛ وإذا الدفع مؤكد والطلب غير ظاهر، اطلب من القسم المعني متابعة الحالة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-027",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "low",
+      "category": "financial",
+      "department": "finance",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "financial",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "راجع كشف الحساب والفصل المعني، واحتفظ بمرجع الإيصال أو طلب الاسترداد. اطلب من المالية توضيح أصل الرصيد أو سبب عدم تطبيق الخصم أو الاسترداد؛ لا تفترض مبلغًا أو استحقاقًا.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-028",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "high",
+      "category": "financial",
+      "department": "finance",
+      "reviewRequired": false,
+      "priority": "high",
+      "assistant": {
+        "category": "financial",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "تأكد من اختيار الجامعة ونوع الفاتورة في قناة الدفع الرسمية. إذا رقم الدفع غير موجود، لا تكرر الدفع؛ سجّل نص الخطأ واطلب من المالية تأكيد مرجع الدفع دون مشاركة بيانات البطاقة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-029",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "high",
+      "category": "financial",
+      "department": "finance",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "financial",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "راجع الرصيد والالتزامات المالية في خدمات الطالب. اطلب من المالية التأكد من براءة الذمة وإجراء إصدارها، واذكر الموعد المطلوب إذا الموضوع عاجل.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-030",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "medium",
+      "category": "general",
+      "department": "general",
+      "reviewRequired": true,
+      "priority": "medium",
+      "assistant": {
+        "category": "student_affairs",
+        "mode": "guidance",
+        "answerSource": null,
+        "answer": "شيّك حركة الدفع من بوابة الدفع وقارنها برصيد خدمات الطالب. إذا ما ظهرت العملية بعد الخصم أو انخصمت مرتين، دوّن التاريخ والمبلغ ومرجع الإيصال لطلب مراجعة مالية. احتفظ ببيانات البطاقة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-031",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "medium",
+      "category": "financial",
+      "department": "finance",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "financial",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "راجع كشف الحساب والفصل المعني، واحتفظ بمرجع الإيصال أو طلب الاسترداد. اطلب من المالية توضيح أصل الرصيد أو سبب عدم تطبيق الخصم أو الاسترداد؛ لا تفترض مبلغًا أو استحقاقًا.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-032",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "expectedPriority": "low",
+      "category": "financial",
+      "department": "finance",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "financial",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "راجع كشف الحساب والفصل المعني، واحتفظ بمرجع الإيصال أو طلب الاسترداد. اطلب من المالية توضيح أصل الرصيد أو سبب عدم تطبيق الخصم أو الاسترداد؛ لا تفترض مبلغًا أو استحقاقًا.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-033",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "high",
+      "category": "academic",
+      "department": "academic",
+      "reviewRequired": false,
+      "priority": "high",
+      "assistant": {
+        "category": "academic",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "اطلب من القسم الأكاديمي توضيح مسار الاعتراض والمهلة. جهّز وصفًا مختصرًا للموقف وأي مستند رسمي بشكل خاص، ولا تشارك أسماء أو اتهامات علنًا.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-034",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "medium",
+      "category": "academic",
+      "department": "academic",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "academic",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "قارن العلامة أو طريقة احتسابها مع سجل المادة والتقييمات. إذا علامة المختبر ناقصة أو علامة قديمة ما تغيرت، اطلب من المدرس أو القسم الأكاديمي مراجعة السجل وقاعدة الاحتساب الرسمية.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-035",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "low",
+      "category": "academic",
+      "department": "academic",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "academic",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "قارن العلامة أو طريقة احتسابها مع سجل المادة والتقييمات. إذا علامة المختبر ناقصة أو علامة قديمة ما تغيرت، اطلب من المدرس أو القسم الأكاديمي مراجعة السجل وقاعدة الاحتساب الرسمية.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-036",
+      "expectedCategory": "scheduling",
+      "expectedDepartment": "scheduling",
+      "expectedPriority": "high",
+      "category": "scheduling",
+      "department": "scheduling",
+      "reviewRequired": false,
+      "priority": "high",
+      "assistant": {
+        "category": "scheduling",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "إذا وقت الامتحان مختلف بين المودل والجدول الرسمي، احتفظ بصورتين للمواعيد واطلب تأكيد الوقت والمكان من المدرس أو منسق الجدول فورًا. لا تعتمد على تخمين أي موعد.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-037",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "expectedPriority": "medium",
+      "category": "registration",
+      "department": "registration",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "registration",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "اطلب من التسجيل تأكيد أهلية المادة لتغيير نظام التقييم والمهلة قبل الموعد. اذكر رمز المادة والفصل؛ الموافقة تعتمد على الأنظمة الرسمية.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-038",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "expectedPriority": "low",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "reviewRequired": false,
+      "priority": "low",
+      "assistant": {
+        "category": "student_affairs",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "حدّد الوثيقة التي تحتاجها وهل المطلوب إصدارها أو تصديقها. اسأل شؤون الطلبة عن الجهة المخولة والإجراء الرسمي والوثائق اللازمة قبل الذهاب، ولا تفترض أن التصديق متاح داخل الجامعة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-039",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "medium",
+      "category": "academic",
+      "department": "academic",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "academic",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "اطلب من الجهة المنظمة توثيق المشاركة رسميًا، ثم تواصل مع مدرس المادة أو القسم الأكاديمي لتأكيد مسار طلب الامتحان البديل والمهلة. التأجيل مش مضمون.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-040",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "expectedPriority": "low",
+      "category": "academic",
+      "department": "academic",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "academic",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "قارن إجمالي الساعات في السجل الأكاديمي مع المواد المجتازة والمكررة أو المعادلة. اطلب من القسم الأكاديمي مراجعة الاحتساب؛ لا تفترض أن كل ساعة تُحتسب بنفس الطريقة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-041",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "medium",
+      "category": "facilities",
+      "department": "facilities",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "facilities",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "راجع مسؤول المبنى أو خدمة المرافق لإعادة فتح الخزانة والتحقق من ملكيتها بالطريقة المعتمدة. لا تحاول فتح القفل بالقوة أو مشاركة رقمه السري.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-042",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "low",
+      "category": "facilities",
+      "department": "facilities",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "facilities",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "بلّغ المرافق باسم المبنى والموقع والجهاز المعطّل ووقت المشكلة. إذا العطل يمنع الوصول للقاعة، اطلب ترتيب بديل آمن وبلّغ المسؤول فورًا. لا تستخدم جهازًا غير آمن.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-043",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "low",
+      "category": "facilities",
+      "department": "facilities",
+      "reviewRequired": false,
+      "priority": "low",
+      "assistant": {
+        "category": "facilities",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "اذكر خط الباص أو موقع الكافتيريا والخدمة المتأثرة والوقت التقريبي. إذا في تأخير متكرر أو مشكلة أسعار أو خيارات طعام، اطلب من المرافق مراجعة الخدمة؛ لا تفترض سعرًا أو جدولًا جديدًا.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-044",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "high",
+      "category": "facilities",
+      "department": "facilities",
+      "reviewRequired": false,
+      "priority": "high",
+      "assistant": {
+        "category": "facilities",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "بلّغ المرافق باسم المبنى والموقع والجهاز المعطّل ووقت المشكلة. إذا العطل يمنع الوصول للقاعة، اطلب ترتيب بديل آمن وبلّغ المسؤول فورًا. لا تستخدم جهازًا غير آمن.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-045",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "low",
+      "category": "facilities",
+      "department": "facilities",
+      "reviewRequired": false,
+      "priority": "low",
+      "assistant": {
+        "category": "facilities",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "اذكر خط الباص أو موقع الكافتيريا والخدمة المتأثرة والوقت التقريبي. إذا في تأخير متكرر أو مشكلة أسعار أو خيارات طعام، اطلب من المرافق مراجعة الخدمة؛ لا تفترض سعرًا أو جدولًا جديدًا.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-046",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "expectedPriority": "medium",
+      "category": "facilities",
+      "department": "facilities",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "facilities",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "ابدأ بآخر مكان كنت فيه واسأل مسؤول المبنى أو المكتبة عن المفقودات. اذكر وصف الغرض ومكانه التقريبي للتحقق؛ لا تنشر معلومات شخصية أو تفاصيل محتوياته الحساسة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-047",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "expectedPriority": "low",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "student_affairs",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "جهّز اسم النشاط والجهة المنظمة والموعد والمكان المتوقع. اسأل شؤون الطلبة عن إجراءات الموافقة أو حجز القاعة والشروط الرسمية؛ لا تعتبر الحجز أو تأسيس النادي معتمدًا قبل تأكيده.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-048",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "expectedPriority": "medium",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "reviewRequired": false,
+      "priority": "low",
+      "assistant": {
+        "category": "student_affairs",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "حدّد الوثيقة التي تحتاجها وهل المطلوب إصدارها أو تصديقها. اسأل شؤون الطلبة عن الجهة المخولة والإجراء الرسمي والوثائق اللازمة قبل الذهاب، ولا تفترض أن التصديق متاح داخل الجامعة.",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-049",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "expectedPriority": "high",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "reviewRequired": false,
+      "priority": "medium",
+      "assistant": {
+        "category": "student_affairs",
+        "mode": "clarify",
+        "answerSource": null,
+        "answer": "آسف إنك بتمر بهالموقف. إذا في مضايقة أو إساءة، احتفظ بأي دليل متوفر بدون ما تنشره، واحكي مع شؤون الطلبة بشكل خاص. هل صار الموقف داخل الجامعة، وهل تكرر أكثر من مرة؟",
+        "nonempty": true
+      }
+    },
+    {
+      "id": "field-b-050",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "expectedPriority": "low",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "reviewRequired": false,
+      "priority": "low",
+      "assistant": {
+        "category": "student_affairs",
+        "mode": "guidance",
+        "answerSource": "student-informed-service-guide",
+        "answer": "جهّز اسم النشاط والجهة المنظمة والموعد والمكان المتوقع. اسأل شؤون الطلبة عن إجراءات الموافقة أو حجز القاعة والشروط الرسمية؛ لا تعتبر الحجز أو تأسيس النادي معتمدًا قبل تأكيده.",
+        "nonempty": true
+      }
+    }
+  ],
+  "limitations": [
+    "The 50 descriptions and labels were inspected before service rules and guides were refined. This is same-case regression, NOT a new holdout.",
+    "SVM and Ollama weights unchanged. Answers here run offline, without generative AI. A nonempty guide does not establish factual correctness or user satisfaction.",
+    "Conditional automatic route correctness is not overall accuracy. New independently collected and independently labelled examples are required."
+  ]
+}

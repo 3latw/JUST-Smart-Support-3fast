@@ -1,0 +1,42 @@
+{
+  "run_id": "0a672159ac3c446d871b0af004e1c3c5",
+  "experiment_id": "1",
+  "status": "FINISHED",
+  "mlflow_version": "3.19.0",
+  "run_type": "frozen-student-origin-evaluation",
+  "params": {
+    "frozen_commit": "d09fb671161aebd70353366311f235f249e6b27b",
+    "dataset_sha256": "4e010f466f2b33530236fa2833798683d13a5747b625efa6b7228d3ae91036db",
+    "source": "team-reported actual students; de-identified",
+    "training": "none",
+    "baseline_training_run": "6d44d801a21741009d4c60f4e2520599",
+    "labels": "single mapping review before inference",
+    "model_sha256": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543",
+    "runtime_sha256": "b7e35e66770ee24394cbd5162730de8f0e8453c990b9707a6860600cd808c987",
+    "domain_rules_sha256": "fe70152a6ac8b3bdf3edd087c7c65898c313b0208d089f4edf8f7a8ca0360d25",
+    "records": "50",
+    "node": "v24.24.0"
+  },
+  "metrics": {
+    "exact_normalized_overlap": 0.0,
+    "raw_svm_category_accuracy": 0.54,
+    "raw_svm_macro_f1_supported": 0.5541601255886971,
+    "raw_svm_category_correct": 27.0,
+    "raw_svm_routed_correct": 23.0,
+    "raw_svm_routed_incorrect": 18.0,
+    "raw_svm_routing_accuracy": 0.5609756097560976,
+    "raw_svm_routing_coverage": 0.82,
+    "raw_svm_manual_review": 9.0,
+    "raw_svm_priority_agreement": 0.34,
+    "hybrid_category_accuracy": 0.58,
+    "hybrid_macro_f1_supported": 0.5257375677543744,
+    "hybrid_category_correct": 29.0,
+    "hybrid_routed_correct": 15.0,
+    "hybrid_routed_incorrect": 3.0,
+    "hybrid_routing_accuracy": 0.8333333333333334,
+    "hybrid_routing_coverage": 0.36,
+    "hybrid_manual_review": 32.0,
+    "hybrid_priority_agreement": 0.34
+  },
+  "artifact": "evaluation/field-b-results.json"
+}

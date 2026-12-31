@@ -104,3 +104,8 @@ See [new benchmark protocol, reproduction and limitations](../docs/FRESH-CLASSIF
 
 ### Routing refinement evaluation
 See [routing refinement](../docs/ROUTING-REFINEMENT.md) for the four verified MLflow experiment-run records (tuned 80-case regression, initial 32-case benchmark, follow-up regression, and final 16-case frozen authored smoke benchmark). The model artifact was unchanged.
+
+
+## Batch B: before and after inspected development refinement
+
+50 additional team-reported student-origin examples were initially evaluated using frozen runtime and weights, then inspected to refine service-intent rules and bilingual guidance. 110 student-origin examples total, with unchanged 960-example synthetic training corpus. Frozen hybrid 29/50; post-inspection replay 49/50 (not a holdout); rule priority 17/50 to 30/50. No model training. Separate actual MLflow run IDs and reproduction commands: [batch B evidence](../docs/STUDENT-FIELD-B-EVALUATION.md).

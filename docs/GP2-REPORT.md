@@ -178,3 +178,8 @@ Build gp2-jwt-rest-8 expands bilingual routing cues, explicitly protects psychol
 ## Final submission documents — 31 December 2026
 
 The team confirms the frontend/backend allocation described in the [final GP2 report](GP-2026-032_Report.pdf) and approved scope changes (responsive web instead of native mobile, scrypt with restored JWT, and in-app notifications instead of live email). No dated individual work logs or signed supervisor minutes were supplied. The report links to actual browser screenshots in [acceptance evidence](acceptance/README.md) rather than embedding screenshots, in accordance with the university report template. [Final poster](JUST_Smart_Support_Poster.pdf) and [submission checklist](SUBMISSION-CHECKLIST.md) use the same verified results. The final Windows laptop demo and final video remain team tasks.
+
+
+## Final student-origin evaluation update — 31 December 2026
+
+The second batch adds 50 anonymized student-origin Arabic examples (110 in both batches; 1,070 collected with 960 synthetic). The initial frozen hybrid achieved 29/50 (58%), with 15/18 correct automatic routes and 32 reviews. A subsequently refined bilingual service-intent and guidance layer, using inspected complaints, matched 49/50 (98%) on the same batch; 49/49 accepted routes were correct and one required review. Rule priority agreement increased from 17/50 to 30/50. This is regression evidence, not generalization. The original model weights are unchanged. On the refined 12-case live replay, every response was an explicit local service guide, and 8/12 priorities agreed; an open-ended programming probe still reached real local AI. 132 Node tests passed locally. [Detailed methodology, limitations, and MLflow runs](STUDENT-FIELD-B-EVALUATION.md).

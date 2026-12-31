@@ -100,7 +100,7 @@ npm run docs
 
 Local automated verification and browser observations are recorded in [VERIFICATION.md](docs/VERIFICATION.md). The PDF test needs Poppler. PostgreSQL and Docker have CI jobs; local availability and actual execution are distinguished in the verification record.
 
-The deployed model was trained on **960 synthetic bilingual examples**. A separate 60-example de-identified Arabic student-origin evaluation set (team-reported provenance and permission) was added on 31 December 2026. SVM was selected using validation Macro-F1; held-out synthetic accuracy is 0.8906 and Macro-F1 is 0.8883. These are measured development results, not a claim of real student performance. [Dataset collection and experiment instructions](ml/README.md) explain how to collect and evaluate actual contributions.
+The deployed model was trained on **960 synthetic bilingual examples**. The team supplied two de-identified Arabic student-origin batches (60 + 50 examples; team-reported provenance and permission) on 31 December 2026. SVM was selected using validation Macro-F1; held-out synthetic accuracy is 0.8906 and Macro-F1 is 0.8883. These are measured development results, not a claim of real student performance. [Dataset collection and experiment instructions](ml/README.md) explain how to collect and evaluate actual contributions.
 
 ## MLflow (GP2 machine learning evidence)
 
@@ -139,3 +139,8 @@ Use a fresh private production database, approved university content and HTTPS b
 ## Source
 
 Based on [3latw/JUST-Smart-Support](https://github.com/3latw/JUST-Smart-Support), GP1 commit `e83ae9f85670a29582b5cd24b53cfcd9111b463c`. This independent variant is based on GP2 and belongs in `3latw/JUST-Smart-Support-3fast`. The original `JUST-Smart-Support-3` is retained separately.
+
+
+### Additional student-origin feedback and faster support (build gp2-jwt-rest-9)
+
+The team supplied another 50 de-identified student-origin Arabic examples, yielding **110 student-origin cases** across both batches plus 960 synthetic (1,070 collected). On batch B, the frozen hybrid scored 29/50 (58%); after inspecting those same cases, the refined service-intent layer matched 49/50 (98%) and correctly auto-routed 49/49 accepted cases, leaving one for review. This is a same-case regression, not independent accuracy. Rule priority agreement rose from 17/50 to 30/50. Detailed recognized service issues receive focused bilingual local guidance and rule priorities without running Ollama unnecessarily; other questions retain the local Ollama workflow. No model weights, Start-JUST.cmd or model download changed. 132 Node tests passed locally. See [batch B methodology, limitations and MLflow evidence](docs/STUDENT-FIELD-B-EVALUATION.md).

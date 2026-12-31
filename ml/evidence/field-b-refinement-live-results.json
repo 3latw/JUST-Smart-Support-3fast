@@ -1,0 +1,392 @@
+{
+  "executedAt": "2026-12-31T17:59:52.712Z",
+  "evaluationKind": "same-case-development-live-replay",
+  "baselineCommit": "d09fb671161aebd70353366311f235f249e6b27b",
+  "files": {
+    "ml/artifacts/model.json": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543",
+    "server/intelligence.js": "a14bd31ea333df01fad44a01fe343080466796dd5da4574f314521a517e996b4",
+    "server/ticket-intent.js": "877929367b61b0dc2c14a08cc0044b2f79f85c30bd48ea63035697ada928fc2c",
+    "server/field-support.js": "fe6c9fcf732694315620a3f00d7491206dc5c9d7786d6fc163af57b6737503b2",
+    "server/ai.js": "a1125eb82a0a5c4af9edb39cd981b41c05f2a78a36174e14f884a68eb85ffcb8",
+    "server/ollama-priority.js": "07e12e7956b4ff2b58fe4f6ee9c778598388046fef453c4d6149d76364d7ed93"
+  },
+  "datasetSha256": "4e010f466f2b33530236fa2833798683d13a5747b625efa6b7228d3ae91036db",
+  "ollamaVersion": "0.40.26",
+  "model": "qwen2.5:1.5b",
+  "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "environment": {
+    "platform": "linux",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "threads": 3,
+    "node": "v24.24.0"
+  },
+  "cases": [
+    {
+      "id": "field-b-003",
+      "referencePriority": "medium",
+      "classification": "registration",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "medium",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 5
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "registration",
+        "answerSource": "student-informed-service-guide",
+        "answer": "شيّك حالة قائمة الانتظار والمقعد في بوابة التسجيل. إذا ظهر مقعد بدون تسجيلك، احتفظ برمز المادة والشعبة ووقت ظهور المقعد واطلب من التسجيل مراجعة ترتيبك؛ ظهور مقعد لا يضمن التسجيل.",
+        "links": [
+          {
+            "title": "تسجيل المساقات",
+            "url": "https://services.just.edu.jo/sturegistration"
+          },
+          {
+            "title": "دليل التسجيل والسحب والإضافة",
+            "url": "https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf"
+          }
+        ],
+        "elapsedMs": 10,
+        "nonEmpty": true
+      }
+    },
+    {
+      "id": "field-b-005",
+      "referencePriority": "high",
+      "classification": "registration",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "medium",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 0
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "registration",
+        "answerSource": "student-informed-service-guide",
+        "answer": "قبل الانسحاب من الفصل، اطلب من التسجيل توضيح إجراء الانسحاب والمهلة، ومن المالية تأكيد أثره على الرسوم. لا تفترض استردادًا تلقائيًا أو تسحب المواد قبل معرفة الإجراء.",
+        "links": [
+          {
+            "title": "تسجيل المساقات",
+            "url": "https://services.just.edu.jo/sturegistration"
+          },
+          {
+            "title": "دليل التسجيل والسحب والإضافة",
+            "url": "https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf"
+          }
+        ],
+        "elapsedMs": 4,
+        "nonEmpty": true
+      }
+    },
+    {
+      "id": "field-b-013",
+      "referencePriority": "medium",
+      "classification": "technical",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "medium",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 1
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "technical",
+        "answerSource": "student-informed-service-guide",
+        "answer": "تأكد من اسم الشبكة وإعدادات Eduroam من دليل الجامعة الرسمي. جرّب جهازًا أو مكانًا آخر وسجّل نص خطأ المصادقة. إذا استمر، اطلب دعم الشبكة؛ لا ترسل كلمة المرور أو رمز التحقق.",
+        "links": [
+          {
+            "title": "المساعدة التقنية للجامعة",
+            "url": "https://www.just.edu.jo/ar/Centers/cic/Pages/Help.aspx"
+          }
+        ],
+        "elapsedMs": 4,
+        "nonEmpty": true
+      }
+    },
+    {
+      "id": "field-b-023",
+      "referencePriority": "high",
+      "classification": "technical",
+      "rulePriority": "high",
+      "priority": {
+        "label": "high",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 0
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "technical",
+        "answerSource": "student-informed-service-guide",
+        "answer": "جرّب فتح متصفح الامتحان بالطريقة المعتمدة في تعليمات المساق، وتحقق من الإصدار المتوافق. وثّق رسالة الخطأ وتواصل مع الدعم التقني والمدرس قبل الامتحان؛ لا تحاول تجاوز ضوابط الامتحان.",
+        "links": [
+          {
+            "title": "المساعدة التقنية للجامعة",
+            "url": "https://www.just.edu.jo/ar/Centers/cic/Pages/Help.aspx"
+          }
+        ],
+        "elapsedMs": 4,
+        "nonEmpty": true
+      }
+    },
+    {
+      "id": "field-b-025",
+      "referencePriority": "medium",
+      "classification": "financial",
+      "rulePriority": "low",
+      "priority": {
+        "label": "low",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 0
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "financial",
+        "answerSource": "student-informed-service-guide",
+        "answer": "شيّك حالة المنحة أو القرض والرصيد المالي في حسابك. إذا الموافقة موجودة لكن الرصيد ما تغير، اطلب من المالية مراجعة حالة التحويل واسم برنامج الدعم؛ ما بقدر أؤكد موعد الصرف.",
+        "links": [
+          {
+            "title": "بوابة الدفع الإلكتروني",
+            "url": "https://services.just.edu.jo/epayportal/"
+          },
+          {
+            "title": "خدمات الطالب",
+            "url": "https://services.just.edu.jo/stuservices"
+          }
+        ],
+        "elapsedMs": 4,
+        "nonEmpty": true
+      }
+    },
+    {
+      "id": "field-b-029",
+      "referencePriority": "high",
+      "classification": "financial",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "medium",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 0
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "financial",
+        "answerSource": "student-informed-service-guide",
+        "answer": "راجع الرصيد والالتزامات المالية في خدمات الطالب. اطلب من المالية التأكد من براءة الذمة وإجراء إصدارها، واذكر الموعد المطلوب إذا الموضوع عاجل.",
+        "links": [
+          {
+            "title": "بوابة الدفع الإلكتروني",
+            "url": "https://services.just.edu.jo/epayportal/"
+          },
+          {
+            "title": "خدمات الطالب",
+            "url": "https://services.just.edu.jo/stuservices"
+          }
+        ],
+        "elapsedMs": 5,
+        "nonEmpty": true
+      }
+    },
+    {
+      "id": "field-b-034",
+      "referencePriority": "medium",
+      "classification": "academic",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "medium",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 0
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "academic",
+        "answerSource": "student-informed-service-guide",
+        "answer": "قارن العلامة أو طريقة احتسابها مع سجل المادة والتقييمات. إذا علامة المختبر ناقصة أو علامة قديمة ما تغيرت، اطلب من المدرس أو القسم الأكاديمي مراجعة السجل وقاعدة الاحتساب الرسمية.",
+        "links": [
+          {
+            "title": "خدمات الطالب",
+            "url": "https://services.just.edu.jo/stuservices"
+          }
+        ],
+        "elapsedMs": 3,
+        "nonEmpty": true
+      }
+    },
+    {
+      "id": "field-b-036",
+      "referencePriority": "high",
+      "classification": "scheduling",
+      "rulePriority": "high",
+      "priority": {
+        "label": "high",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 0
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "scheduling",
+        "answerSource": "student-informed-service-guide",
+        "answer": "إذا وقت الامتحان مختلف بين المودل والجدول الرسمي، احتفظ بصورتين للمواعيد واطلب تأكيد الوقت والمكان من المدرس أو منسق الجدول فورًا. لا تعتمد على تخمين أي موعد.",
+        "links": [
+          {
+            "title": "الجدول الدراسي",
+            "url": "https://services.just.edu.jo/courseschedule/Default.aspx"
+          },
+          {
+            "title": "امتحانات المساق",
+            "url": "https://services.just.edu.jo/examsschedule/CourseExams.aspx"
+          }
+        ],
+        "elapsedMs": 2,
+        "nonEmpty": true
+      }
+    },
+    {
+      "id": "field-b-044",
+      "referencePriority": "high",
+      "classification": "facilities",
+      "rulePriority": "high",
+      "priority": {
+        "label": "high",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 0
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "facilities",
+        "answerSource": "student-informed-service-guide",
+        "answer": "بلّغ المرافق باسم المبنى والموقع والجهاز المعطّل ووقت المشكلة. إذا العطل يمنع الوصول للقاعة، اطلب ترتيب بديل آمن وبلّغ المسؤول فورًا. لا تستخدم جهازًا غير آمن.",
+        "links": [
+          {
+            "title": "صفحة الطلبة",
+            "url": "https://www.just.edu.jo/ar/Students/Pages/default.aspx"
+          }
+        ],
+        "elapsedMs": 2,
+        "nonEmpty": true
+      }
+    },
+    {
+      "id": "field-b-046",
+      "referencePriority": "medium",
+      "classification": "facilities",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "medium",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 0
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "facilities",
+        "answerSource": "student-informed-service-guide",
+        "answer": "ابدأ بآخر مكان كنت فيه واسأل مسؤول المبنى أو المكتبة عن المفقودات. اذكر وصف الغرض ومكانه التقريبي للتحقق؛ لا تنشر معلومات شخصية أو تفاصيل محتوياته الحساسة.",
+        "links": [
+          {
+            "title": "صفحة الطلبة",
+            "url": "https://www.just.edu.jo/ar/Students/Pages/default.aspx"
+          }
+        ],
+        "elapsedMs": 2,
+        "nonEmpty": true
+      }
+    },
+    {
+      "id": "field-b-048",
+      "referencePriority": "medium",
+      "classification": "student_affairs",
+      "rulePriority": "low",
+      "priority": {
+        "label": "low",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 0
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "student_affairs",
+        "answerSource": "student-informed-service-guide",
+        "answer": "حدّد الوثيقة التي تحتاجها وهل المطلوب إصدارها أو تصديقها. اسأل شؤون الطلبة عن الجهة المخولة والإجراء الرسمي والوثائق اللازمة قبل الذهاب، ولا تفترض أن التصديق متاح داخل الجامعة.",
+        "links": [
+          {
+            "title": "التواصل مع شؤون الطلبة",
+            "url": "https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/Contacts.aspx"
+          },
+          {
+            "title": "دليل الطالب",
+            "url": "https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/student-guide.aspx"
+          }
+        ],
+        "elapsedMs": 2,
+        "nonEmpty": true
+      }
+    },
+    {
+      "id": "field-b-050",
+      "referencePriority": "low",
+      "classification": "student_affairs",
+      "rulePriority": "low",
+      "priority": {
+        "label": "low",
+        "source": "rules",
+        "status": "not-needed",
+        "elapsedMs": 0
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "guidance",
+        "category": "student_affairs",
+        "answerSource": "student-informed-service-guide",
+        "answer": "جهّز اسم النشاط والجهة المنظمة والموعد والمكان المتوقع. اسأل شؤون الطلبة عن إجراءات الموافقة أو حجز القاعة والشروط الرسمية؛ لا تعتبر الحجز أو تأسيس النادي معتمدًا قبل تأكيده.",
+        "links": [
+          {
+            "title": "التواصل مع شؤون الطلبة",
+            "url": "https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/Contacts.aspx"
+          },
+          {
+            "title": "دليل الطالب",
+            "url": "https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/student-guide.aspx"
+          }
+        ],
+        "elapsedMs": 1,
+        "nonEmpty": true
+      }
+    }
+  ],
+  "summary": {
+    "sampleSize": 12,
+    "nonEmptyHttp200": 12,
+    "localAiReplies": 0,
+    "otherReplies": 12,
+    "priorityModelUsed": 0,
+    "priorityAgreement": 8,
+    "rulePriorityAgreement": 8,
+    "studentInformedGuides": 12
+  },
+  "limitations": [
+    "Same inspected subset after refinement; not independent.",
+    "Nonempty HTTP responses and relevant guide selection do not prove factual correctness or student satisfaction.",
+    "Latency measured on this host, not Windows. Guide answers are not local-AI generation; priority may still call Ollama."
+  ]
+}

@@ -183,3 +183,8 @@ Build `gp2-jwt-rest-7`: the frozen SVM artifact is unchanged; the runtime combin
 ## Final submission documentation check — 31 December 2026
 
 The 42-page report has 29 numbered main-chapter pages, with interface screenshots preserved in the [actual browser acceptance evidence](acceptance/README.md) and linked in Section 4.2. The updated poster identifies 129 passing Node.js tests, 960 synthetic plus 60 student-origin examples, 89.06% original synthetic-holdout accuracy, and the distinct 29/60 initial versus 58/60 same-case tuned result. The final poster PNG was independently QR-decoded to `https://github.com/3latw/JUST-Smart-Support-3fast`; the PDF link has the same destination. The fixed application revision's CI run #15 and documentation-only run #18 each completed all five jobs successfully. Earlier visual acceptance and live CPU-only Ollama checks remain qualified as such, not evidence of a new Windows-laptop test. Signatures and the demonstration video remain the team's responsibility.
+
+
+## Additional batch B verification — 31 December 2026
+
+Frozen evaluation: raw 27/50, hybrid 29/50. Actual 12-case local Ollama baseline: 12 nonempty responses, 11 local AI, 2 judged adequate by one AI-assisted review. After inspecting errors, 49/50 category matches on the same 50, 49 correct accepted routes and one manual review; rule priority agreement 30/50. Refined live replay: 12/12 local guides, 8/12 priority agreement; no generated responses for those recognized cases. Distinct open-ended query returned real local AI. Local npm check: 132 pass, 0 fail. New scores are development regression, not independent accuracy. [Evidence and MLflow](STUDENT-FIELD-B-EVALUATION.md).

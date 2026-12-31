@@ -79,3 +79,8 @@ Reproduce with `node scripts/field-evaluation.js ml/evidence/student-field-evalu
 ## 6. Newly authored bilingual frozen benchmark
 
 A separate, post-freeze benchmark uses 80 fictional new prompts, balanced across Arabic/English and the eight ordinary categories, plus eight uncertainty/protected-routing probes. The hybrid classifier matched 66/80 (82.50%) versus 61/80 (76.25%) for the raw SVM of the frozen implementation. It automatically routed 17/80 correctly with zero incorrect automatic decisions, but sent 63/80 to review. The separate policy checks passed 6/8, exposing an Arabic combined-issue routing failure and an Arabic protected mental-health routing failure. See [new benchmark, evidence and limitations](FRESH-CLASSIFIER-EVALUATION.md). The authored prompts are not new real student responses or independently adjudicated field data.
+
+
+## Subsequent student-origin batch (B)
+
+The 60-case results above remain historical. 50 additional cases bring the collected student-origin count to 110 and the collected total to 1,070; the shipped SVM was trained on 960 synthetic examples. [Batch B frozen evaluation, post-inspection refinement and evidence](STUDENT-FIELD-B-EVALUATION.md) distinguishes 29/50 frozen hybrid accuracy from 49/50 tuned same-case regression. No new training.

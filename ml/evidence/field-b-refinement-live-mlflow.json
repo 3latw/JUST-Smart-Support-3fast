@@ -1,0 +1,28 @@
+{
+  "run_id": "610ccf6d52504e458b84b6fc6c604189",
+  "experiment_id": "2",
+  "status": "FINISHED",
+  "mlflow_version": "3.19.0",
+  "params": {
+    "dataset_sha256": "4e010f466f2b33530236fa2833798683d13a5747b625efa6b7228d3ae91036db",
+    "baseline_commit": "d09fb671161aebd70353366311f235f249e6b27b",
+    "training": "none",
+    "evaluation_kind": "same-case-development-live-replay",
+    "model_sha256": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543",
+    "rules_sha256": "877929367b61b0dc2c14a08cc0044b2f79f85c30bd48ea63035697ada928fc2c",
+    "guides_sha256": "fe6c9fcf732694315620a3f00d7491206dc5c9d7786d6fc163af57b6737503b2",
+    "ollama_model": "qwen2.5:1.5b",
+    "ollama_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+  },
+  "metrics": {
+    "sampleSize": 12.0,
+    "nonEmptyHttp200": 12.0,
+    "localAiReplies": 0.0,
+    "otherReplies": 12.0,
+    "priorityModelUsed": 0.0,
+    "priorityAgreement": 8.0,
+    "rulePriorityAgreement": 8.0,
+    "studentInformedGuides": 12.0
+  },
+  "artifact": "evaluation/field-b-refinement-live-results.json"
+}

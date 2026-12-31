@@ -1,0 +1,7 @@
+{
+  "model": "qwen2.5:1.5b",
+  "question": "Explain how a base case works in a recursive Python function with a short example.",
+  "mode": "local-ai",
+  "answer": "A base case is a condition that stops the recursion process early, ensuring termination of the algorithm by providing an immediate solution when it's no longer needed.",
+  "elapsedMs": 5616
+}

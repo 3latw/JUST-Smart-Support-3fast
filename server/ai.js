@@ -1,3 +1,5 @@
+import {fieldService} from './field-support.js';
+import {multipleIntents,protectedIntent} from './ticket-intent.js';
 import {exactExtendedKnowledge,searchExtendedKnowledge} from './extended-knowledge.js';
 import {asksTiming,interpretSupportTurn,mentionsLearning,supportGuidance} from './assistant-guidance.js';
 import {justKnowledgeDocuments,justReferences} from './just-guides.js';
@@ -86,6 +88,18 @@ export async function answer(question,docs,config={}){
  if(lesson)return {answer:lesson.answer,sources:[],links:[],mode:'learning-guide',code:lesson.code,answerSource:lesson.id,category:'general',support:{department:config.lang==='en'?'General':'عام',status:'answered',offerTicket:false}};
  const personal=interpersonalReply(question,config);
  if(personal)return personal;
+ // Explicit service intents receive a focused, bilingual, bounded response
+ // before the small generative model can introduce unrelated/invented steps.
+ // Ambiguous or protected requests retain the existing workflow.
+ const service=fieldService(question);
+ if(service&&(question.trim().split(/\s+/).length>=8||service.id==='maintenance'||(service.id==='lost-property'&&/مكتب[هة]|مبنى|library/.test(question)))&&!service.competing.length&&!protectedIntent(question)&&multipleIntents(question).length<2){
+  const ar=config.lang==='ar'||(config.lang!=='en'&&/\p{Script=Arabic}/u.test(question));
+  const names={registration:['التسجيل','Registration'],academic:['القسم الأكاديمي','Academic Department'],technical:['الدعم التقني','IT Support'],financial:['الدائرة المالية','Finance'],scheduling:['تنسيق الجداول','Scheduling'],facilities:['المرافق والخدمات','Facilities'],student_affairs:['شؤون الطلبة','Student Affairs']};
+  const department=names[service.category][ar?0:1];
+  const refs={registration:['registration','registrationGuide'],academic:['portal'],technical:['it'],financial:['payment','portal'],scheduling:['schedule','exams'],facilities:['students'],student_affairs:['contacts','studentGuide']};
+  const sources=justReferences({category:service.category,lang:ar?'ar':'en',caseSources:refs[service.category]});
+  return {answer:ar?service.ar:service.en,category:service.category,mode:'guidance',answerSource:'student-informed-service-guide',sources:[],links:sources.map(({title,url})=>({title,url})),support:{department,status:'needs-support',offerTicket:true,draft:{title:(ar?'طلب دعم — ':'Support request — ')+department,description:safeTicketSummary(question)}}};
+ }
  let attempted=false;
  const turnConfig={...config,onOllamaAttempt:()=>{attempted=true}};
  const result=await answerBase(question,docs,turnConfig);

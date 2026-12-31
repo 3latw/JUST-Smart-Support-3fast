@@ -1,3 +1,4 @@
+import {fieldService} from './field-support.js';
 // Local, auditable domain cues; these complement (not retrain) the frozen SVM.
 // Match topic-specific phrases, not ticket IDs, titles, or examples by identity.
 export const intentText = text => String(text).normalize('NFKC').toLowerCase()
@@ -10,13 +11,18 @@ export function protectedIntent(text){
  // and counseling private regardless of any competing ordinary department cues.
  if(/\b(?:mental health|psychological (?:support|help|care|counseling|counselling)|psychotherapy|psychologist|suicid\w*|self harm|hurt myself)\b|انتحار|ايذاء النفس|اوذي نفسي|(?:^| )(?:[وبف]?(?:ال|لل|ل)?)(?:ارشاد|دعم|معالج|مرشد|علاج|مساعده|استشاره|رعايه|صحه|ازمه|ضغط|تعب|مشكل[هة]) (?:ال)?نفسي(?:ه|ا)?(?: |$)|(?:^| )(?:تعبان|متعب|متعبه|منهار|مضغوط|مريض) نفسيا(?: |$)|(?:^| )(?:نفسيتي|اكتئاب|الاكتئاب|مكتئب|مكتئبه)(?: |$)/u.test(s))return 'mental_health';
  if(/\b(?:counseling|counselling)\b/.test(s)&&!/\b(?:academic|course|career|financial) (?:counseling|counselling)\b|\b(?:counseling|counselling) (?:for|about) (?:academic|course|career|financial)\b/.test(s))return 'mental_health';
- if(/\b(?:medical|clinic|health problem|emergency|doctor appointment)\b|(?:^| )(?:[وبف]?ال)?(?:طبي|طبيه|طبيب|طبيبه|عياده|صحي|صحيه|صحه|طوارئ)(?: |$)/u.test(s))return 'medical';
+ const medicalText=s.replace(/(?:خيارات|وجبات|اكل|طعام) صحيه/g,'');
+ if(/\b(?:medical|clinic|health problem|emergency|doctor appointment)\b|(?:^| )(?:[وبف]?ال)?(?:طبي|طبيه|طبيب|طبيبه|عياده|صحي|صحيه|صحه|طوارئ)(?: |$)/u.test(medicalText))return 'medical';
  return null;
 }
 // Signals are grouped by distinct topic. Each matching group contributes once;
 // repeated words cannot inflate the score. Specific phrases outweigh generic
 // words such as "exam", "portal", "course", "schedule", and "account".
 const cues = [
+ ['technical','contact-message',5,/(?:رسائل|ايميلات|اعلانات).{0,25}(?:ما وصل|مش واصل)|(?:ما وصلني|مش واصلني).{0,20}(?:ايميل|اعلان)|email notifications|mail not received/],
+ ['academic','grade-calculation',5,/(?:علام[هة]|معدل).{0,35}(?:بنحسب|بنزال|بنشال|احتساب)|(?:بنحسب|احتساب).{0,20}(?:علام[هة]|المعدل)|grade calculation|repeat course grade/],
+ ['registration','offering-seats',5,/(?:كل (?:ال)?شعب|شعب المواد).{0,35}(?:فل|مسكر|مغلق)|(?:فتح|تفتحوا|يفتحوا).{0,16}شعب/],
+ ['financial','financial-aid-fees',5,/(?:قرض|مكرم[هة]).{0,30}(?:اسجل|رسوم|تحويل|يتحول)|(?:رسوم|فاتور[هة]).{0,24}(?:خصم|دعم|مكرم[هة])|financial aid transfer/],
  // Additional phrases describe whole service intents, not IDs or test records.
  ['registration','admission-program',5,/(?:تحويل|احول|تحول|انتقل).{0,36}(?:برنامج|موازي|تنافسي|قبول)|(?:switch|transfer|change).{0,30}(?:admission program|degree program|regular program|international program)|admission status|admission appointment/],
  ['registration','course-record',5,/(?:متطلبات|متطلب).{0,15}(?:تخصص|خطه|تخرج)|(?:اثبت|احتساب|اعتماد).{0,15}(?:المواد|المساقات)|(?:انسحاب|انسحبت).{0,18}(?:من الجامعه|جامعه ثانيه)|(?:اضيف|اضافه|انزل|اسجل).{0,20}(?:المختبر|مختبر|مواد|المواد)|add (?:the |a )?(?:lab|laboratory|tutorial)|companion lecture|degree requirements|elective.{0,40}(?:counted|requirement)|recognition of prior study/],
@@ -82,6 +88,12 @@ export function domainIntent(text){
  if(evidence.get('technical')?.some(x=>['software-and-app','learning-platform','net-and-client','credentials','access-flow','network-browser','service-software-mail'].includes(x))){
   if(evidence.get('academic')?.every(x=>x==='grades')&&/التطبيق|\bapp\b|\bapplication\b|مودل|moodle/.test(s))totals.set('academic',2);
   if(evidence.get('registration')?.every(x=>x==='enrolment')&&/مودل|moodle|e learning|التعلم الالكتروني/.test(s))totals.set('registration',2);
+ }
+ const service=fieldService(text);
+ if(service&&!service.competing.length){
+  const top=Math.max(0,...totals.values());
+  totals.set(service.category,Math.max(top+2,totals.get(service.category)||0,5));
+  evidence.set(service.category,[...(evidence.get(service.category)||[]),'service-'+service.id]);
  }
  const ranked=[...totals].sort((a,b)=>b[1]-a[1]);
  return {category:ranked[0]?.[0]??null,score:ranked[0]?.[1]??0,runnerUp:ranked[1]?.[1]??0,signals:evidence.get(ranked[0]?.[0])??[],competing:ranked.slice(1).map(([category,score])=>({category,score}))};

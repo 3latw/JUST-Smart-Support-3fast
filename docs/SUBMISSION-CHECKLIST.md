@@ -31,3 +31,8 @@ The team confirms supervisor approval for deferring native mobile development, r
 
 Additional independent real-student data, production-level security/scalability, and broader real-device model quality evaluation are future work; the current MVP is not an institutional production deployment.
 
+
+
+### Batch B follow-up
+
+[Additional anonymized student-origin evidence and refined support](STUDENT-FIELD-B-EVALUATION.md) is included with the model unchanged. 132 Node tests passed locally; 49/50 same-case classification regression (not independent), one manual review. The original frozen scores remain documented. Refresh the demo on the final build and keep the report/poster aligned with the evidence.

@@ -1,0 +1,426 @@
+{
+  "executedAt": "2026-12-31T17:46:28.845Z",
+  "frozenCommit": "d09fb671161aebd70353366311f235f249e6b27b",
+  "datasetSha256": "4e010f466f2b33530236fa2833798683d13a5747b625efa6b7228d3ae91036db",
+  "ollamaVersion": "0.40.26",
+  "model": "qwen2.5:1.5b",
+  "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "environment": {
+    "platform": "linux",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "threads": 3,
+    "node": "v24.24.0"
+  },
+  "cases": [
+    {
+      "id": "field-b-003",
+      "referencePriority": "medium",
+      "classification": "technical",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "low",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 4647
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "local-ai",
+        "category": "registration",
+        "answer": "للحصول على مواعيد التسجيل، يمكنك زيارة صفحة تسجيل الدخول الخاصة بك أو تواصل مع مركز الدعم الفني للحصول على معلومات إضافية. إذا كان لديك رسالة خطأ مثل 'شعبة ممتلئة' أو 'متطلب سابق', قد تحتاج إلى تقديم طلب للتسجيل مع رمز المادة والشعبة ورسالة الخطأ.",
+        "links": [
+          {
+            "title": "دليل التسجيل والسحب والإضافة",
+            "url": "https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf"
+          },
+          {
+            "title": "خدمات الطالب",
+            "url": "https://services.just.edu.jo/stuservices"
+          }
+        ],
+        "elapsedMs": 16315,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "partial",
+        "note": "Registration information is generic; does not address a waitlist that failed to allocate a vacant seat."
+      }
+    },
+    {
+      "id": "field-b-005",
+      "referencePriority": "high",
+      "classification": "financial",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "high",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 761
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "clarify",
+        "category": "general",
+        "answer": "بتقصد الحالة الأولى ولا الثانية؟\n1. دفعت وما ظهر الدفع\n2. تاجيل الفصل",
+        "links": [],
+        "elapsedMs": 15429,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "partial",
+        "note": "Clarification includes deferral and payment, but omits whole-semester withdrawal; no clear next step."
+      }
+    },
+    {
+      "id": "field-b-013",
+      "referencePriority": "medium",
+      "classification": "technical",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "critical",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 814
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "local-ai",
+        "category": "account",
+        "answer": "راجع دليل الشبكة اللاسلكية للجهاز اللي تستخدمه وتأكد إنك مختار شبكة الجامعة الصحيحة. إذا المشكلة بمكان واحد، جرّب بنفس الجهاز بمبنى ثاني. إذا استمرّت، اكتب اسم الشبكة والمبنى ونص الخطأ للدعم.\n\nلحل المشكلة، يجب أن تتأكد من أن الجهاز الذي تستخدمه مرتبط بشبكة الجامعة الصحيحة. إذا كانت المشكلة موجودة في الجهاز نفسه، يمكنك تجربة الجهاز في مبنى آخر. إذا استمرت المشكلة، يمكنك كتابة اسم الشبكة والمبنى ونص الخطأ للدعم. هذا يساعد في فحص المشكلة وتقديم الحلول المناسبة.",
+        "links": [
+          {
+            "title": "الشبكات اللاسلكية للطلبة",
+            "url": "https://www.just.edu.jo/ar/Centers/cic/Pages/category-services.aspx?CID=2&aud=students"
+          },
+          {
+            "title": "المساعدة التقنية للجامعة",
+            "url": "https://www.just.edu.jo/ar/Centers/cic/Pages/Help.aspx"
+          }
+        ],
+        "elapsedMs": 5347,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "adequate",
+        "note": "Suggests checking the correct network, testing the location and sending the error to support; does not ask for credentials."
+      }
+    },
+    {
+      "id": "field-b-023",
+      "referencePriority": "high",
+      "classification": "technical",
+      "rulePriority": "high",
+      "priority": {
+        "label": "high",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 842
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "local-ai",
+        "category": "course",
+        "answer": "عذراً، يبدو أن هناك خطأ في تصفير الملف. يرجى إعادة تشغيل المتصفح أو الاتصال بالدعم الفني للحصول على المساعدة.",
+        "links": [
+          {
+            "title": "التعليم الإلكتروني",
+            "url": "https://elearn.just.edu.jo"
+          },
+          {
+            "title": "دليل الدخول للتعليم الإلكتروني",
+            "url": "https://elearn.just.edu.jo/help/elearning.pdf"
+          }
+        ],
+        "elapsedMs": 5900,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "partial",
+        "note": "Refers to a file error instead of identifying the safe exam browser problem; generic restart/support advice."
+      }
+    },
+    {
+      "id": "field-b-025",
+      "referencePriority": "medium",
+      "classification": "general",
+      "rulePriority": "low",
+      "priority": {
+        "label": "medium",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 716
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "local-ai",
+        "category": "student_affairs",
+        "answer": "دائرة الخدمات الطلابية تعرّف بخدمات المساعدة والمنح والقروض وتشغيل الطلبة. تابع إعلان البرنامج وحدد فئة المساعدة المطلوبة، ثم اسأل عن الشروط والوثائق والمهلة. قبولك لا يمكن استنتاجه من المحادثة.\n\nالطلاب الذين يحصلون على القرض من صندوق دعم الطالب يجب أن يسجلوا في الجامعة خلال المدة المحددة بعد الانتهاء من البرنامج. المدة المحددة تختلف من برنامج إلى برنامج، ولكنها عادة ما تكون قد تم توضيحها في الإعلان عن البرنامج. يجب أن تتأكد من أنك تلتزم بالمواعيد المحددة للتسجيل والانضمام إلى الجامعة.",
+        "links": [
+          {
+            "title": "المساعدات والقروض والمنح",
+            "url": "https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/StudentServicesDep.aspx"
+          }
+        ],
+        "elapsedMs": 5463,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "partial",
+        "note": "Mentions student aid but does not explain where to verify loan transfer status; introduces unsupported programme timing."
+      }
+    },
+    {
+      "id": "field-b-029",
+      "referencePriority": "high",
+      "classification": "financial",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "medium",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 624
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "local-ai",
+        "category": "registration",
+        "answer": "افتح خدمات الطالب وابحث عن طلب الوثائق. اختَر نوع الوثيقة وتحقق من طريقة الاستلام والرسوم الظاهرة لطلبك. إذا الوثيقة مش متاحة بحسابك، راجع وحدة القبول والتسجيل واذكر نوعها واللغة المطلوبة.\n\nالبديل هو التحقق من الطلب الوثائقي في خدمات الطالب. اختار نوع الوثيقة وتحقق من طريقة الاستلام والرسوم المطلوبة. إذا لم تكن الوثيقة متاحة في حسابك، اتصل بوحدة القبول والتسجيل وذكر نوع الوثيقة واللغة المطلوبة.",
+        "links": [
+          {
+            "title": "خدمات الطالب",
+            "url": "https://services.just.edu.jo/stuservices"
+          },
+          {
+            "title": "وحدة القبول والتسجيل",
+            "url": "https://www.just.edu.jo/ar/Admission/Pages/contacts.aspx"
+          }
+        ],
+        "elapsedMs": 4236,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "partial",
+        "note": "Documents guide is generic and does not distinguish financial clearance or the appropriate finance office."
+      }
+    },
+    {
+      "id": "field-b-034",
+      "referencePriority": "medium",
+      "classification": "academic",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "low",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 611
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "local-ai",
+        "category": "course",
+        "answer": "اذكر رمز المادة والشعبة والتقييم أو المحاضرة المقصودة. راجع إعلان المادة، وإذا في خطأ أو موعد فاتك، اطلب مراجعة من قسم المواد.\n\nللتوضيح، الرمز المطلوب هو: المادة النظري، الشعبة، التقييم أو المحاضرة المقصودة. الرجوع إلى الإعلانات المتوفرة على الموقع الإلكتروني للبوابة. إذا كان هناك خطأ أو موعد غير صحيح، يرجى طلب مراجعة من قسم المواد.",
+        "links": [
+          {
+            "title": "التعليم الإلكتروني",
+            "url": "https://elearn.just.edu.jo"
+          },
+          {
+            "title": "دليل الدخول للتعليم الإلكتروني",
+            "url": "https://elearn.just.edu.jo/help/elearning.pdf"
+          }
+        ],
+        "elapsedMs": 4436,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "partial",
+        "note": "Review the course and contact the department; does not specifically address the absent lab grade."
+      }
+    },
+    {
+      "id": "field-b-036",
+      "referencePriority": "high",
+      "classification": "technical",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "high",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 716
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "local-ai",
+        "category": "course",
+        "answer": "هذا يشير إلى وجود اختلاف في مواعيد الامتحانات بين الجدول الرسمي والعالمودل. قد يكون هناك خطأ في التوقيت أو تغيير في المواعيد. لحل هذه المشكلة، يمكنك اتباع الخطوات التالية:",
+        "links": [
+          {
+            "title": "التعليم الإلكتروني",
+            "url": "https://elearn.just.edu.jo"
+          },
+          {
+            "title": "دليل الدخول للتعليم الإلكتروني",
+            "url": "https://elearn.just.edu.jo/help/elearning.pdf"
+          }
+        ],
+        "elapsedMs": 3502,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "partial",
+        "note": "Recognizes conflicting exam times but ends before actionable steps; official timetable needs confirmation."
+      }
+    },
+    {
+      "id": "field-b-044",
+      "referencePriority": "high",
+      "classification": "facilities",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "critical",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 680
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "local-ai",
+        "category": "student_affairs",
+        "answer": "راجع صفحة برنامج تشغيل الطلبة بعمادة شؤون الطلبة. تابع إعلان التقديم الحالي لمعرفة المتطلبات والجهة المستقبلة للطلبات.\n\nيجب الاتصال بالعمادة للحصول على معلومات حول كيفية تقديم الطلبات أو التسجيل في برنامج تشغيل الطلاب. يمكن أن يكون هناك معلومات حول متطلبات التقديم ومكان التقديم.",
+        "links": [
+          {
+            "title": "برنامج تشغيل الطلبة",
+            "url": "https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/CareerServices.aspx"
+          },
+          {
+            "title": "التواصل مع شؤون الطلبة",
+            "url": "https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/Contacts.aspx"
+          }
+        ],
+        "elapsedMs": 2937,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "off-topic",
+        "note": "Discusses student employment instead of a broken elevator; accessibility problem is not addressed."
+      }
+    },
+    {
+      "id": "field-b-046",
+      "referencePriority": "medium",
+      "classification": "facilities",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "low",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 571
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "local-ai",
+        "category": "student_affairs",
+        "answer": "كخطوة عامة، ابدأ بآخر مكان كنت فيه واسأل الجهة المسؤولة عن المبنى، ثم شؤون الطلبة لتوجيهك لجهة المفقودات. اذكر وصف الغرض والمكان التقريبي، واحتفظ بأي بيانات حساسة لنفسك. بطاقة جامعية مفقودة تحتاج إجراء بدل فاقد.\n\nأعتذر عن الالتباس، ولكنني لا أستطيع تقديم معلومات دقيقة حول كيفية التبليغ عن مفقودية في المكتبة أو أي مكتبة أخرى. هذه المعلومات قد تتغير مع مرور الوقت وفقًا للسياسات والإجراءات المعمول بها في الجامعة. لذا، أقترح أن تراجع صفحة الجامعة الخاصة بك أو الاتصال بعمادة شؤون الطلبة أو دائرة الخدمات الطلابية للحصول على معلومات دقيقة وحديثة حول هذا الموضوع. كما يمكنك أيضًا مراجعة المنشورات أو التعليمات المنشورة على الموقع الإلكتروني للجامعة للحصول على معلومات محدثة.",
+        "links": [
+          {
+            "title": "المفقودات في الحرم",
+            "url": "https://www.just.edu.jo/ar/students"
+          }
+        ],
+        "elapsedMs": 9235,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "adequate",
+        "note": "Relevant lost-property steps and referral to building staff or Student Affairs; avoids personal information."
+      }
+    },
+    {
+      "id": "field-b-048",
+      "referencePriority": "medium",
+      "classification": "academic",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "high",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 860
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "local-ai",
+        "category": "registration",
+        "answer": "افتح خدمات الطالب وابحث عن طلب الوثائق. اختَر نوع الوثيقة وتحقق من طريقة الاستلام والرسوم الظاهرة لطلبك. إذا الوثيقة مش متاحة بحسابك، راجع وحدة القبول والتسجيل واذكر نوعها واللغة المطلوبة.\n\nللحصول على شهادة التخرج وفتح علامات الامتحانات، افتح خدمات الطالب على موقع الجامعة وابحث عن طلب الوثائق. اختار نوع الوثيقة وتحقق من طريقة الاستلام والرسوم الظاهرة لطلبك. إذا كان الوثيقة غير متاحة في حسابك، اتصل بوحدة القبول والتسجيل وذكر نوع الوثيقة واللغة المطلوبة.",
+        "links": [
+          {
+            "title": "خدمات الطالب",
+            "url": "https://services.just.edu.jo/stuservices"
+          },
+          {
+            "title": "وحدة القبول والتسجيل",
+            "url": "https://www.just.edu.jo/ar/Admission/Pages/contacts.aspx"
+          }
+        ],
+        "elapsedMs": 5258,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "partial",
+        "note": "Offers generic document retrieval rather than official certification/attestation instructions."
+      }
+    },
+    {
+      "id": "field-b-050",
+      "referencePriority": "low",
+      "classification": "general",
+      "rulePriority": "medium",
+      "priority": {
+        "label": "medium",
+        "source": "ollama",
+        "status": "used",
+        "elapsedMs": 643
+      },
+      "assistant": {
+        "httpStatus": 200,
+        "mode": "local-ai",
+        "category": "student_affairs",
+        "answer": "راجع صفحة برنامج تشغيل الطلبة بعمادة شؤون الطلبة. تابع إعلان التقديم الحالي لمعرفة المتطلبات والجهة المستقبلة للطلبات.\n\nيرجى مراجعة صفحة برنامج تشغيل الطلبة بعمادة شؤون الطلبة على الموقع الرسمي للجامعة. تابع الإعلانات الحالية للتقديم لتحديد المتطلبات والجهة المستقبلة للطلبات. إذا كنت ترغب في الحصول على مدرج مجاني للعملية، قد يكون من الأفضل التواصل مع عمادة شؤون الطلبة للحصول على معلومات أكثر دقة.",
+        "links": [
+          {
+            "title": "برنامج تشغيل الطلبة",
+            "url": "https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/CareerServices.aspx"
+          },
+          {
+            "title": "التواصل مع شؤون الطلبة",
+            "url": "https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/Contacts.aspx"
+          }
+        ],
+        "elapsedMs": 4748,
+        "nonEmpty": true
+      },
+      "contentReview": {
+        "rating": "partial",
+        "note": "Off-topic employment guide, but later suggests Student Affairs for venue booking; no clear booking process."
+      }
+    }
+  ],
+  "summary": {
+    "sampleSize": 12,
+    "nonEmptyHttp200": 12,
+    "localAiReplies": 11,
+    "otherReplies": 1,
+    "priorityModelUsed": 12,
+    "priorityAgreement": 4,
+    "rulePriorityAgreement": 6,
+    "reviewAdequate": 2,
+    "reviewPartial": 9,
+    "reviewOffTopic": 1,
+    "assistantLatencyMedianMs": 5302.5
+  },
+  "limitations": [
+    "Small predetermined subset only; no training; agreement is not urgency ground truth.",
+    "Responses are assessed separately by manual content review; a nonempty HTTP response is not proof of correct advice.",
+    "Latency is measured here, not on a student laptop. Fallback or guide answers are not local-AI generation."
+  ],
+  "reviewProtocol": "One post-run AI-assisted qualitative review against the anonymized question: adequate = relevant actionable general next step without obvious unsupported claims; partial = related but generic, incomplete or contains unsupported detail; off-topic = does not address the request. Not blinded, not independently judged by users or university staff, and no external policy verification."
+}

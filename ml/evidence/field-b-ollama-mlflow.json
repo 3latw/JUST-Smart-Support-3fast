@@ -1,0 +1,33 @@
+{
+  "run_id": "3a0835e42e9846c6a46c2c8976fd8268",
+  "experiment_id": "1",
+  "status": "FINISHED",
+  "mlflow_version": "3.19.0",
+  "run_type": "live-ollama-subset-evaluation",
+  "params": {
+    "frozen_commit": "d09fb671161aebd70353366311f235f249e6b27b",
+    "dataset_sha256": "4e010f466f2b33530236fa2833798683d13a5747b625efa6b7228d3ae91036db",
+    "source": "team-reported actual students; de-identified",
+    "training": "none",
+    "baseline_training_run": "6d44d801a21741009d4c60f4e2520599",
+    "labels": "single mapping review before inference",
+    "model": "qwen2.5:1.5b",
+    "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "ollama_version": "0.40.26",
+    "records": "12"
+  },
+  "metrics": {
+    "sampleSize": 12.0,
+    "nonEmptyHttp200": 12.0,
+    "localAiReplies": 11.0,
+    "otherReplies": 1.0,
+    "priorityModelUsed": 12.0,
+    "priorityAgreement": 4.0,
+    "rulePriorityAgreement": 6.0,
+    "reviewAdequate": 2.0,
+    "reviewPartial": 9.0,
+    "reviewOffTopic": 1.0,
+    "assistantLatencyMedianMs": 5302.5
+  },
+  "artifact": "evaluation/field-b-ollama-results.json"
+}

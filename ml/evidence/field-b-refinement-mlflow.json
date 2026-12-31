@@ -1,0 +1,27 @@
+{
+  "run_id": "d40f08670d6b44e8b55169512df7c504",
+  "experiment_id": "2",
+  "status": "FINISHED",
+  "mlflow_version": "3.19.0",
+  "params": {
+    "dataset_sha256": "4e010f466f2b33530236fa2833798683d13a5747b625efa6b7228d3ae91036db",
+    "baseline_commit": "d09fb671161aebd70353366311f235f249e6b27b",
+    "training": "none",
+    "evaluation_kind": "same-case-development-regression",
+    "model_sha256": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543",
+    "rules_sha256": "877929367b61b0dc2c14a08cc0044b2f79f85c30bd48ea63035697ada928fc2c",
+    "guides_sha256": "fe6c9fcf732694315620a3f00d7491206dc5c9d7786d6fc163af57b6737503b2"
+  },
+  "metrics": {
+    "records": 50.0,
+    "categoryCorrect": 49.0,
+    "autoRouted": 49.0,
+    "autoCorrect": 49.0,
+    "autoIncorrect": 0.0,
+    "manualReview": 1.0,
+    "priorityAgreement": 30.0,
+    "assistantNonempty": 50.0,
+    "studentInformedGuide": 48.0
+  },
+  "artifact": "evaluation/field-b-refinement-results.json"
+}
