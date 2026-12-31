@@ -29,3 +29,8 @@ The website is larger than the included corpus. The main homepage and schedule w
 3. Run `npm run docs` and `npm run check`. Check the inventory and source dates when reviewing changes. Source changes are manual, not an automatic learning process.
 
 The tests check Arabic/English paraphrases, spelling errors, short follow-ups, approved updates, unrelated questions, greetings mixed with questions, sensitive history, case-sensitive code and refusal to fabricate live seats or staff details. Every published question-bank example is exercised through the real answer pipeline. The bank is generated from supported content and is a coverage check, not an independent benchmark, measured university-wide accuracy or real-student evaluation.
+
+## Expanded official-site corpus — 1 January 2027
+
+The original knowledge and student-life corpus is retained; 78 bilingual records from 25 additional-source references expand the covered services, with 156 new expected questions and 565 total bank entries. Matching uses normalized language, required intent groups and IDF-based token evidence. A confident match returns reviewed text and its official URL directly without Ollama. Ambiguous queries continue through the existing assistant; neither the source snapshot nor the language model gains access to live student records. See [expansion details and reproducibility](SITE-KNOWLEDGE-EXPANSION.md).
+

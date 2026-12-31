@@ -57,6 +57,84 @@ Generated from the university knowledge, student life and campus directory modul
 | خدمات الخريجين | [alumni](https://www.just.edu.jo/ar/alumni) | 2026-12-08 |
 | طلب معلومة من الجامعة | [request-information](https://services.just.edu.jo/InfoRequest) | 2026-12-08 |
 | بداية الطالب المستجد | [new-student-checklist](https://www.just.edu.jo/ar/students) | 2026-12-08 |
+| الانتقال من جامعة أخرى | [site-admission-transfer](https://services.just.edu.jo/applic/FAQ.aspx) | 2027-01-01 |
+| بلد الشهادة وجنسيتها | [site-certificate-origin](https://services.just.edu.jo/applic/FAQ.aspx) | 2027-01-01 |
+| طلب التحاق من خارج الأردن | [site-admission-abroad](https://services.just.edu.jo/applic/Documents/RegisterAndApply.pdf) | 2027-01-01 |
+| انتهاء مهلة استكمال القبول | [site-admission-deadline](https://services.just.edu.jo/applic/FAQ.aspx) | 2027-01-01 |
+| حساب واحد لطلبات الالتحاق | [site-admission-profile](https://services.just.edu.jo/applic/FAQ.aspx) | 2027-01-01 |
+| معادلة الثانوية غير الأردنية | [site-admission-foreign-equivalence](https://services.just.edu.jo/applic/FAQ.aspx) | 2027-01-01 |
+| ترتيب تقديم طلبات القبول | [site-admission-order](https://services.just.edu.jo/applic/FAQ.aspx) | 2027-01-01 |
+| القبول في الفصل الثاني أو الصيفي | [site-admission-term](https://services.just.edu.jo/applic/FAQ.aspx) | 2027-01-01 |
+| حجز مقعد قبول لسنة لاحقة | [site-admission-reserve](https://services.just.edu.jo/applic/FAQ.aspx) | 2027-01-01 |
+| التحويل من الموازي للعادي | [site-admission-move-program](https://services.just.edu.jo/applic/FAQ.aspx) | 2027-01-01 |
+| معايير القبول الموازي | [site-admission-competitive](https://services.just.edu.jo/applic/FAQ.aspx) | 2027-01-01 |
+| اسم المستخدم أو تفعيل حساب التقديم | [site-admission-account-used](https://services.just.edu.jo/applic/Documents/RegisterAndApply.pdf) | 2027-01-01 |
+| اعتماد طلب الالتحاق | [site-admission-confirm](https://services.just.edu.jo/applic/Documents/RegisterAndApply.pdf) | 2027-01-01 |
+| الاستعلام عن القبول الموحد واستكماله | [site-unified-check](https://services.just.edu.jo/UnifiedAdmission/Documents/Manual.pdf) | 2027-01-01 |
+| دفع رسوم القبول الموحد | [site-unified-pay](https://services.just.edu.jo/UnifiedAdmission/Documents/Manual.pdf) | 2027-01-01 |
+| رقم حركة دفع طلب الالتحاق | [site-application-payment-reference](https://services.just.edu.jo/applic/FAQ.aspx) | 2027-01-01 |
+| رقم سطر المساق | [site-registration-line-number](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| تغيير شعبة مساق مسجل | [site-registration-section-change](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| حذف مساق من شاشة التسجيل | [site-registration-delete](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| مكان الخطة الاسترشادية | [site-registration-recommended](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| معرفة متطلبات الجامعة الاختيارية | [site-registration-elective](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| المساقات المتبقية للتخرج | [site-registration-remaining](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| إشعار تسجيل الطالب | [site-registration-notice](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| استثناءات التسجيل | [site-registration-exceptions](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| تقييم المساقات | [site-registration-evaluation](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| طلب مراجعة علامة | [site-registration-marks-review](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| خدمة امتحان تكميلي | [site-registration-makeup](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| طلب الوثائق وكشف العلامات الرسمي | [site-registration-documents](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| طلب موعد مع المسجل | [site-registration-appointment](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| طلب تأجيل التخرج | [site-registration-graduation-delay](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| طلب تغيير الخطة الدراسية | [site-registration-plan-change](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| التدريب الميداني لطلاب كلية IT | [site-registration-field-it](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) | 2027-01-01 |
+| حجز جلسة امتحان المستوى | [site-placement-book](https://www.just.edu.jo/ar/NewsCenter/Documents/%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D9%85%D8%B3%D8%AA%D9%88%D9%89%20%D9%84%D9%84%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%29.pdf) | 2027-01-01 |
+| إلغاء حجز جلسة المستوى | [site-placement-cancel](https://www.just.edu.jo/ar/NewsCenter/Documents/%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D9%85%D8%B3%D8%AA%D9%88%D9%89%20%D9%84%D9%84%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%29.pdf) | 2027-01-01 |
+| طلب عدم التقدم أو الإعفاء من المستوى | [site-placement-exemption](https://www.just.edu.jo/ar/NewsCenter/Documents/%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D9%85%D8%B3%D8%AA%D9%88%D9%89%20%D9%84%D9%84%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%29.pdf) | 2027-01-01 |
+| بدء معادلة مساقات جامعة أخرى | [site-equivalency-external](https://www.just.edu.jo/Units_and_offices/Units/AdmissionandRegistrationUnit/Pages/courseEquivalency.aspx) | 2027-01-01 |
+| استكمال تحويل التخصص بعد الموافقة | [site-major-transfer-completion](https://www.just.edu.jo/newscenter/lists/eventsannouncements/displayitem.aspx?id=564) | 2027-01-01 |
+| معنى W في كشف العلامات | [site-withdrawal-w](https://www.just.edu.jo/FacultiesandDepartments/FacultyofAppliedMedScs/SiteAssets/Pages/Policies/Withdrawal%20and%20Deferral%20Procedures.pdf) | 2027-01-01 |
+| الطابعة لا تطبع | [site-it-printer](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) | 2027-01-01 |
+| الماسح الضوئي لا يعمل | [site-it-scanner](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) | 2027-01-01 |
+| لا تظهر إشارة على البروجكتر | [site-it-projector](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) | 2027-01-01 |
+| شاشة الحاسوب سوداء | [site-it-black-screen](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) | 2027-01-01 |
+| لوحة المفاتيح أو الفأرة لا تعمل | [site-it-keyboard](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) | 2027-01-01 |
+| شبكة الحاسوب السلكية لا تعمل | [site-it-wired-network](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) | 2027-01-01 |
+| الحاسوب بطيء أو يتجمد | [site-it-slow-computer](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) | 2027-01-01 |
+| اختبار بريد الجامعة من المتصفح | [site-it-outlook-web](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) | 2027-01-01 |
+| متطلبات كلمة مرور الجامعة | [site-it-password-requirements](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) | 2027-01-01 |
+| فرق كلمات سر خدمات الطالب والبريد والمختبر | [site-it-student-passwords](https://www.just.edu.jo/Centers/cic/Pages/ServiceDetails.aspx?catId=k43qOi00hbHJV3OOxk0mkQ%3D%3D&catTitle=VaN537bI4nFj%2FyymplPhI%2BZqlppLW2TQbkSgAK8TFPY%3D&imgUrl=fkRir9WyCZu2xdQpXDP%2BoYjFcj0RyQOrY8r1rIDJeXhtusi5%2BqoKheE7bSw1S%2Bf0CD6QA3ARzchfaBxmZk9QFA%3D%3D) | 2027-01-01 |
+| الوصول لخدمات الطالب والتسجيل | [site-it-campus-portal](https://www.just.edu.jo/centers/cic/Pages/default.aspx) | 2027-01-01 |
+| الدخول لمودل من المتصفح | [site-learning-login-web](https://elearn.just.edu.jo/help/elearning.pdf) | 2027-01-01 |
+| مكان معرفة البريد الجامعي | [site-learning-email-location](https://elearn.just.edu.jo/help/elearning.pdf) | 2027-01-01 |
+| منصات الفصول السابقة في Moodle | [site-learning-previous-term](https://elearn.just.edu.jo/help/elearning.pdf) | 2027-01-01 |
+| خطوة Microsoft في تطبيق Moodle | [site-learning-mobile-login](https://elearn.just.edu.jo/help/MoodleApp1.pdf) | 2027-01-01 |
+| رفض صورة الهوية الجامعية | [site-id-photo-rejected](https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/idcards.aspx) | 2027-01-01 |
+| طباعة إشعار هوية مؤقت | [site-id-temporary](https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/idcards.aspx) | 2027-01-01 |
+| استلام الهوية الذكية | [site-id-pickup](https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/idcards.aspx) | 2027-01-01 |
+| بدل فاقد للهوية الجامعية | [site-id-lost](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) | 2027-01-01 |
+| تشغيل الطلبة داخل الجامعة | [site-affairs-work-study](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Pages/CareerServices.aspx) | 2027-01-01 |
+| منحة الطلبة المتفوقين | [site-affairs-merit](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) | 2027-01-01 |
+| قروض الجامعة للطلاب | [site-affairs-loan](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) | 2027-01-01 |
+| متابعة الأشياء التي تم العثور عليها | [site-affairs-found](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) | 2027-01-01 |
+| البحث عن كتاب في فهرس المكتبة | [site-library-catalogue](https://www.just.edu.jo/library/Pages/default.aspx) | 2027-01-01 |
+| البحث الموحد للمقالات والكتب | [site-library-discovery](https://www.just.edu.jo/library/Pages/default.aspx) | 2027-01-01 |
+| فهرس قواعد البيانات الإلكترونية | [site-library-electronic-list](https://www.just.edu.jo/library/Pages/default.aspx) | 2027-01-01 |
+| تجديد إعارة كتاب | [site-library-renew](https://www.just.edu.jo/library/Pages/default.aspx) | 2027-01-01 |
+| غرامة تأخير كتب المكتبة | [site-library-fines](https://www.just.edu.jo/library/Pages/default.aspx) | 2027-01-01 |
+| فقدان كتاب مستعار | [site-library-lost](https://www.just.edu.jo/library/Pages/default.aspx) | 2027-01-01 |
+| التصوير والمسح في المكتبة | [site-library-copy](https://www.just.edu.jo/library/Pages/default.aspx) | 2027-01-01 |
+| ساعات عمل المكتبة | [site-library-hours](https://www.just.edu.jo/ar/library/Pages/Hours.aspx) | 2027-01-01 |
+| مكتب الطلبة العرب والأجانب | [site-international-office](https://www.just.edu.jo/ar/iso/pages/FAQ.aspx) | 2027-01-01 |
+| إجراءات إقامة الطالب الدولي | [site-international-residence](https://www.just.edu.jo/ar/iso/pages/FAQ.aspx) | 2027-01-01 |
+| طلبة التبادل القادمون | [site-exchange-incoming](https://www.just.edu.jo/Units_and_offices/Offices/IRO/Pages/IncomingStudents.aspx) | 2027-01-01 |
+| الحراك الأكاديمي والتبادل | [site-exchange-program](https://www.just.edu.jo/Units_and_offices/Offices/IRO/Pages/aep.aspx) | 2027-01-01 |
+| خطط علوم الحاسوب والذكاء الاصطناعي | [site-cs-ai-plan](https://just.edu.jo/FacultiesandDepartments/it/Departments/cs/Pages/Programs.aspx) | 2027-01-01 |
+| ساعات خطة علوم الحاسوب 2021 | [site-cs-2021-hours](https://www.just.edu.jo/FacultiesandDepartments/it/Departments/cs/SiteAssets/Pages/Programs/CS%20Study%20Plan%202021%20-%20English.pdf#page=6) | 2027-01-01 |
+| متطلبات Data Structures في خطة 2021 | [site-cs-2021-prereq](https://www.just.edu.jo/FacultiesandDepartments/it/Departments/cs/SiteAssets/Pages/Programs/CS%20Study%20Plan%202021%20-%20English.pdf#page=6) | 2027-01-01 |
+| برامج ماجستير كلية IT | [site-it-masters](https://www.just.edu.jo/FacultiesandDepartments/it/Pages/Programs.aspx?degree=2) | 2027-01-01 |
+| صفحة رسوم البرامج الدولية | [site-international-fees](https://www.just.edu.jo/Admission/Pages/programs-fees-details.aspx?deg=ug&prog=1) | 2027-01-01 |
 | الهندسة | [faculty-engineering](https://www.just.edu.jo/facultiesanddepartments/FacultyofEngineering) | 2026-12-08 |
 | الطب | [faculty-medicine](https://www.just.edu.jo/facultiesanddepartments/FacultyofMedicine) | 2026-12-08 |
 | طب الأسنان | [faculty-dentistry](https://www.just.edu.jo/facultiesanddepartments/FacultyofDentistry) | 2026-12-08 |

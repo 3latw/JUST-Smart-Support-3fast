@@ -1,6 +1,6 @@
 # بنك أسئلة المساعد الجامعي
 
-يُولّد من بيانات التغطية عبر `npm run docs`. يحتوي 409 صيغة متوقعة بالعربية والإنجليزية للتحية والخدمات والكليات والأقسام والدليل المهني. هذه أمثلة للتجربة وليست تقييمًا مستقلًا لدقة الإجابات. المصدر يحدد المرجع الرسمي؛ النصائح العامة لا تمثل قرارًا أو سياسة جامعية.
+يُولّد من بيانات التغطية عبر `npm run docs`. يحتوي 565 صيغة متوقعة بالعربية والإنجليزية للتحية والخدمات والكليات والأقسام والدليل المهني. هذه أمثلة للتجربة وليست تقييمًا مستقلًا لدقة الإجابات. المصدر يحدد المرجع الرسمي؛ النصائح العامة لا تمثل قرارًا أو سياسة جامعية.
 
 | المجال | السؤال | المرجع |
 |---|---|---|
@@ -97,6 +97,162 @@
 | calendar | وين التقويم الاكاديمي | [المصدر الرسمي](https://www.just.edu.jo/calendar) |
 | calendar | متى يبدا التسجيل هذا الفصل | [المصدر الرسمي](https://www.just.edu.jo/calendar) |
 | calendar | academic calendar registration dates | [المصدر الرسمي](https://www.just.edu.jo/calendar) |
+| site-admission-transfer | كيف انتقل للتكنو من جامعة ثانية | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-transfer | How do I transfer to JUST from another university? | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-certificate-origin | شو الفرق بين بلد الشهادة وجنسيتها | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-certificate-origin | What is the difference between certificate country and nationality? | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-abroad | كيف اقدم طلب قبول وانا خارج الاردن | [المصدر الرسمي](https://services.just.edu.jo/applic/Documents/RegisterAndApply.pdf) |
+| site-admission-abroad | Can I apply for admission from abroad? | [المصدر الرسمي](https://services.just.edu.jo/applic/Documents/RegisterAndApply.pdf) |
+| site-admission-deadline | تأخرت عن مهلة استكمال القبول | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-deadline | What happens if I miss my admission completion deadline? | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-profile | بقدر اعمل حسابين لطلبات الالتحاق | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-profile | Can I make two application profiles for admission? | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-foreign-equivalence | معي شهادة ثانوية أجنبية وبدي معادلة | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-foreign-equivalence | Do foreign high school certificates need equivalency? | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-order | هل أولوية القبول لمن يقدم الطلب أول | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-order | Do early university admission applications have priority? | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-term | هل في قبول على الفصل الثاني أو الصيفي | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-term | Is there second semester or summer admission? | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-reserve | بقدر احجز مقعد قبول للسنة الجاي | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-reserve | Can I reserve an admission seat for next year? | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-move-program | كيف احول من موازي لتنافسي عادي | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-move-program | Can I switch from the parallel to regular admission program? | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-competitive | كيف بتكون المنافسة في البرنامج الموازي | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-competitive | What are the competition criteria for parallel admission? | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-admission-account-used | حساب طلب الالتحاق ما تفعل | [المصدر الرسمي](https://services.just.edu.jo/applic/Documents/RegisterAndApply.pdf) |
+| site-admission-account-used | Application username already exists, how do I activate my profile? | [المصدر الرسمي](https://services.just.edu.jo/applic/Documents/RegisterAndApply.pdf) |
+| site-admission-confirm | كيف اعتمد طلب الالتحاق الالكتروني | [المصدر الرسمي](https://services.just.edu.jo/applic/Documents/RegisterAndApply.pdf) |
+| site-admission-confirm | How do I confirm my undergraduate application? | [المصدر الرسمي](https://services.just.edu.jo/applic/Documents/RegisterAndApply.pdf) |
+| site-unified-check | كيف استعلم عن قبولي من التنسيق الموحد | [المصدر الرسمي](https://services.just.edu.jo/UnifiedAdmission/Documents/Manual.pdf) |
+| site-unified-check | How do I check and complete unified admission? | [المصدر الرسمي](https://services.just.edu.jo/UnifiedAdmission/Documents/Manual.pdf) |
+| site-unified-pay | كيف ادفع رسوم القبول الموحد | [المصدر الرسمي](https://services.just.edu.jo/UnifiedAdmission/Documents/Manual.pdf) |
+| site-unified-pay | How do I pay the unified admission fees? | [المصدر الرسمي](https://services.just.edu.jo/UnifiedAdmission/Documents/Manual.pdf) |
+| site-application-payment-reference | شو رقم حركة الدفع بطلب الالتحاق | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-application-payment-reference | What is the application payment transaction reference? | [المصدر الرسمي](https://services.just.edu.jo/applic/FAQ.aspx) |
+| site-registration-line-number | وين الاقي رقم سطر المادة للتسجيل | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-line-number | Where can I find the course line number? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-section-change | كيف أغير شعبة مادة مسجلة | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-section-change | How can I change my registered course section? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-delete | كيف احذف مساق من شاشة التسجيل | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-delete | How do I delete a registered course from my schedule? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-recommended | وين الخطة الاسترشادية بخدمات الطالب | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-recommended | Where is the recommended study plan in Student Services? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-elective | وين الاقي متطلبات الجامعة الاختيارية | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-elective | Where can I find university elective courses? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-remaining | وين اشوف المساقات المتبقية لإكمال الخطة | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-remaining | Where do I check remaining courses for my degree? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-notice | وين اشعار التسجيل بخدمات الطالب | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-notice | Where can I find my registration notice? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-exceptions | كيف اطلب استثناء تسجيل مساق | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-exceptions | How do I request a registration exception? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-evaluation | وين تقييم المساقات في خدمات الطالب | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-evaluation | Where is the course evaluation form? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-marks-review | وين اقدم طلب مراجعة علامة | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-marks-review | How do I submit a grade review request? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-makeup | وين طلب امتحان تكميلي بخدمات الطالب | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-makeup | Where is the make-up exam request? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-documents | كيف اطلب كشف علامات رسمي من الجامعة | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-documents | How can I request an official transcript? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-appointment | وين احجز موعد مع المسجل | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-appointment | How do I request an appointment with the registrar? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-graduation-delay | وين طلب تأجيل التخرج | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-graduation-delay | Where is the graduation postponement request? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-plan-change | كيف اطلب تغيير الخطة الدراسية | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-plan-change | How do I request a study plan change? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-field-it | وين خدمة التدريب الميداني لكلية IT | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-registration-field-it | Where is the IT faculty field training service? | [المصدر الرسمي](https://services.just.edu.jo/sturegistration/download/CoursesRegistration.pdf) |
+| site-placement-book | كيف احجز موعد امتحان المستوى | [المصدر الرسمي](https://www.just.edu.jo/ar/NewsCenter/Documents/%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D9%85%D8%B3%D8%AA%D9%88%D9%89%20%D9%84%D9%84%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%29.pdf) |
+| site-placement-book | How do I book a placement test session? | [المصدر الرسمي](https://www.just.edu.jo/ar/NewsCenter/Documents/%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D9%85%D8%B3%D8%AA%D9%88%D9%89%20%D9%84%D9%84%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%29.pdf) |
+| site-placement-cancel | كيف الغي حجز امتحان المستوى | [المصدر الرسمي](https://www.just.edu.jo/ar/NewsCenter/Documents/%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D9%85%D8%B3%D8%AA%D9%88%D9%89%20%D9%84%D9%84%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%29.pdf) |
+| site-placement-cancel | How do I cancel my placement test booking? | [المصدر الرسمي](https://www.just.edu.jo/ar/NewsCenter/Documents/%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D9%85%D8%B3%D8%AA%D9%88%D9%89%20%D9%84%D9%84%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%29.pdf) |
+| site-placement-exemption | وين طلب الإعفاء من امتحان المستوى | [المصدر الرسمي](https://www.just.edu.jo/ar/NewsCenter/Documents/%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D9%85%D8%B3%D8%AA%D9%88%D9%89%20%D9%84%D9%84%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%29.pdf) |
+| site-placement-exemption | Where do I request a placement test exemption? | [المصدر الرسمي](https://www.just.edu.jo/ar/NewsCenter/Documents/%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D9%85%D8%B3%D8%AA%D9%88%D9%89%20%D9%84%D9%84%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%29.pdf) |
+| site-equivalency-external | كيف اعادل مواد درستها بجامعة ثانية | [المصدر الرسمي](https://www.just.edu.jo/Units_and_offices/Units/AdmissionandRegistrationUnit/Pages/courseEquivalency.aspx) |
+| site-equivalency-external | How do I apply for external course equivalency? | [المصدر الرسمي](https://www.just.edu.jo/Units_and_offices/Units/AdmissionandRegistrationUnit/Pages/courseEquivalency.aspx) |
+| site-major-transfer-completion | وافقوا على تغيير تخصصي كيف أكمل التحويل | [المصدر الرسمي](https://www.just.edu.jo/newscenter/lists/eventsannouncements/displayitem.aspx?id=564) |
+| site-major-transfer-completion | How do I complete an approved major change? | [المصدر الرسمي](https://www.just.edu.jo/newscenter/lists/eventsannouncements/displayitem.aspx?id=564) |
+| site-withdrawal-w | شو معنى رمز W في كشف العلامات | [المصدر الرسمي](https://www.just.edu.jo/FacultiesandDepartments/FacultyofAppliedMedScs/SiteAssets/Pages/Policies/Withdrawal%20and%20Deferral%20Procedures.pdf) |
+| site-withdrawal-w | What does W mean on my transcript? | [المصدر الرسمي](https://www.just.edu.jo/FacultiesandDepartments/FacultyofAppliedMedScs/SiteAssets/Pages/Policies/Withdrawal%20and%20Deferral%20Procedures.pdf) |
+| site-it-printer | الطابعة بالمختبر مش راضية تطبع | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-printer | The lab printer will not print | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-scanner | السكانر شغال بس مش راضي يمسح | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-scanner | Scanner is on but will not scan | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-projector | البروجكتر بالقاعة بعطيني no signal | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-projector | Classroom projector says no signal | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-black-screen | شاشة اللابتوب سوداء وما في صورة | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-black-screen | Computer monitor is black | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-keyboard | كيبورد المختبر ما بشتغل | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-keyboard | My lab keyboard or mouse is not working | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-wired-network | كابل النت بالمختبر مش شغال | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-wired-network | The wired Ethernet network shows limited connectivity | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-slow-computer | جهاز الكمبيوتر بالمختبر بطيء كثير | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-slow-computer | The campus computer freezes and is slow | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-outlook-web | الاوتلوك الجامعي مش راضي يفتح على البرنامج | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-outlook-web | Outlook desktop cannot access my university email | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-password-requirements | شو شروط كلمة مرور الجامعة | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-password-requirements | What are the university password requirements? | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/Faqs.aspx) |
+| site-it-student-passwords | هل باسورد خدمات الطالب نفس باسورد البريد والمختبر | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/ServiceDetails.aspx?catId=k43qOi00hbHJV3OOxk0mkQ%3D%3D&catTitle=VaN537bI4nFj%2FyymplPhI%2BZqlppLW2TQbkSgAK8TFPY%3D&imgUrl=fkRir9WyCZu2xdQpXDP%2BoYjFcj0RyQOrY8r1rIDJeXhtusi5%2BqoKheE7bSw1S%2Bf0CD6QA3ARzchfaBxmZk9QFA%3D%3D) |
+| site-it-student-passwords | Is the student portal password the same as email and lab passwords? | [المصدر الرسمي](https://www.just.edu.jo/Centers/cic/Pages/ServiceDetails.aspx?catId=k43qOi00hbHJV3OOxk0mkQ%3D%3D&catTitle=VaN537bI4nFj%2FyymplPhI%2BZqlppLW2TQbkSgAK8TFPY%3D&imgUrl=fkRir9WyCZu2xdQpXDP%2BoYjFcj0RyQOrY8r1rIDJeXhtusi5%2BqoKheE7bSw1S%2Bf0CD6QA3ARzchfaBxmZk9QFA%3D%3D) |
+| site-it-campus-portal | وين رابط بوابات خدمات الطالب والتسجيل | [المصدر الرسمي](https://www.just.edu.jo/centers/cic/Pages/default.aspx) |
+| site-it-campus-portal | Where are Student Services and course registration portals? | [المصدر الرسمي](https://www.just.edu.jo/centers/cic/Pages/default.aspx) |
+| site-learning-login-web | كيف ادخل مودل من المتصفح باستخدام مايكروسوفت | [المصدر الرسمي](https://elearn.just.edu.jo/help/elearning.pdf) |
+| site-learning-login-web | How do I sign in to Moodle in the browser with Microsoft? | [المصدر الرسمي](https://elearn.just.edu.jo/help/elearning.pdf) |
+| site-learning-email-location | كيف اعرف بريدي الجامعي من خدمات الطالب | [المصدر الرسمي](https://elearn.just.edu.jo/help/elearning.pdf) |
+| site-learning-email-location | Where do I find my university email address in Student Services? | [المصدر الرسمي](https://elearn.just.edu.jo/help/elearning.pdf) |
+| site-learning-previous-term | كيف اشوف مودل الفصل السابق | [المصدر الرسمي](https://elearn.just.edu.jo/help/elearning.pdf) |
+| site-learning-previous-term | Where can I find the previous-semester Moodle platform? | [المصدر الرسمي](https://elearn.just.edu.jo/help/elearning.pdf) |
+| site-learning-mobile-login | كيف اسجل دخول تطبيق مودل بعد connect | [المصدر الرسمي](https://elearn.just.edu.jo/help/MoodleApp1.pdf) |
+| site-learning-mobile-login | How do I sign in with Microsoft in the Moodle app? | [المصدر الرسمي](https://elearn.just.edu.jo/help/MoodleApp1.pdf) |
+| site-id-photo-rejected | رفضوا صورة الهوية الجامعية شو أعمل | [المصدر الرسمي](https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/idcards.aspx) |
+| site-id-photo-rejected | My student ID photo was rejected | [المصدر الرسمي](https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/idcards.aspx) |
+| site-id-temporary | وين اطبع اشعار هوية جامعية مؤقتة | [المصدر الرسمي](https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/idcards.aspx) |
+| site-id-temporary | Can I print a temporary student ID notice? | [المصدر الرسمي](https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/idcards.aspx) |
+| site-id-pickup | من وين استلم الهوية الجامعية الذكية | [المصدر الرسمي](https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/idcards.aspx) |
+| site-id-pickup | Where do I collect my smart student ID? | [المصدر الرسمي](https://www.just.edu.jo/ar/Deanships/DeanshipofStudentsAffairs/Pages/idcards.aspx) |
+| site-id-lost | ضاعت هويتي الجامعية كيف أطلع بدل فاقد | [المصدر الرسمي](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) |
+| site-id-lost | How do I replace a lost student ID card? | [المصدر الرسمي](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) |
+| site-affairs-work-study | كيف اقدم على تشغيل الطلبة بالجامعة | [المصدر الرسمي](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Pages/CareerServices.aspx) |
+| site-affairs-work-study | How can I apply for campus work-study jobs? | [المصدر الرسمي](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Pages/CareerServices.aspx) |
+| site-affairs-merit | كيف أعرف إذا إلي منحة تفوق فصلي | [المصدر الرسمي](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) |
+| site-affairs-merit | How do merit scholarships for top students work? | [المصدر الرسمي](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) |
+| site-affairs-loan | كيف اقدم على قرض طالب من الجامعة | [المصدر الرسمي](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) |
+| site-affairs-loan | How can I apply for a university student loan? | [المصدر الرسمي](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) |
+| site-affairs-found | كيف اتابع المفقودات اللي لقوها بالجامعة | [المصدر الرسمي](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) |
+| site-affairs-found | How can I check campus lost and found items? | [المصدر الرسمي](https://www.just.edu.jo/Deanships/DeanshipofStudentsAffairs/Departments/DepartmentofStudentServices/Pages/default.aspx) |
+| site-library-catalogue | كيف ابحث عن كتاب بفهرس المكتبة | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-catalogue | How do I search the university library catalogue? | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-discovery | شو البحث الموحد EDS بالمكتبة | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-discovery | How does the library EBSCO Discovery search work? | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-electronic-list | وين قائمة قواعد البيانات الإلكترونية للمكتبة | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-electronic-list | Where is the library electronic database list? | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-renew | كيف اجدد إعارة كتاب من المكتبة | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-renew | How do I renew a library book loan? | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-fines | كيف اعرف غرامة تأخير كتاب المكتبة | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-fines | How do I check a library overdue fine? | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-lost | ضعت كتاب مستعار من المكتبة شو أعمل | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-lost | I lost a borrowed library book | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-copy | في خدمة تصوير وسكانر بالمكتبة؟ | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-copy | Does the library offer photocopy and scanning services? | [المصدر الرسمي](https://www.just.edu.jo/library/Pages/default.aspx) |
+| site-library-hours | متى بتفتح المكتبة ومتى بتسكر | [المصدر الرسمي](https://www.just.edu.jo/ar/library/Pages/Hours.aspx) |
+| site-library-hours | What are the university library opening hours? | [المصدر الرسمي](https://www.just.edu.jo/ar/library/Pages/Hours.aspx) |
+| site-international-office | وين مكتب الطلبة العرب والاجانب للمساعدة | [المصدر الرسمي](https://www.just.edu.jo/ar/iso/pages/FAQ.aspx) |
+| site-international-office | Where is the international student office? | [المصدر الرسمي](https://www.just.edu.jo/ar/iso/pages/FAQ.aspx) |
+| site-international-residence | كيف طالب دولي يقدم طلب إقامة | [المصدر الرسمي](https://www.just.edu.jo/ar/iso/pages/FAQ.aspx) |
+| site-international-residence | How should an international student ask about residence procedures? | [المصدر الرسمي](https://www.just.edu.jo/ar/iso/pages/FAQ.aspx) |
+| site-exchange-incoming | وين معلومات طلبة التبادل القادمين | [المصدر الرسمي](https://www.just.edu.jo/Units_and_offices/Offices/IRO/Pages/IncomingStudents.aspx) |
+| site-exchange-incoming | Where are instructions for incoming exchange students? | [المصدر الرسمي](https://www.just.edu.jo/Units_and_offices/Offices/IRO/Pages/IncomingStudents.aspx) |
+| site-exchange-program | وين اقدم على فرص الحراك الأكاديمي | [المصدر الرسمي](https://www.just.edu.jo/Units_and_offices/Offices/IRO/Pages/aep.aspx) |
+| site-exchange-program | How can I apply for academic mobility or student exchange? | [المصدر الرسمي](https://www.just.edu.jo/Units_and_offices/Offices/IRO/Pages/aep.aspx) |
+| site-cs-ai-plan | وين خطة بكالوريوس الذكاء الاصطناعي بقسم علوم الحاسوب | [المصدر الرسمي](https://just.edu.jo/FacultiesandDepartments/it/Departments/cs/Pages/Programs.aspx) |
+| site-cs-ai-plan | Where is the Artificial Intelligence bachelor study plan? | [المصدر الرسمي](https://just.edu.jo/FacultiesandDepartments/it/Departments/cs/Pages/Programs.aspx) |
+| site-cs-2021-hours | كم ساعة خطة تخصص علوم الحاسوب 2021 | [المصدر الرسمي](https://www.just.edu.jo/FacultiesandDepartments/it/Departments/cs/SiteAssets/Pages/Programs/CS%20Study%20Plan%202021%20-%20English.pdf#page=6) |
+| site-cs-2021-hours | What is the credit distribution for the 2021 Computer Science plan? | [المصدر الرسمي](https://www.just.edu.jo/FacultiesandDepartments/it/Departments/cs/SiteAssets/Pages/Programs/CS%20Study%20Plan%202021%20-%20English.pdf#page=6) |
+| site-cs-2021-prereq | شو متطلب تراكيب البيانات بخطة 2021 | [المصدر الرسمي](https://www.just.edu.jo/FacultiesandDepartments/it/Departments/cs/SiteAssets/Pages/Programs/CS%20Study%20Plan%202021%20-%20English.pdf#page=6) |
+| site-cs-2021-prereq | What is the Data Structures prerequisite in the CS 2021 plan? | [المصدر الرسمي](https://www.just.edu.jo/FacultiesandDepartments/it/Departments/cs/SiteAssets/Pages/Programs/CS%20Study%20Plan%202021%20-%20English.pdf#page=6) |
+| site-it-masters | شو برامج ماجستير كلية IT وخططها | [المصدر الرسمي](https://www.just.edu.jo/FacultiesandDepartments/it/Pages/Programs.aspx?degree=2) |
+| site-it-masters | Where are the IT faculty graduate programme study plans? | [المصدر الرسمي](https://www.just.edu.jo/FacultiesandDepartments/it/Pages/Programs.aspx?degree=2) |
+| site-international-fees | وين رسوم تخصصات البرنامج الدولي للبكالوريوس | [المصدر الرسمي](https://www.just.edu.jo/Admission/Pages/programs-fees-details.aspx?deg=ug&prog=1) |
+| site-international-fees | Where can I check international undergraduate programme fees? | [المصدر الرسمي](https://www.just.edu.jo/Admission/Pages/programs-fees-details.aspx?deg=ug&prog=1) |
 | extended-admission-activation | عملت حساب قبول وما اجاني ايميل تفعيل | [المصدر الرسمي](https://services.just.edu.jo/applic/login.aspx) |
 | extended-admission-activation | رابط تفعيل طلب الالتحاق ما وصلني | [المصدر الرسمي](https://services.just.edu.jo/applic/login.aspx) |
 | extended-admission-activation | وين اعيد ارسال تفعيل حساب القبول | [المصدر الرسمي](https://services.just.edu.jo/applic/login.aspx) |

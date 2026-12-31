@@ -85,7 +85,7 @@ See [all demo employee accounts](docs/DEMO-ACCOUNTS.md). Click a shortcut under 
 - Official-source FAQ management, pre-submission solutions, owner-bound outcome feedback and distinct request-level resolution counts.
 - Reviewed university answers with bilingual concepts, spelling tolerance and source links for E-learning, course schedules, complaints, library and campus services. See [knowledge coverage and limits](docs/UNIVERSITY-KNOWLEDGE.md) and the [source inventory](docs/UNIVERSITY-SOURCES.md). Live seats and private student records are not bundled.
 - [Official university contact directory](docs/OFFICIAL-CONTACT-DIRECTORY.md): reviewed public professional contact information for 112 staff identities and 12 university offices/contacts; bilingual name lookup, contextual follow-ups and source links, independent of Ollama. The directory is a local snapshot, not a live university-wide roster. Unknown contact details are not guessed.
-- Arabic/English greetings and natural social replies, 53 university/student-life topics, academic directories and a [313-question example bank](docs/CAMPUS-QUESTION-BANK.md). Public staff records identify Computer Science professional contacts; other staff details use the official faculty/department directories.
+- Arabic/English greetings and natural social replies, 53 original university/student-life topics, 78 additional source-backed records, academic directories and a [565-question example bank](docs/CAMPUS-QUESTION-BANK.md). Public staff records identify Computer Science professional contacts; other staff details use the official faculty/department directories.
 - Priority-based response/resolution deadlines, reminders and escalation from a periodic backend task with durable deduplication.
 - Scoped dashboard charts for departments/categories/priorities/status, weekly/monthly trends, latest-cycle response/resolution means, overdue requests, satisfaction, linked duplicates and successful recommendations.
 - Optional student research contributions, administrator de-identification/review and CSV export for training.
@@ -150,3 +150,8 @@ The team supplied another 50 de-identified student-origin Arabic examples, yield
 ### Official-contact feature and updated GP2 evidence
 
 Application revision [eb5372845753](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eb53728457536ea2bfda401fc94daad7b4f24437) passed 138 Node.js tests and all five jobs in [GitHub Actions run 53020451578](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53020451578). The [official contact directory](docs/OFFICIAL-CONTACT-DIRECTORY.md) and recent-conversation lookups answer known public contact requests directly, without Ollama; uncertain queries are clarified rather than guessed. The final report, poster and submission checklist document this update. No classifier retraining or model download change is involved.
+
+### Expanded official-site knowledge (1 January 2027)
+
+The application adds 78 bilingual service and troubleshooting records from 25 public JUST references, 156 additional example questions (565 total), and direct verified retrieval before Ollama for confident matches. See [coverage, source notes and verification](docs/SITE-KNOWLEDGE-EXPANSION.md). Local `npm run check`: 143/143 passed. This is an incremental knowledge snapshot, not a live or complete website crawl or a retrained model. Existing `Start-JUST.cmd` and `qwen2.5:1.5b` remain unchanged.
+

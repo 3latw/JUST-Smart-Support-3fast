@@ -12,7 +12,7 @@ Project **GP-2026-032**, Application Track, Computer Science, 2026/2027.
 | Poster | [Print PDF](JUST_Smart_Support_Poster.pdf), [PNG](JUST_Smart_Support_Poster.png); QR verified to the public repo |
 | Setup and API | [README](../README.md), [API](API.md), [Postman collection](postman/JUST-Smart-Support.postman_collection.json) |
 | CI and Docker | [Application CI run 53020451578](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53020451578) (5/5 succeeded), [Dockerfile](../Dockerfile) |
-| Application testing | [Verification record](VERIFICATION.md): 138 Node.js tests, 29 Postman assertions, eight earlier browser scenarios, human feedback (five users) |
+| Application testing | [Verification record](VERIFICATION.md): 143 local Node.js tests, 29 earlier Postman assertions, eight earlier browser scenarios, human feedback (five users) |
 | Browser screenshots | [Acceptance record and original images](acceptance/README.md), earlier revision, real browser with synthetic accounts |
 | MLflow | [Reproduce and restore evidence](../ml/README.md), [training run IDs](../ml/evidence/mlflow-runs.json), [student-origin evaluation](STUDENT-FIELD-EVALUATION.md), [frozen evaluations and routing refinement](ROUTING-REFINEMENT.md) |
 | Local AI | [Actual Ollama quality evidence](ASSISTANT-QUALITY.md); 10 targeted checks passed, including two generated answers |
@@ -43,3 +43,8 @@ The previous batch B evaluation was pinned to application commit `db3b1434725c01
 ### Official contact feature and current submission revision
 
 The final report and poster now document official, direct contact lookup and recent conversational follow-ups. They are aligned with the fixed [application revision](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eb53728457536ea2bfda401fc94daad7b4f24437) and its [passing 5-job CI run](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53020451578). The full repository snapshot containing these documentation updates can be submitted as an immutable commit link. The directory is a reviewed partial snapshot, not a live university-wide roster. Before recording, test a named instructor or department followed by a short “his email” question; compare the answer to the official source.
+
+### Latest application knowledge expansion
+
+The latest code contains the expanded source knowledge documented in [SITE-KNOWLEDGE-EXPANSION.md](SITE-KNOWLEDGE-EXPANSION.md) and passed 143 local Node.js tests. The existing report PDF/Word and poster remain pinned to the earlier tested contact-directory revision. Use the latest source-knowledge addendum when presenting the newer application; update the fixed submission reference and final static artifacts if adopting this expanded revision as the submitted version. No presentation edits were made.
+

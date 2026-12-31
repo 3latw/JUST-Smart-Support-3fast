@@ -12,6 +12,7 @@ import {campusDirectoryAnswer} from './campus-directory.js';
 import {officialContactAnswer,hasGeneratedContact} from './official-contacts.js';
 import {matchStudentLifeKnowledge} from './student-life-knowledge.js';
 import {programmingLesson} from './programming-lessons.js';
+import {matchSiteKnowledge,siteKnowledgeQuery} from './site-knowledge.js';
 
 export const categories={
  registration:['register','registration','enroll','withdraw','تسجيل','انسحاب','سحب','إضافة','اضافه'],
@@ -90,13 +91,15 @@ export async function answer(question,docs,config={}){
  const personal=interpersonalReply(question,config);
  if(personal)return personal;
  // Contact facts are looked up from the reviewed public directory, never generated.
- const contact=officialContactAnswer(question,config);
+ const verifiedSite=matchSiteKnowledge(siteKnowledgeQuery(question,config.history),config.lang==='en'?'en':'ar');
+ const accountProcedure=verifiedSite&&['site-it-outlook-web','site-learning-email-location','site-it-student-passwords'].includes(verifiedSite.id);
+ const contact=accountProcedure?null:officialContactAnswer(question,config);
  if(contact)return contact;
  // Explicit service intents receive a focused, bilingual, bounded response
  // before the small generative model can introduce unrelated/invented steps.
  // Ambiguous or protected requests retain the existing workflow.
  const service=fieldService(question);
- if(service&&(question.trim().split(/\s+/).length>=8||service.id==='maintenance'||(service.id==='lost-property'&&/مكتب[هة]|مبنى|library/.test(question)))&&!service.competing.length&&!protectedIntent(question)&&multipleIntents(question).length<2){
+ if(!verifiedSite&&service&&(question.trim().split(/\s+/).length>=8||service.id==='maintenance'||(service.id==='lost-property'&&/مكتب[هة]|مبنى|library/.test(question)))&&!service.competing.length&&!protectedIntent(question)&&multipleIntents(question).length<2){
   const ar=config.lang==='ar'||(config.lang!=='en'&&/\p{Script=Arabic}/u.test(question));
   const names={registration:['التسجيل','Registration'],academic:['القسم الأكاديمي','Academic Department'],technical:['الدعم التقني','IT Support'],financial:['الدائرة المالية','Finance'],scheduling:['تنسيق الجداول','Scheduling'],facilities:['المرافق والخدمات','Facilities'],student_affairs:['شؤون الطلبة','Student Affairs']};
   const department=names[service.category][ar?0:1];
@@ -108,7 +111,7 @@ export async function answer(question,docs,config={}){
  const turnConfig={...config,onOllamaAttempt:()=>{attempted=true}};
  const result=await answerBase(question,docs,turnConfig);
  // Never retry a failed or rejected model answer in the enhancement pass.
- if(attempted||['verified-account-recovery','verified-campus-directory','verified-university-contact'].includes(result.answerSource)||result.support?.offerTicket===false||!config.ollamaModel||!config.ollamaEnhance||!['guidance','clarify','official-knowledge','retrieval'].includes(result.mode)||result.support?.status==='resolved'||['medical','mental_health'].includes(result.category))return result;
+ if(attempted||result.mode==='official-knowledge'||result.mode==='retrieval'&&result.sources?.length||['verified-account-recovery','verified-campus-directory','verified-university-contact','verified-site-knowledge'].includes(result.answerSource)||result.support?.offerTicket===false||!config.ollamaModel||!config.ollamaEnhance||!['guidance','clarify','official-knowledge','retrieval'].includes(result.mode)||result.support?.status==='resolved'||['medical','mental_health'].includes(result.category))return result;
  const turns=Array.isArray(config.history)?config.history.slice(-4).filter(t=>['user','assistant'].includes(t?.role)&&typeof t.content==='string').map(t=>({role:t.role,content:t.content.slice(0,350)})):[];
  const protectedHistory=Array.isArray(config.history)&&config.history.some(t=>t?.role==='user'&&typeof t.content==='string'&&['medical','mental_health'].includes(findJustCase(t.content)?.category||studentTopic(t.content)?.category||classify(t.content).category));
  const local=await requestOllama('chat',{format:'json',options:{temperature:0.2,num_predict:320},messages:[
@@ -195,9 +198,12 @@ async function answerBase(question,docs,config={}){
  if (['learningPasswordReset','reset'].includes(interpreted?.step))return {...finish(guidance,interpreted.step==='missingLink'?'needs-support':'try-step'),answerSource:'verified-account-recovery'};
  if (explicitOutcome==='resolved') return finish({answer:ar?'تمام، منيح إنها زبطت. إذا صار معك إشي ثاني احكيلي.':'Glad it worked. Let me know if anything else comes up.',sources:[],mode:'guidance'},'resolved');
  const referenceFollowup=/^(?:طيب\s+)?(?:شو|وين|ايش)\s+(?:ال)?رابط(?:ه|ها|هم)?[؟?!.\s]*$|^(?:what(?:'s| is)|where is) (?:the |its )?link[?!.\s]*$/i.test(normalize(question));
- const knowledgeQuestion=referenceFollowup && previousQuestions.length ? previousQuestions.at(-1) : question;
+ const contextualQuestion=siteKnowledgeQuery(question,history);
+ const knowledgeQuestion=contextualQuestion!==question?contextualQuestion:referenceFollowup && previousQuestions.length ? previousQuestions.at(-1) : question;
+ const expandedHit=!mentionsDemo(question) && !programmingQuestion && !protectedIntent(question) && multipleIntents(question).length<2
+  ? matchSiteKnowledge(knowledgeQuestion,lang) : null;
  const universityHit=!mentionsDemo(question) && !programmingQuestion
-  ? exactExtendedKnowledge(knowledgeQuestion,lang) || matchStudentLifeKnowledge(normalizeSupportText(knowledgeQuestion),lang)
+  ? exactExtendedKnowledge(knowledgeQuestion,lang) || expandedHit || matchStudentLifeKnowledge(normalizeSupportText(knowledgeQuestion),lang)
    || campusDirectoryAnswer(knowledgeQuestion,lang)
    || (!sensitiveCategory(category)?matchUniversityKnowledge(knowledgeQuestion,lang):null) : null;
  if(universityHit && (!explicitOutcome || /-(?:contact|help)$|^complaints-/.test(universityHit.id))){
@@ -205,7 +211,7 @@ async function answerBase(question,docs,config={}){
   const approved=retrieve(knowledgeQuestion,docs,{requireEvidence:true});
   if(approved.length)return finish({answer:approved.map(source=>source.excerpt).join('\n\n'),sources:approved,mode:'retrieval'},'answered',undefined,{category:universityHit.department,sources:[]});
   const response=finish({answer:universityHit.answer,sources:[universityHit.source],mode:'official-knowledge'},'answered',undefined,{category:universityHit.department,sources:[]});
-  return {...response,links:universityHit.links||[universityHit.link],...(universityHit.id==='campus-directory'?{answerSource:'verified-campus-directory'}:/(?:^|-)contact$/.test(universityHit.id)?{answerSource:'verified-university-contact'}:{})};
+  return {...response,links:universityHit.links||[universityHit.link],...(universityHit.id.startsWith('site-')?{answerSource:'verified-site-knowledge'}:universityHit.id==='campus-directory'?{answerSource:'verified-campus-directory'}:/(?:^|-)contact$/.test(universityHit.id)?{answerSource:'verified-university-contact'}:{})};
  }
  if (termRequest && !programmingQuestion && !mentionsDemo(question)) {
   const [term]=searchKnowledge(question,officialKnowledge[lang].terms,{requireEvidence:true});

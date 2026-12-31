@@ -1,3 +1,4 @@
+import {siteKnowledgeQuestions} from './site-knowledge.js';
 import {extendedQuestions} from './extended-knowledge.js';
 import {universityKnowledgeQuestions} from './university-knowledge.js';
 import {studentLifeTopics} from './student-life-knowledge.js';
@@ -6,6 +7,7 @@ import {campusFaculties,campusDepartments,campusStaff} from './campus-directory.
 export const campusQuestionBank=[
  ...['مرحبا','أهلا وسهلا','هلا والله','السلام عليكم','السلام عليكم ورحمة الله وبركاته','كيفك؟','صباح الخير','مساء الخير','شكرا إلك','يعطيك العافية','مع السلامة','مين انت','شو بتقدر تساعدني فيه','hello','hi','how are you?','thank you','goodbye'].map(question=>({topic:'conversation',question,url:null})),
  ...universityKnowledgeQuestions,
+ ...siteKnowledgeQuestions,
  ...extendedQuestions,
  ...studentLifeTopics.flatMap(([topic,,url,,,,questions])=>questions.map(question=>({topic,question,url}))),
  ...campusFaculties.flatMap(item=>[

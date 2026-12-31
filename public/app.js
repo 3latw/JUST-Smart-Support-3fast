@@ -230,7 +230,7 @@ const screens={
    const code=!isUser&&turn.mode==='learning-guide'&&typeof turn.code==='string'&&turn.content.endsWith(turn.code)?turn.code:null;
    const body=code?[el('p',{dir:'auto'},turn.content.slice(0,-code.length).trim()),el('pre',{class:'assistant-code',dir:'ltr'},el('code',{},code))]:[el('p',{dir:'auto'},turn.content)];
    return el('article',{class:'assistant-bubble '+(isUser?'from-user':'from-assistant')},
-    el('strong',{},isUser?tx('أنت','You'):turn.mode==='local-ai'?tx('المساعد · Ollama المحلي','Assistant · Local Ollama'):turn.mode==='learning-guide'?tx('المساعد · شرح برمجي محلي','Assistant · Local programming guide'):turn.answerSource==='verified-public-contact-directory'?tx('المساعد · دليل الجامعة الرسمي','Assistant · Official university directory'):tx('المساعد','Assistant')),...body,links,sources,next);
+    el('strong',{},isUser?tx('أنت','You'):turn.mode==='local-ai'?tx('المساعد · Ollama المحلي','Assistant · Local Ollama'):turn.mode==='learning-guide'?tx('المساعد · شرح برمجي محلي','Assistant · Local programming guide'):turn.answerSource==='verified-public-contact-directory'?tx('المساعد · دليل الجامعة الرسمي','Assistant · Official university directory'):turn.mode==='official-knowledge'?tx('المساعد · المعرفة الجامعية الموثقة','Assistant · Verified university knowledge'):tx('المساعد','Assistant')),...body,links,sources,next);
   }
 
   let rendered=0;
