@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {matchJustCases,supportConcepts} from './just-cases.js';
-import {domainIntent,protectedIntent} from './ticket-intent.js';
+import {domainIntent,protectedIntent,multipleIntents} from './ticket-intent.js';
 
 export const ticketCategories=['registration','academic','technical','financial','scheduling','student_affairs','facilities','general'];
 export const protectedCategories=['medical','mental_health'];
@@ -143,7 +143,6 @@ export async function loadClassifier(path=new URL('../ml/artifacts/model.json',i
  try {const m=JSON.parse(await readFile(path,'utf8'));if(m.schema!==1||m.classes.length!==8||!m.classes.every(c=>ticketCategories.includes(c))||m.weights.length!==8||!m.weights.every(w=>w.length===m.idf.length)||Object.keys(m.vocabulary).length!==m.idf.length)throw Error('Invalid classifier artifact');return m}catch{return null}
 }
 export function predict(text,model){
- const normalized=normalizeText(text);
  const sensitive=protectedIntent(text);
  if(sensitive)return {category:sensitive,department:departmentFor(sensitive),confidence:1,reviewRequired:true,model:'protected-human-routing'};
  if(!model)return {category:'general',department:'general',confidence:0,reviewRequired:true,model:'manual-fallback'};
@@ -162,7 +161,11 @@ export function predictTicket(text,model){
  const svm=predict(text,model);
  if(protectedCategories.includes(svm.category)||!model)return svm;
  const cue=domainIntent(text);
- if(cue.score>=4&&cue.runnerUp>=4&&/\band (?:also |want|need|have)|\balso\b|وكمان|وايضا|وأيضاً|وبدي/.test(text.toLowerCase()))return {...svm,department:'general',reviewRequired:true,model:'hybrid-domain-svm',classificationSource:'multiple-requests',matchedSignals:cue.signals,svmCategory:svm.category,svmConfidence:svm.confidence};
+ const independent=multipleIntents(text);
+ const explicitAdditive=/\band (?:also |want|need|have)|\balso\b|وكمان|وايضا|وأيضاً|وبدي|وبنفس الوقت|بنفس الوقت|بالاضافه|بالإضافة/.test(text.toLowerCase());
+ const competing=cue.competing.filter(c=>c.score>=4).map(c=>c.category);
+ const possibleCategories=independent.length?independent:explicitAdditive&&cue.score>=4&&competing.length?[cue.category,...competing]:[];
+ if(possibleCategories.length>=2)return {...svm,category:'general',department:'general',reviewRequired:true,model:'hybrid-domain-svm',classificationSource:'multiple-requests',possibleCategories,matchedSignals:cue.signals,svmCategory:svm.category,svmConfidence:svm.confidence};
  if(cue.score>=4&&cue.score-cue.runnerUp>=2){
   const agrees=cue.category===svm.category;
   // The heuristic score is not a probability. Retain explicit human review
@@ -173,6 +176,6 @@ export function predictTicket(text,model){
  // An unmatched dialect phrase is not evidence of a correct routing decision.
  // Retain the SVM suggestion and require human review if the margin is weak
  // or the description has no specific domain evidence.
- const reviewRequired=svm.reviewRequired||cue.score===0||cue.category!==svm.category;
+ const reviewRequired=svm.reviewRequired||cue.score<3||cue.runnerUp>0||cue.category!==svm.category||svm.confidence<0.25||svm.category==='general';
  return {...svm,department:reviewRequired?'general':svm.department,reviewRequired,classificationSource:'svm',matchedSignals:cue.signals};
 }

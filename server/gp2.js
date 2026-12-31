@@ -123,7 +123,7 @@ export async function installGp2(ctx){
  register('DELETE','/api/faqs',({user,req})=>retireFaq(user,params(req).get('id')));
  register('POST','/api/faqs/delete',({user,data})=>retireFaq(user,data.id));
  register('POST','/api/recommend',async({user,data})=>{
-  guard(user,['student']);const text=requireText(data.text,'Text',6000),suggestion=await s.suggest(text);if(suggestion.humanRequired)return {matches:[],humanRequired:true};
+  guard(user,['student']);const text=requireText(data.text,'Text',6000),suggestion=await s.suggest(text);if(suggestion.humanRequired||suggestion.classificationSource==='multiple-requests')return {matches:[],humanRequired:true};
   const faqs=await db.query('SELECT * FROM faqs WHERE approved=1');
   const matches=cosineMatches(text,faqs.map(f=>({...f,text:f.question})),0.3).slice(0,3);
   const requestId=id();return s.mutate(async tx=>({matches:await Promise.all(matches.map(async({text,...match})=>{const recommendationId=id();await tx.query('INSERT INTO recommendations VALUES (?,?,?,?,?,?,?,?,?)',recommendationId,user.id,match.id,match.score,null,null,now(),null,requestId);return {...match,recommendationId}}))}));

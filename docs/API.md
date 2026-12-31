@@ -8,7 +8,7 @@ POST and PUT bodies must be JSON; the payload limit is 8.2 MB. Login issues a si
 
 - `student`: own tickets, attachments, recommendations and appointments; optional de-identified research contributions.
 - `staff`: tickets and appointments assigned to `user.department`; full access to an incident requires access to every linked ticket.
-- `admin`: general service oversight, department/staff configuration, public knowledge/FAQ approval, SLA settings and dataset review. Administrators can access all departments, including medical/counseling tickets, attachments, history, appointments and aggregate statistics. Staff remain limited to their assigned department.
+- `admin`: general service oversight, department/staff configuration, public knowledge/FAQ approval, SLA settings and dataset review. Administrators can access all departments, including medical/counseling tickets, attachments, history, appointments and aggregate statistics. Staff remain limited to their assigned department. Detected or student-selected protected requests stay with the appropriate restricted department; mixed ordinary requests stay in General Review until staff review. The global administrator policy is unchanged.
 
 Student category confirmation does not override protected routing detected from the text. Transfer to or from protected departments is rejected. Priority is computed on submission; only authorized staff/admin can override it.
 
@@ -33,7 +33,7 @@ Student category confirmation does not override protected routing detected from 
 
 | Endpoint | Input | Output / rule |
 |---|---|---|
-| POST `/api/classify` | `text` | `category,department,priority,reason,confidence,reviewRequired,model,mode`; classificationSource and matchedSignals identify hybrid evidence; confidence is an SVM margin transform, not a calibrated probability (0 with confidenceKind=not-calibrated for rule-only routing) |
+| POST `/api/classify` | `text` | `category,department,priority,reason,confidence,reviewRequired,model,mode`; classificationSource and matchedSignals identify hybrid evidence; multiple-requests returns possibleCategories and directs the request to General Review; confidence is an SVM margin transform, not a calibrated probability (0 with confidenceKind=not-calibrated for rule-only routing) |
 | POST `/api/tickets` | `title,description`, optional `category,categoryConfirmed,recommendationId,files` | Ticket and metadata. Suggested and final labels stored separately. A sufficiently confident suggested/corrected category routes by mapping; model uncertainty or absence always routes to general review, even after student confirmation. Academic requests route to the Academic department through the category mapping; no additional student selector is used. |
 | GET `/api/tickets` | `q,category,priority,status,department,from,to,sort,offset,limit` | Scoped array. Sort: updated/created/priority/oldest. Default 50, maximum 200 per page. ISO date bounds include timestamps; UI converts end date to end of day UTC. |
 | GET `/api/ticket?id=…` | Ticket ID | Ticket, assigned department, SLA timestamps, replies, attachments, event history and optional incident |

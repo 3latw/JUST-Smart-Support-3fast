@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createApp} from '../server/app.js';
+test('protected and multiple-request routing is enforced at ticket creation and staff access',async t=>{
+ const app=await createApp({demo:true,file:':memory:',schedulerInterval:0,ollamaModel:'test',fetcher:async()=>Response.json({message:{content:'{"priority":"medium"}'}})});
+ await new Promise(r=>app.server.listen(0,'127.0.0.1',r));t.after(()=>app.close());
+ const root='http://127.0.0.1:'+app.server.address().port+'/api';
+ const client=()=>{let cookie='';return async(path,body)=>{const r=await fetch(root+path,{method:body===undefined?'GET':'POST',headers:{Cookie:cookie,...(body===undefined?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:JSON.stringify(body)})});if(r.headers.has('set-cookie'))cookie=r.headers.get('set-cookie').split(';')[0];return {status:r.status,data:await r.json()}}};
+ const student=client(),counselor=client(),ordinary=client(),admin=client();
+ for(const [c,email] of [[student,'student@demo.test'],[counselor,'counseling@demo.test'],[admin,'admin@demo.test']])assert.equal((await c('/login',{email,password:'DemoPass123!'})).status,200);
+ assert.equal((await admin('/staff',{name:'General reviewer',email:'reviewer@routing.test',department:'general',password:'StrongPass123!'})).status,200);
+ assert.equal((await ordinary('/login',{email:'reviewer@routing.test',password:'StrongPass123!'})).status,200);
+ const text='بدي أطلب موعد مع مرشد للدعم النفسي.';
+ const proposal=await student('/classify',{text});assert.equal(proposal.status,200);assert.equal(proposal.data.department,'mental_health');assert.equal(proposal.data.humanRequired,true);assert.equal(proposal.data.ollamaStatus,'not-needed');
+ const created=await student('/tickets',{title:'طلب موعد',description:text,category:'technical',categoryConfirmed:true});assert.equal(created.status,200);assert.equal(created.data.department_id,'mental_health');
+ const id=created.data.id;
+ assert.equal((await counselor('/ticket?id='+id)).status,200);
+ assert.equal((await ordinary('/ticket?id='+id)).status,404);
+ assert.ok(!(await ordinary('/tickets')).data.some(x=>x.id===id));
+ assert.equal((await counselor('/assign',{ticketId:id,department:'general',reason:'Test isolation'})).status,400);
+ const explicit=await student('/tickets',{title:'موعد',description:'أرغب بالتواصل مع الموظف المختص',category:'mental_health',categoryConfirmed:true});assert.equal(explicit.status,200);assert.equal(explicit.data.department_id,'mental_health');assert.equal((await ordinary('/ticket?id='+explicit.data.id)).status,404);
+ const multiple='مش قادر أوصل للنظام وبنفس الوقت بدي أعترض على علامة المشروع.';
+ const p=await student('/classify',{text:multiple});assert.equal(p.data.classificationSource,'multiple-requests');assert.deepEqual(new Set(p.data.possibleCategories),new Set(['technical','academic']));
+ const rec=await student('/recommend',{text:multiple});assert.deepEqual(rec.data.matches,[]);
+ const mixed=await student('/tickets',{title:'مشكلتين',description:multiple,category:'academic',categoryConfirmed:true});
+ assert.equal(mixed.status,200);assert.equal(mixed.data.department_id,'general');assert.equal(mixed.data.review_required,1);
+ const detail=(await ordinary('/ticket?id='+mixed.data.id)).data;assert.deepEqual(new Set(detail.history.find(e=>e.kind==='created').detail.possibleCategories),new Set(['technical','academic']));
+});

@@ -47,3 +47,27 @@ test('programming guide does not replace detailed code, other languages or multi
   assert.equal(programmingLesson(input,'en'),null,input);
  }
 });
+
+test('Arabic counseling prefixes and bilingual protected selection take priority over ordinary issues',()=>{
+ for(const input of ['بدي أطلب موعد مع مرشد للدعم النفسي.','محتاج استشارة بالإرشاد النفسي','لو سمحت دلني على مركز الصحة النفسية','بدي دعم نفسي وكمان مشكلة في كلمة المرور','I would like confidential psychological support and have a registration problem']){
+  const result=predictTicket(input,model);assert.equal(result.department,'mental_health',input);assert.equal(result.reviewRequired,true);
+ }
+ for(const input of ['نفسي أسجل مادة','I need academic counseling about my study plan','التطبيق بعلق لما افتح علاماتي']){
+  const result=predictTicket(input,model);assert.ok(!['mental_health','medical'].includes(result.category),input);
+ }
+});
+test('separate issues use General Review and expose both candidate categories; related context stays one issue',()=>{
+ for(const [input,categories] of [
+ ['مش قادر أوصل للنظام وبنفس الوقت بدي أعترض على علامة المشروع.',['technical','academic']],
+ ['محتاج أسترد رسوم الفصل وكمان ما بقدر ادخل بحسابي لأن نسيت كلمة المرور',['financial','technical']],
+ ['My password is locked; I need a tuition refund.',['technical','financial']],
+ ['The WiFi is down and I also want to appeal my grade.',['technical','academic']],
+ ['ما بيفتح حسابي وبدي كمان أراجع غرامة الرسوم.',['technical','financial']],
+ ['The campus network disconnects; I also need to appeal my exam mark.',['technical','academic']]
+ ]){
+  const r=predictTicket(input,model);assert.equal(r.category,'general',input);assert.equal(r.department,'general');assert.equal(r.reviewRequired,true);assert.deepEqual(new Set(r.possibleCategories),new Set(categories));
+ }
+ for(const [input,category] of [['انخصموا مني رسوم سحب مادة','financial'],['The password reset email never arrived for my registration portal','technical'],['The lecture hall door will not close','facilities']]){
+  const r=predictTicket(input,model);assert.equal(r.category,category,input);assert.equal(r.reviewRequired,false,input);
+ }
+});

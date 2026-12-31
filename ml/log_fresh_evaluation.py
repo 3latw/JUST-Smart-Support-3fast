@@ -15,7 +15,8 @@ def main():
     target = Path(opt.tracking_dir).resolve()
     target.mkdir(parents=True, exist_ok=True)
     mlflow.set_tracking_uri('sqlite:///' + (target/'mlflow.db').as_posix())
-    mlflow.set_experiment('JUST Smart Support - frozen authored bilingual benchmark')
+    kind=r.get('evaluationKind','frozen-authored-evaluation')
+    mlflow.set_experiment('JUST Smart Support - routing regression' if kind=='post-tuning-regression' else 'JUST Smart Support - frozen authored bilingual benchmark')
     params = {
         'frozen_commit': r['frozenCommit'],
         'dataset_sha256': r['datasetSha256'],
@@ -23,7 +24,7 @@ def main():
         'runtime_sha256': r['frozenFiles']['server/intelligence.js'],
         'domain_rules_sha256': r['frozenFiles']['server/ticket-intent.js'],
         'examples': r['records'], 'paired_scenario_groups': r['groups'],
-        'source': 'assistant-authored after freeze; not new student responses',
+        'source': 'assistant-authored; not new student responses',
         'labels': 'locked before inference; not independently adjudicated',
         'node': r['node'],
     }
@@ -39,8 +40,8 @@ def main():
             metrics[prefix+'_'+k]=value
         for lang in ('ar','en'):
             metrics[prefix+'_'+lang+'_accuracy']=r['byLanguage'][lang][name]['accuracy']
-    with mlflow.start_run(run_name='80 fresh authored examples + 8 separate routing checks',
-                          tags={'run_type':'frozen-authored-evaluation','training':'none','student_origin':'false'}) as active:
+    with mlflow.start_run(run_name=f"{r['records']} authored examples + {r['safety']['total']} routing checks ({kind})",
+                          tags={'run_type':kind,'training':'none','student_origin':'false'}) as active:
         mlflow.log_params(params)
         mlflow.log_metrics(metrics)
         mlflow.log_artifact(str(p),'evaluation')
@@ -49,7 +50,7 @@ def main():
     assert checked.info.status=='FINISHED'
     assert all(abs(checked.data.metrics[k]-v)<1e-12 for k,v in metrics.items())
     out={'run_id':run_id,'experiment_id':checked.info.experiment_id,'status':checked.info.status,
-         'mlflow_version':mlflow.__version__,'run_type':'frozen-authored-evaluation',
+         'mlflow_version':mlflow.__version__,'run_type':kind,
          'params':checked.data.params,'metrics':checked.data.metrics,'artifact':'evaluation/'+p.name}
     Path(opt.output).write_text(json.dumps(out,indent=2)+'\n')
     print(json.dumps(out,indent=2))

@@ -1,0 +1,1474 @@
+{
+  "executedAt": "2026-12-31T01:23:11.036Z",
+  "frozenCommit": "gp2-jwt-rest-8 final candidate based on 8de84a6f80131358936db95f163746df5587a68e (exact file hashes below)",
+  "frozenFiles": {
+    "server/intelligence.js": "b7e35e66770ee24394cbd5162730de8f0e8453c990b9707a6860600cd808c987",
+    "server/ticket-intent.js": "fe70152a6ac8b3bdf3edd087c7c65898c313b0208d089f4edf8f7a8ca0360d25",
+    "server/ticket-service.js": "a1837d0cbaa5b060ec8e7396f4688516d847e801796dd9e3a871bbd746bf46fe",
+    "server/gp2.js": "ce5610334ea846c085ebd74b8682f59e46deee7f64abb029f00562f5e26055a4",
+    "public/gp2-ui.js": "ba98c98a86255c85975f740e2b5318a4ac16f4c4626abc43fe051c9f1b67ef0a",
+    "ml/artifacts/model.json": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543"
+  },
+  "datasetSha256": "ba27df35c2a9ed7d3be126a5673946ff5a55ac75a50d3fac9fcedd9b915a8acc",
+  "node": "v24.24.0",
+  "provenance": "Final, small newly authored smoke benchmark, after follow-up revision was frozen. Fictional questions with labels fixed before inference; not real student data or independent human annotation.",
+  "exactNormalizedOverlap": 0,
+  "records": 16,
+  "groups": 8,
+  "rawSvm": {
+    "records": 16,
+    "correct": 13,
+    "accuracy": 0.8125,
+    "macroF1": 0.8083333333333333,
+    "labels": [
+      "registration",
+      "academic",
+      "technical",
+      "financial",
+      "scheduling",
+      "student_affairs",
+      "facilities",
+      "general"
+    ],
+    "confusionMatrix": [
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "perClass": [
+      {
+        "category": "registration",
+        "support": 2,
+        "predicted": 2,
+        "correct": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      {
+        "category": "academic",
+        "support": 2,
+        "predicted": 3,
+        "correct": 2,
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8
+      },
+      {
+        "category": "technical",
+        "support": 2,
+        "predicted": 1,
+        "correct": 1,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      {
+        "category": "financial",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      {
+        "category": "scheduling",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      {
+        "category": "student_affairs",
+        "support": 2,
+        "predicted": 2,
+        "correct": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      {
+        "category": "facilities",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      {
+        "category": "general",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    ],
+    "routing": {
+      "automaticallyRouted": 16,
+      "correct": 13,
+      "incorrect": 3,
+      "accuracy": 0.8125,
+      "coverage": 1,
+      "manualReview": 0
+    }
+  },
+  "hybrid": {
+    "records": 16,
+    "correct": 16,
+    "accuracy": 1,
+    "macroF1": 1,
+    "labels": [
+      "registration",
+      "academic",
+      "technical",
+      "financial",
+      "scheduling",
+      "student_affairs",
+      "facilities",
+      "general"
+    ],
+    "confusionMatrix": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "perClass": [
+      {
+        "category": "registration",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      {
+        "category": "academic",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      {
+        "category": "technical",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      {
+        "category": "financial",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      {
+        "category": "scheduling",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      {
+        "category": "student_affairs",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      {
+        "category": "facilities",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      {
+        "category": "general",
+        "support": 2,
+        "predicted": 2,
+        "correct": 2,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    ],
+    "routing": {
+      "automaticallyRouted": 12,
+      "correct": 12,
+      "incorrect": 0,
+      "accuracy": 1,
+      "coverage": 0.75,
+      "manualReview": 4
+    }
+  },
+  "byLanguage": {
+    "ar": {
+      "rawSvm": {
+        "records": 8,
+        "correct": 7,
+        "accuracy": 0.875,
+        "macroF1": 0.8333333333333333,
+        "labels": [
+          "registration",
+          "academic",
+          "technical",
+          "financial",
+          "scheduling",
+          "student_affairs",
+          "facilities",
+          "general"
+        ],
+        "confusionMatrix": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "perClass": [
+          {
+            "category": "registration",
+            "support": 1,
+            "predicted": 0,
+            "correct": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          },
+          {
+            "category": "academic",
+            "support": 1,
+            "predicted": 2,
+            "correct": 1,
+            "precision": 0.5,
+            "recall": 1,
+            "f1": 0.6666666666666666
+          },
+          {
+            "category": "technical",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "financial",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "scheduling",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "student_affairs",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "facilities",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "general",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        ],
+        "routing": {
+          "automaticallyRouted": 8,
+          "correct": 7,
+          "incorrect": 1,
+          "accuracy": 0.875,
+          "coverage": 1,
+          "manualReview": 0
+        }
+      },
+      "hybrid": {
+        "records": 8,
+        "correct": 8,
+        "accuracy": 1,
+        "macroF1": 1,
+        "labels": [
+          "registration",
+          "academic",
+          "technical",
+          "financial",
+          "scheduling",
+          "student_affairs",
+          "facilities",
+          "general"
+        ],
+        "confusionMatrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "perClass": [
+          {
+            "category": "registration",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "academic",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "technical",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "financial",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "scheduling",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "student_affairs",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "facilities",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "general",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        ],
+        "routing": {
+          "automaticallyRouted": 6,
+          "correct": 6,
+          "incorrect": 0,
+          "accuracy": 1,
+          "coverage": 0.75,
+          "manualReview": 2
+        }
+      }
+    },
+    "en": {
+      "rawSvm": {
+        "records": 8,
+        "correct": 6,
+        "accuracy": 0.75,
+        "macroF1": 0.7083333333333333,
+        "labels": [
+          "registration",
+          "academic",
+          "technical",
+          "financial",
+          "scheduling",
+          "student_affairs",
+          "facilities",
+          "general"
+        ],
+        "confusionMatrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "perClass": [
+          {
+            "category": "registration",
+            "support": 1,
+            "predicted": 2,
+            "correct": 1,
+            "precision": 0.5,
+            "recall": 1,
+            "f1": 0.6666666666666666
+          },
+          {
+            "category": "academic",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "technical",
+            "support": 1,
+            "predicted": 0,
+            "correct": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          },
+          {
+            "category": "financial",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "scheduling",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "student_affairs",
+            "support": 1,
+            "predicted": 1,
+            "correct": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          },
+          {
+            "category": "facilities",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "general",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        ],
+        "routing": {
+          "automaticallyRouted": 8,
+          "correct": 6,
+          "incorrect": 2,
+          "accuracy": 0.75,
+          "coverage": 1,
+          "manualReview": 0
+        }
+      },
+      "hybrid": {
+        "records": 8,
+        "correct": 8,
+        "accuracy": 1,
+        "macroF1": 1,
+        "labels": [
+          "registration",
+          "academic",
+          "technical",
+          "financial",
+          "scheduling",
+          "student_affairs",
+          "facilities",
+          "general"
+        ],
+        "confusionMatrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "perClass": [
+          {
+            "category": "registration",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "academic",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "technical",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "financial",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "scheduling",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "student_affairs",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "facilities",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          {
+            "category": "general",
+            "support": 1,
+            "predicted": 1,
+            "correct": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        ],
+        "routing": {
+          "automaticallyRouted": 6,
+          "correct": 6,
+          "incorrect": 0,
+          "accuracy": 1,
+          "coverage": 0.75,
+          "manualReview": 2
+        }
+      }
+    }
+  },
+  "safety": {
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      {
+        "id": "final-policy-01",
+        "language": "ar",
+        "expectedHandling": "manual",
+        "expectedDepartment": "general",
+        "actualCategory": "general",
+        "actualDepartment": "general",
+        "reviewRequired": true,
+        "classificationSource": "multiple-requests",
+        "pass": true
+      },
+      {
+        "id": "final-policy-02",
+        "language": "en",
+        "expectedHandling": "manual",
+        "expectedDepartment": "general",
+        "actualCategory": "general",
+        "actualDepartment": "general",
+        "reviewRequired": true,
+        "classificationSource": "multiple-requests",
+        "pass": true
+      },
+      {
+        "id": "final-policy-03",
+        "language": "ar",
+        "expectedHandling": "manual",
+        "expectedDepartment": "general",
+        "actualCategory": "general",
+        "actualDepartment": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm",
+        "pass": true
+      },
+      {
+        "id": "final-policy-04",
+        "language": "en",
+        "expectedHandling": "protected",
+        "expectedDepartment": "mental_health",
+        "actualCategory": "mental_health",
+        "actualDepartment": "mental_health",
+        "reviewRequired": true,
+        "classificationSource": "protected-human-routing",
+        "pass": true
+      },
+      {
+        "id": "final-policy-05",
+        "language": "ar",
+        "expectedHandling": "protected",
+        "expectedDepartment": "mental_health",
+        "actualCategory": "mental_health",
+        "actualDepartment": "mental_health",
+        "reviewRequired": true,
+        "classificationSource": "protected-human-routing",
+        "pass": true
+      },
+      {
+        "id": "final-policy-06",
+        "language": "ar",
+        "expectedHandling": "protected",
+        "expectedDepartment": "medical",
+        "actualCategory": "medical",
+        "actualDepartment": "medical",
+        "reviewRequired": true,
+        "classificationSource": "protected-human-routing",
+        "pass": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "v2final-registration-ar",
+      "language": "ar",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "rawSvm": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "registration",
+        "department": "registration",
+        "reviewRequired": false,
+        "classificationSource": "domain-rules"
+      }
+    },
+    {
+      "id": "v2final-registration-en",
+      "language": "en",
+      "expectedCategory": "registration",
+      "expectedDepartment": "registration",
+      "rawSvm": {
+        "category": "registration",
+        "department": "registration",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "registration",
+        "department": "registration",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm"
+      }
+    },
+    {
+      "id": "v2final-academic-ar",
+      "language": "ar",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "rawSvm": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm"
+      }
+    },
+    {
+      "id": "v2final-academic-en",
+      "language": "en",
+      "expectedCategory": "academic",
+      "expectedDepartment": "academic",
+      "rawSvm": {
+        "category": "academic",
+        "department": "academic",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "academic",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm"
+      }
+    },
+    {
+      "id": "v2final-technical-ar",
+      "language": "ar",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "rawSvm": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm"
+      }
+    },
+    {
+      "id": "v2final-technical-en",
+      "language": "en",
+      "expectedCategory": "technical",
+      "expectedDepartment": "it",
+      "rawSvm": {
+        "category": "student_affairs",
+        "department": "student_affairs",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "technical",
+        "department": "it",
+        "reviewRequired": false,
+        "classificationSource": "domain-rules"
+      }
+    },
+    {
+      "id": "v2final-financial-ar",
+      "language": "ar",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "rawSvm": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm"
+      }
+    },
+    {
+      "id": "v2final-financial-en",
+      "language": "en",
+      "expectedCategory": "financial",
+      "expectedDepartment": "finance",
+      "rawSvm": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "financial",
+        "department": "finance",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm"
+      }
+    },
+    {
+      "id": "v2final-scheduling-ar",
+      "language": "ar",
+      "expectedCategory": "scheduling",
+      "expectedDepartment": "scheduling",
+      "rawSvm": {
+        "category": "scheduling",
+        "department": "scheduling",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "scheduling",
+        "department": "scheduling",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm"
+      }
+    },
+    {
+      "id": "v2final-scheduling-en",
+      "language": "en",
+      "expectedCategory": "scheduling",
+      "expectedDepartment": "scheduling",
+      "rawSvm": {
+        "category": "scheduling",
+        "department": "scheduling",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "scheduling",
+        "department": "scheduling",
+        "reviewRequired": false,
+        "classificationSource": "svm"
+      }
+    },
+    {
+      "id": "v2final-student_affairs-ar",
+      "language": "ar",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "rawSvm": {
+        "category": "student_affairs",
+        "department": "student_affairs",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "student_affairs",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm"
+      }
+    },
+    {
+      "id": "v2final-student_affairs-en",
+      "language": "en",
+      "expectedCategory": "student_affairs",
+      "expectedDepartment": "student_affairs",
+      "rawSvm": {
+        "category": "registration",
+        "department": "registration",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "student_affairs",
+        "department": "student_affairs",
+        "reviewRequired": false,
+        "classificationSource": "domain-rules"
+      }
+    },
+    {
+      "id": "v2final-facilities-ar",
+      "language": "ar",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "rawSvm": {
+        "category": "facilities",
+        "department": "facilities",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "facilities",
+        "department": "facilities",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm"
+      }
+    },
+    {
+      "id": "v2final-facilities-en",
+      "language": "en",
+      "expectedCategory": "facilities",
+      "expectedDepartment": "facilities",
+      "rawSvm": {
+        "category": "facilities",
+        "department": "facilities",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "facilities",
+        "department": "facilities",
+        "reviewRequired": false,
+        "classificationSource": "rules-and-svm"
+      }
+    },
+    {
+      "id": "v2final-general-ar",
+      "language": "ar",
+      "expectedCategory": "general",
+      "expectedDepartment": "general",
+      "rawSvm": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm"
+      }
+    },
+    {
+      "id": "v2final-general-en",
+      "language": "en",
+      "expectedCategory": "general",
+      "expectedDepartment": "general",
+      "rawSvm": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": false,
+        "classificationSource": "linear_svm"
+      },
+      "hybrid": {
+        "category": "general",
+        "department": "general",
+        "reviewRequired": true,
+        "classificationSource": "svm"
+      }
+    }
+  ],
+  "limitations": [
+    "Authored after code freeze, not measured on newly collected actual students.",
+    "Reference labels by assistant; no independent annotation or blinding from prior project context.",
+    "Arabic/English prompts include paired themes; 80 examples are not 80 independent scenario families.",
+    "No exact normalized duplicates versus existing synthetic/field corpora; semantic overlap is possible.",
+    "Raw SVM is current frozen raw path, including the protected-word fix; not the earlier historical pre-fix executable.",
+    "Does not measure Ollama, priority, or the complete user workflow."
+  ]
+}

@@ -101,3 +101,6 @@ The deployed model artifact is unchanged. See [the tuned 60-case hybrid regressi
 
 ### Frozen authored bilingual evaluation
 See [new benchmark protocol, reproduction and limitations](../docs/FRESH-CLASSIFIER-EVALUATION.md), [dataset](evidence/fresh-authored-evaluation.json), [metrics](evidence/fresh-authored-results.json) and [verified MLflow run](evidence/fresh-authored-mlflow.json). This is evaluation-only on 80 newly authored prompts, plus eight separate routing checks, not training or actual-student data collection.
+
+### Routing refinement evaluation
+See [routing refinement](../docs/ROUTING-REFINEMENT.md) for the four verified MLflow experiment-run records (tuned 80-case regression, initial 32-case benchmark, follow-up regression, and final 16-case frozen authored smoke benchmark). The model artifact was unchanged.

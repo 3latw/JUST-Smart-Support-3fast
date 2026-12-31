@@ -2,6 +2,7 @@ export function createGp2Views(ui){
  const {el,btn,field,dropdown,tx,label,api,form,message,p,panel,date}=ui;
  const departments=()=>ui.config().departments.map(d=>d.id);
  const departmentLabel=key=>{const d=ui.config().departments.find(d=>d.id===key);return d?tx(d.ar,d.en):label(key)};
+ const categoryName=key=>departmentLabel(({technical:'it',financial:'finance'})[key]||key);
  const go=()=>ui.navigate('tickets');
  const priorityMethod=(source,status)=>source==='ollama'?tx('Ollama المحلي','Local Ollama'):status==='overridden'?tx('قواعد الأمان — تم رفع تقييم Ollama','Safety rules — Ollama priority raised'):status==='unavailable'?tx('قواعد احتياطية — Ollama لم يستجب','Fallback rules — Ollama did not respond'):status==='invalid'?tx('قواعد احتياطية — رد Ollama غير صالح','Fallback rules — invalid Ollama response'):status==='disabled'?tx('قواعد احتياطية — Ollama غير مفعّل','Fallback rules — Ollama disabled'):tx('القواعد التلقائية','Automatic rules');
  const errorAction=(status,fn)=>async()=>{try{await fn()}catch(error){message(status,error.message)}};
@@ -20,6 +21,7 @@ export function createGp2Views(ui){
   const timeline=el('details',{},el('summary',{},tx('سجل الطلب','Ticket history')+' · '+t.history.length),el('ol',{class:'timeline'},t.history.map(e=>el('li',{},el('strong',{},eventLabels[e.kind]?tx(...eventLabels[e.kind]):e.kind),p(date(e.created_at),'muted'),e.detail.reason?p(e.detail.reason):null,e.kind==='assigned'?p(departmentLabel(e.detail.from)+' ← '+departmentLabel(e.detail.to)):null))));
   const replies=el('div',{},t.replies.map(r=>el('div',{class:'chatline'},el('strong',{},r.sender_name+' · '+date(r.created_at)),p(r.message))));
   details.append(el('summary',{},tx('عرض التفاصيل والردود','Details and replies')),meta,p(t.description),...t.attachments.map(f=>el('p',{},el('a',{href:'/api/download?id='+encodeURIComponent(f.id)},'↓ '+f.name))),replies);
+  if(creation?.possibleCategories?.length)details.append(p(tx('المشكلات المحتملة في نفس الطلب: ','Possible issues in this request: ')+creation.possibleCategories.map(categoryName).join(' / '),'notice'));
   if(t.incident)details.append(p(tx('حادثة مشتركة: ','Shared incident: ')+t.incident.title));
   if(t.status!=='closed')details.append(form([field(tx('الرد','Reply'),'message','textarea',{required:true,maxlength:4000})],tx('إرسال الرد','Send reply'),async data=>{await api('/reply',{ticketId:t.id,...data});await refresh()}));
   if(user.role==='student'&&t.status==='closed'){
@@ -78,8 +80,8 @@ export function createGp2Views(ui){
   async function suggest(){
    const text=f.elements.title.value+' '+f.elements.description.value;if(text.trim().length<8)return;
    const version=++requestVersion;const result=await api('/classify',{text});if(version!==requestVersion)return;
-   if(!categoryTouched)f.elements.category.value=result.category;
-   suggestion.replaceChildren(...[p(tx('الأولوية المقترحة: ','Suggested priority: ')+label(result.priority)),p(priorityMethod(result.prioritySource,result.ollamaStatus),'muted'),p(tx('القسم المقترح: ','Suggested department: ')+departmentLabel(result.department)),result.reviewRequired?p(tx('سيتم تأكيد التوجيه بواسطة موظف عند الحاجة.','Staff will review routing when needed.'),'muted'):null].filter(Boolean));
+   if(!categoryTouched||['medical','mental_health'].includes(result.category))f.elements.category.value=result.category;
+   suggestion.replaceChildren(...[p(tx('الأولوية المقترحة: ','Suggested priority: ')+label(result.priority)),p(priorityMethod(result.prioritySource,result.ollamaStatus),'muted'),p(tx('القسم المقترح: ','Suggested department: ')+departmentLabel(result.department)),result.classificationSource==='multiple-requests'?p(tx('الطلب فيه أكثر من مشكلة محتملة: ','Multiple potential issues: ')+result.possibleCategories.map(categoryName).join(' / ')+tx('. سيتم توجيهه للمراجعة العامة، أو يمكنك فتح طلب منفصل لكل مشكلة.','. General Review will handle routing, or you can submit separate tickets.'),'notice'):['medical','mental_health'].includes(result.category)?p(tx('سيُحال الطلب للقسم المختص بصلاحياته المحددة.','The request will be sent to the authorized department.'),'muted'):result.reviewRequired?p(tx('سيتم تأكيد التوجيه بواسطة موظف عند الحاجة.','Staff will review routing when needed.'),'muted'):null].filter(Boolean));
   }
   for(const input of [f.elements.title,f.elements.description])input.addEventListener('input',()=>{checkedText='';unresolvedRecommendation=null;awaitingFeedback=false;confirm.checked=false;f.querySelector('button[type=submit]').disabled=false;requestVersion++;recommendations.replaceChildren();clearTimeout(timer);timer=setTimeout(()=>suggest().catch(error=>message(suggestion,error.message)),1500)});
   return panel(el('h2',{},tx('طلب دعم جديد','New support ticket')),p(tx('صف المشكلة دون كلمات مرور أو معلومات شخصية غير ضرورية. سنقترح الفئة والأولوية ونبحث عن حل مناسب.','Describe the issue without passwords or unnecessary personal information. We will suggest its category and priority and look for a solution.'),'muted'),suggestion,f,recommendations,status);

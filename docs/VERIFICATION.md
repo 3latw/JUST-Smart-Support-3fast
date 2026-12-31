@@ -175,3 +175,6 @@ Build `gp2-jwt-rest-7`: the frozen SVM artifact is unchanged; the runtime combin
 
 ## Newly authored frozen evaluation
 [Fresh bilingual benchmark](FRESH-CLASSIFIER-EVALUATION.md): 80 new assistant-authored prompts, balanced across Arabic/English and eight categories, 66 correct (82.50%) hybrid versus 61 (76.25%) raw SVM on the same frozen implementation. Automatic review coverage is conservative: 17/80 routed correctly, 63/80 manual. The eight separate policy probes passed six; Arabic mixed requests and restricted mental-health routing need follow-up. Results are logged in MLflow with model, code and dataset hashes, and are not a new actual-student field study.
+
+## Routing refinement (build gp2-jwt-rest-8)
+129 automated tests passed. Tested new Arabic counseling requests, protected explicit selection and mixed request handling through real HTTP routes; ordinary General Review staff could not access the protected ticket. Same inspected 80-case regression: 79/80 categories, 70 correct routes, 10 manual; 8/8 previous policy checks. Additional authored benchmark evidence and original failure are retained. [Protocol, results, MLflow IDs and browser limitation](ROUTING-REFINEMENT.md).

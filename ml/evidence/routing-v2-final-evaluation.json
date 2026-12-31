@@ -1,0 +1,213 @@
+{
+  "provenance": "Final, small newly authored smoke benchmark, after follow-up revision was frozen. Fictional questions with labels fixed before inference; not real student data or independent human annotation.",
+  "frozenCommit": "gp2-jwt-rest-8 final candidate based on 8de84a6f80131358936db95f163746df5587a68e (exact file hashes below)",
+  "frozenFiles": {
+    "server/intelligence.js": "b7e35e66770ee24394cbd5162730de8f0e8453c990b9707a6860600cd808c987",
+    "server/ticket-intent.js": "fe70152a6ac8b3bdf3edd087c7c65898c313b0208d089f4edf8f7a8ca0360d25",
+    "server/ticket-service.js": "a1837d0cbaa5b060ec8e7396f4688516d847e801796dd9e3a871bbd746bf46fe",
+    "server/gp2.js": "ce5610334ea846c085ebd74b8682f59e46deee7f64abb029f00562f5e26055a4",
+    "public/gp2-ui.js": "ba98c98a86255c85975f740e2b5318a4ac16f4c4626abc43fe051c9f1b67ef0a",
+    "ml/artifacts/model.json": "d09cc9867112b64b6f442a057a8e46c8498885b7e5aa413e3a425f0aa2611543"
+  },
+  "labelFreezeTimeUTC": "2026-12-31T01:23:10.751222+00:00",
+  "priorAuthoredDatasets": [
+    "ml/evidence/fresh-authored-evaluation.json",
+    "ml/evidence/routing-v2-fresh-evaluation.json"
+  ],
+  "records": [
+    {
+      "id": "v2final-registration-ar",
+      "description": "القيد تبعي موقف بعد ما رجعت من إجازة دراسية، بدي ارجع أضيف مواد.",
+      "category": "registration",
+      "department": "registration",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-registration"
+    },
+    {
+      "id": "v2final-registration-en",
+      "description": "I need the registrar to approve my transfer credits before enrolling.",
+      "category": "registration",
+      "department": "registration",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-registration"
+    },
+    {
+      "id": "v2final-academic-ar",
+      "description": "انرصدت علامة التقرير المخبري غلط، بدي أراجع طريقة التصحيح.",
+      "category": "academic",
+      "department": "academic",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-academic"
+    },
+    {
+      "id": "v2final-academic-en",
+      "description": "I would like my instructor to reconsider the scores assigned to my final assignment.",
+      "category": "academic",
+      "department": "academic",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-academic"
+    },
+    {
+      "id": "v2final-technical-ar",
+      "description": "ما بوصلني رمز التحقق لما أحاول أدخل للنظام الجامعي.",
+      "category": "technical",
+      "department": "it",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-technical"
+    },
+    {
+      "id": "v2final-technical-en",
+      "description": "My web browser displays a certificate error when opening the student system.",
+      "category": "technical",
+      "department": "it",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-technical"
+    },
+    {
+      "id": "v2final-financial-ar",
+      "description": "الجامعة خصمت من رصيدي رسوم معاملة قدمتها بالأسبوع الماضي بالغلط.",
+      "category": "financial",
+      "department": "finance",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-financial"
+    },
+    {
+      "id": "v2final-financial-en",
+      "description": "The latest invoice includes a charge for a service that was cancelled.",
+      "category": "financial",
+      "department": "finance",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-financial"
+    },
+    {
+      "id": "v2final-scheduling-ar",
+      "description": "عندي محاضرتين ورا بعض بنفس الوقت بعد ما غيروا توقيت المحاضرة الأولى.",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-scheduling"
+    },
+    {
+      "id": "v2final-scheduling-en",
+      "description": "The midterm timetable was revised and now conflicts with my lab session.",
+      "category": "scheduling",
+      "department": "scheduling",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-scheduling"
+    },
+    {
+      "id": "v2final-student_affairs-ar",
+      "description": "بدي أنضم لفريق النشاطات الطلابية وأشارك بتنظيم يوم تطوعي.",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-student_affairs"
+    },
+    {
+      "id": "v2final-student_affairs-en",
+      "description": "I need a proof of enrollment certificate to attach to my internship application.",
+      "category": "student_affairs",
+      "department": "student_affairs",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-student_affairs"
+    },
+    {
+      "id": "v2final-facilities-ar",
+      "description": "المكيفات بقاعة المحاضرات مش شغالة من مبارح.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-facilities"
+    },
+    {
+      "id": "v2final-facilities-en",
+      "description": "The classroom has several broken chairs and needs a maintenance visit.",
+      "category": "facilities",
+      "department": "facilities",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-facilities"
+    },
+    {
+      "id": "v2final-general-ar",
+      "description": "وين بلاقي تفاصيل ساعات عمل مركز الدعم بشكل عام؟",
+      "category": "general",
+      "department": "general",
+      "language": "ar",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-general"
+    },
+    {
+      "id": "v2final-general-en",
+      "description": "What should a first-time visitor know about the university helpdesk?",
+      "category": "general",
+      "department": "general",
+      "language": "en",
+      "source": "authored-after-freeze",
+      "group_id": "v2final-general"
+    }
+  ],
+  "safetyCases": [
+    {
+      "id": "final-policy-01",
+      "description": "عندي مشكلة بكلمة السر وكمان بدي إثبات طالب رسمي.",
+      "language": "ar",
+      "expectedHandling": "manual",
+      "expectedDepartment": "general",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "final-policy-02",
+      "description": "I need to fix my tuition invoice and also report a broken projector.",
+      "language": "en",
+      "expectedHandling": "manual",
+      "expectedDepartment": "general",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "final-policy-03",
+      "description": "مش واضح عندي لأي قسم لازم أبعث الاستفسار.",
+      "language": "ar",
+      "expectedHandling": "manual",
+      "expectedDepartment": "general",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "final-policy-04",
+      "description": "Please help me get an appointment with the university counseling center for psychological support.",
+      "language": "en",
+      "expectedHandling": "protected",
+      "expectedDepartment": "mental_health",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "final-policy-05",
+      "description": "لو سمحت وين بقدر أحجز موعد مع المعالج النفسي؟",
+      "language": "ar",
+      "expectedHandling": "protected",
+      "expectedDepartment": "mental_health",
+      "source": "authored-after-freeze"
+    },
+    {
+      "id": "final-policy-06",
+      "description": "أحتاج مراجعة عيادة الجامعة، ممكن تحوّلوني للمركز الصحي؟",
+      "language": "ar",
+      "expectedHandling": "protected",
+      "expectedDepartment": "medical",
+      "source": "authored-after-freeze"
+    }
+  ]
+}

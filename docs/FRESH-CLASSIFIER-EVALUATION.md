@@ -55,3 +55,6 @@ python ml/log_fresh_evaluation.py --result work/fresh-results.json --output work
 ```
 
 Hash checks reject a changed classifier, domain rules or model. Reproduction against the frozen source should give the same predictions; timestamps and MLflow run IDs change. This is an evaluation-only run and does not change the original synthetic-holdout results (89.06%), the original student-origin evaluation (48.33%) or the tuned same-60 regression (96.67%). A new de-identified student-origin collection, independent labels, and follow-up validation of the privacy and routing gaps remain necessary.
+
+## Follow-up
+The two observed policy defects and conservative routing were addressed in build gp2-jwt-rest-8. See [routing refinement and regression evidence](ROUTING-REFINEMENT.md). The original pre-refinement results above remain unchanged, and subsequent tuned results must not be reported as independent accuracy.
