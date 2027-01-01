@@ -155,3 +155,5 @@ Application revision [eb5372845753](https://github.com/3latw/JUST-Smart-Support-
 
 The application adds 78 bilingual service and troubleshooting records from 25 public JUST references, 156 additional example questions (565 total), and direct verified retrieval before Ollama for confident matches. See [coverage, source notes and verification](docs/SITE-KNOWLEDGE-EXPANSION.md). Local `npm run check`: 143/143 passed. This is an incremental knowledge snapshot, not a live or complete website crawl or a retrained model. Existing `Start-JUST.cmd` and `qwen2.5:1.5b` remain unchanged.
 
+
+Code revision [`eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15`](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15) and [CI run 53052533633](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53052533633) (all five jobs passed). The updated [final report (PDF)](docs/GP-2026-032_Report.pdf), [editable Word source](docs/GP-2026-032_Report.docx) and [poster (PDF)](docs/JUST_Smart_Support_Poster.pdf) describe this expansion.

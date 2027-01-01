@@ -202,3 +202,5 @@ The application revision [eb53728457536ea2bfda401fc94daad7b4f24437](https://gith
 
 `npm run check`: **143 passed, 0 failed, 0 skipped**, including 138 existing tests and five new top-level tests for expanded source-backed knowledge. The five tests cover the 156 added constructed question examples, 16 alternative regression phrasings, eight negative controls, source follow-ups and approved-document precedence, and authenticated HTTP integration. The original 409 example bank entries are preserved (565 overall). These are authored coverage and regression tests, not independent user accuracy or a measured live Ollama benchmark. See [coverage and limits](SITE-KNOWLEDGE-EXPANSION.md).
 
+
+Code revision [`eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15`](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15) and [CI run 53052533633](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53052533633) (all five jobs passed). The updated report and poster describe this exact code revision and keep earlier experimental evaluations separate.

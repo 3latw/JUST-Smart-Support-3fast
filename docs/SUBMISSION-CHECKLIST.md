@@ -7,16 +7,16 @@ Project **GP-2026-032**, Application Track, Computer Science, 2026/2027.
 | Item | Evidence |
 | --- | --- |
 | Public repository | [JUST-Smart-Support-3fast](https://github.com/3latw/JUST-Smart-Support-3fast) |
-| Fixed application revision evaluated in the report | [eb53728457536ea2bfda401fc94daad7b4f24437](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eb53728457536ea2bfda401fc94daad7b4f24437) (later documentation-only commits do not change the code) |
+| Fixed application revision evaluated in the report | [eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15) (later documentation-only commits do not change the code) |
 | GP2 report | [PDF](GP-2026-032_Report.pdf), [editable DOCX](GP-2026-032_Report.docx); 29 main-chapter pages, 42 total |
 | Poster | [Print PDF](JUST_Smart_Support_Poster.pdf), [PNG](JUST_Smart_Support_Poster.png); QR verified to the public repo |
 | Setup and API | [README](../README.md), [API](API.md), [Postman collection](postman/JUST-Smart-Support.postman_collection.json) |
-| CI and Docker | [Application CI run 53020451578](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53020451578) (5/5 succeeded), [Dockerfile](../Dockerfile) |
+| CI and Docker | [Application CI run 53052533633](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53052533633) (5/5 succeeded), [Dockerfile](../Dockerfile) |
 | Application testing | [Verification record](VERIFICATION.md): 143 local Node.js tests, 29 earlier Postman assertions, eight earlier browser scenarios, human feedback (five users) |
 | Browser screenshots | [Acceptance record and original images](acceptance/README.md), earlier revision, real browser with synthetic accounts |
 | MLflow | [Reproduce and restore evidence](../ml/README.md), [training run IDs](../ml/evidence/mlflow-runs.json), [student-origin evaluation](STUDENT-FIELD-EVALUATION.md), [frozen evaluations and routing refinement](ROUTING-REFINEMENT.md) |
 | Local AI | [Actual Ollama quality evidence](ASSISTANT-QUALITY.md); 10 targeted checks passed, including two generated answers |
-| Official directory and context | [Public source notes](OFFICIAL-CONTACT-DIRECTORY.md), six contact regression tests; direct answers without Ollama for verified contacts |
+| Official directory and knowledge | [Public contact notes](OFFICIAL-CONTACT-DIRECTORY.md), [expanded service records](SITE-KNOWLEDGE-EXPANSION.md); direct answers without Ollama for verified matches; 156 new constructed aliases checked |
 | Project management | [Public Projects board](https://github.com/users/3latw/projects/1); retrospective milestones and outstanding work |
 
 The team confirms supervisor approval for deferring native mobile development, retaining scrypt instead of bcrypt with restored JWT, and using in-system notifications. Written confirmation was not provided. The team's actual allocation is frontend (Ala'aldin) and backend (Abdallah), not independently verified individual commit attribution. Do not fabricate dated records.
@@ -46,5 +46,5 @@ The final report and poster now document official, direct contact lookup and rec
 
 ### Latest application knowledge expansion
 
-The latest code contains the expanded source knowledge documented in [SITE-KNOWLEDGE-EXPANSION.md](SITE-KNOWLEDGE-EXPANSION.md) and passed 143 local Node.js tests. The existing report PDF/Word and poster remain pinned to the earlier tested contact-directory revision. Use the latest source-knowledge addendum when presenting the newer application; update the fixed submission reference and final static artifacts if adopting this expanded revision as the submitted version. No presentation edits were made.
+The latest code contains the expanded source knowledge documented in [SITE-KNOWLEDGE-EXPANSION.md](SITE-KNOWLEDGE-EXPANSION.md) and passed 143 local Node.js tests. Code revision [`eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15`](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15) and [CI run 53052533633](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53052533633) (all five jobs passed). The existing report PDF/Word and poster now reflect the expanded source snapshot. The English and Arabic defence presentations have also been updated in the presentation workspace. The team still needs to record the final MP4, sign/submit the official deliverables and verify the demonstrated version on their own device.
 
