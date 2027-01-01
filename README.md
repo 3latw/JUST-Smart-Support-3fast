@@ -1,10 +1,10 @@
 # Smart University Helpdesk System with Intelligent Ticket Management and Automated Student Support
 
-JUST Smart Support GP2 is an independent student project for Jordan University of Science and Technology. It is not an official university service.
+JUST Smart Support is our GP2 student prototype for Jordan University of Science and Technology. Students can ask questions, submit tickets and follow replies. Staff can manage tickets and common problems. It is not an official university service.
 
 ## Download and run on Windows (recommended)
 
-These steps are for a new computer, including a supervisor's or evaluator's computer. The local demo does not require a cloud account, API key, Python, a separate database server, or `npm install`.
+Use these steps on a new computer to run the demo. You do not need a cloud account, API key, Python, a separate database server or `npm install`.
 
 ### 1. Download the project
 
@@ -64,11 +64,11 @@ For troubleshooting, compatibility, a manual CLI start, and database backup/upgr
 
 ## Authentication (GP2 final)
 
-Login now issues an expiring signed JWT in an HttpOnly cookie. Logout/password reset revoke it, and the server checks current roles and ownership on every request. Existing tickets and scrypt password hashes are preserved. After updating, sign in again. Demo mode works without a configured secret; production requires a strong private `JWT_SECRET` (see [deployment](docs/DEPLOYMENT.md)).
+When a user signs in, the server creates a signed JWT that expires and stores it in an HttpOnly cookie. The server checks the user's current role and ticket ownership on each request. Signing out or resetting the password revokes the token. Existing tickets and scrypt password hashes are kept. Sign in again after an update. The demo works without setting a secret; a production system needs a strong private `JWT_SECRET` (see [deployment](docs/DEPLOYMENT.md)).
 
 ## Local AI configuration
 
-Hybrid ticket classification (bilingual domain cues plus the unchanged trained SVM) and shared-incident matching are independent of Ollama. Basic C++ lessons and verified account-recovery instructions are returned directly, with source labels; other programming questions can use Ollama. The local model may still give incorrect answers. Ollama runs locally for richer assistant answers and automatic priority assessment. SQLite demo mode requires no npm package installation. The CPU-friendly default uses three inference threads, loads the model only on demand, and unloads it after two minutes of inactivity (subject to other Ollama sessions). Override in `.env` with `OLLAMA_NUM_THREAD`, `OLLAMA_KEEP_ALIVE` and `OLLAMA_WARMUP=true` if desired. The smaller default instruction model trades some answer quality for faster CPU inference. Set `OLLAMA_NUM_THREAD=2` for lower CPU contention (possibly slower generation), `OLLAMA_MODEL=off` to disable local AI, or `OLLAMA_MODEL=qwen2.5-coder:3b` to use the previous model if already installed. The assistant streams draft text while generating, then displays a final validated response with sources and routing; the original JSON API and fallback remain available. Windows direct startup is recommended over Docker for local Ollama.
+The ticket classifier combines Arabic/English keywords and signals with the trained SVM. Ticket similarity and classification work even without Ollama. For known university questions and basic C++ lessons, the assistant can return saved, checked answers and show the source. Other programming questions can use Ollama, which can still make mistakes. Ollama runs locally for richer assistant answers and automatic priority assessment. SQLite demo mode requires no npm package installation. The CPU-friendly default uses three inference threads, loads the model only on demand, and unloads it after two minutes of inactivity (subject to other Ollama sessions). Override in `.env` with `OLLAMA_NUM_THREAD`, `OLLAMA_KEEP_ALIVE` and `OLLAMA_WARMUP=true` if desired. The smaller default instruction model trades some answer quality for faster CPU inference. Set `OLLAMA_NUM_THREAD=2` for lower CPU contention (possibly slower generation), `OLLAMA_MODEL=off` to disable local AI, or `OLLAMA_MODEL=qwen2.5-coder:3b` to use the previous model if already installed. The assistant streams draft text while generating, then displays a final validated response with sources and routing; the original JSON API and fallback remain available. Windows direct startup is recommended over Docker for local Ollama.
 
 Demo accounts: `student@demo.test`, `admin@demo.test`, `medical@demo.test`, `counseling@demo.test`. Password: `DemoPass123!`. These accounts contain synthetic data; never use them for real deployment. Every default department has its own demo employee account under Demo accounts. Admins can also create independent accounts for additional employees and configure support departments through the UI.
 
@@ -113,6 +113,8 @@ The three classifier training runs are tracked with MLflow; the selected Linear 
 
 ## Documentation
 
+- [Code guide: where to find the main features](docs/CODE-GUIDE.md).
+
 - [Final GP2 report (PDF)](docs/GP-2026-032_Report.pdf) and [editable Word source](docs/GP-2026-032_Report.docx).
 - [Final poster (print PDF)](docs/JUST_Smart_Support_Poster.pdf) and [poster image](docs/JUST_Smart_Support_Poster.png).
 - [Submission and final Windows demonstration checklist](docs/SUBMISSION-CHECKLIST.md).
@@ -130,6 +132,10 @@ The three classifier training runs are tracked with MLflow; the selected Linear 
 - [Deployment and migration](docs/DEPLOYMENT.md)
 - [Classifier comparison and full metrics](ml/artifacts/comparison.md)
 - [Original baseline setup](docs/GP1-baseline-readme.md), retained for historical reference; GP2 instructions here take precedence.
+
+## Development assistance
+
+ChatGPT/Codex were used to assist with implementation, verification, documentation and language editing. The report explains the assistance and team responsibilities. Ollama is the separate local model used by the running application.
 
 ## Important limits
 
@@ -157,3 +163,4 @@ The application adds 78 bilingual service and troubleshooting records from 25 pu
 
 
 Code revision [`eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15`](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15) and [CI run 53052533633](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53052533633) (all five jobs passed). The updated [final report (PDF)](docs/GP-2026-032_Report.pdf), [editable Word source](docs/GP-2026-032_Report.docx) and [poster (PDF)](docs/JUST_Smart_Support_Poster.pdf) describe this expansion.
+

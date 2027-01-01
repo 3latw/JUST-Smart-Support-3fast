@@ -4,13 +4,13 @@
 
 **Smart University Helpdesk System with Intelligent Ticket Management and Automated Student Support**
 
-Independent student prototype for Jordan University of Science and Technology. This document describes the implemented GP2 code and its measured development experiments; it is not a claim of institutional adoption or a completed field study.
+This is a student prototype for Jordan University of Science and Technology. This document explains the GP2 features and the results of our development tests. The system is not an official university service, and the experiments are not a completed field study.
 
 ## Problem and contribution
 
-The GP1 application handled accounts, tickets and messages. GP2 introduces a reproducible classical NLP experiment and operational automation: category suggestions, urgency rules, routing, similarity-based incident management, approved solution retrieval, persistent SLA processing and scoped service analytics. Human confirmation remains part of category correction, incident linking, FAQ approval and sensitive requests.
+GP1 supported accounts, tickets and messages. In GP2, the system suggests categories, assigns priorities, routes requests and finds similar tickets. It also shows approved solutions, tracks deadlines and gives staff a dashboard. The NLP experiment can be reproduced. People still review category corrections, related tickets, FAQ approval and sensitive requests.
 
-The code separates issue category from responsible department. This is necessary because a ticket can move between service teams without changing its original issue classification, and access must follow the currently assigned department. The application records who changed assignment/priority/status and why, preserving owner conversations and attachments when a ticket is reopened.
+Each ticket has a category and a responsible department. These are separate because a ticket may move to a different department without changing its category. Staff access follows the assigned department. The system records changes to assignment, priority and status, including the reason where required. Messages and attachments remain available when a ticket is reopened.
 
 ## Architecture
 
@@ -68,7 +68,7 @@ Linear SVM is selected by validation Macro-F1. Full per-class precision, recall 
 
 ![Held-out confusion matrices](../ml/artifacts/confusion-matrices.png)
 
-The matrix shows meaningful errors rather than a fabricated perfect score. Technical examples have weaker recall and can overlap with other university service wording; real student data are needed to assess whether this persists. Repetitions within a synthetic scenario are not independent observations. Grouping reduces direct leakage but does not prove real-world generalization.
+The confusion matrix shows where the classifier made mistakes. Recall is lower for technical questions, which can use words similar to other categories. More real student examples are needed to check this. Similar versions of a synthetic scenario are not independent examples. Keeping each group together reduces data leakage but does not prove that the model works equally well on real tickets.
 
 Confidence is a transformed top-two score margin, not a calibrated probability. A validation-selected threshold targets accepted-label accuracy while maximizing coverage. Low confidence or unknown vocabulary goes to human review. Student confirmation/correction is stored separately from the model suggestion. Sensitive routing rules take precedence over a conflicting student-selected public category.
 
@@ -142,7 +142,7 @@ These results are preliminary, self-reported usability feedback relayed by the p
 
 ### Other verification and limitations
 
-See [VERIFICATION.md](VERIFICATION.md) for executed tests, browser observations and unexecuted environment checks. Tests include migration, permissions after transfer, protected routing, ownership, rollback, model parity, shared incidents, SLA restart behavior and research data review. The software is a runnable GP2 prototype. Institutional deployment approval and further independent real data collection remain team responsibilities.
+See [VERIFICATION.md](VERIFICATION.md) for executed tests, browser observations and unexecuted environment checks. Tests include migration, permissions after transfer, protected routing, ownership, rollback, model parity, shared incidents, SLA restart behavior and research data review. The GP2 prototype can run locally. The team still needs approval for an official university deployment and more independently collected real student examples.
 
 Public starter sources checked on 7 December 2026: [IT help](https://www.just.edu.jo/ar/Centers/cic/Pages/Help.aspx), [accounts and password services](https://www.just.edu.jo/ar/Centers/cic/Pages/category-services.aspx?CID=1), [official e-learning sign-in guide](https://elearn.just.edu.jo/help/elearning.pdf). Answers are summarized, retain source links and avoid hard-coded university dates or invented policy.
 
@@ -193,4 +193,5 @@ The application revision [eb53728457536ea2bfda401fc94daad7b4f24437](https://gith
 ## Incremental official site knowledge — 1 January 2027
 
 The latest code extends the local source-backed knowledge system with 78 bilingual service records, 25 public JUST references and 156 additional expected questions (565 total). Reviewed answers include official URLs; confident matches bypass the language model, while approved administrator documents retain priority. All 143 local Node.js tests passed, including five new integration/regression tests. The classifier, training dataset and Ollama model were not changed. For the new implementation and limits see [the supplemental evidence](SITE-KNOWLEDGE-EXPANSION.md). Code revision [`eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15`](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15) and [CI run 53052533633](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53052533633) (all five jobs passed). The final PDF/Word and poster now document the expanded application; previous evaluation figures remain qualified and unchanged.
+
 

@@ -19,9 +19,9 @@ Project **GP-2026-032**, Application Track, Computer Science, 2026/2027.
 | Official directory and knowledge | [Public contact notes](OFFICIAL-CONTACT-DIRECTORY.md), [expanded service records](SITE-KNOWLEDGE-EXPANSION.md); direct answers without Ollama for verified matches; 156 new constructed aliases checked |
 | Project management | [Public Projects board](https://github.com/users/3latw/projects/1); retrospective milestones and outstanding work |
 
-The team confirms supervisor approval for deferring native mobile development, retaining scrypt instead of bcrypt with restored JWT, and using in-system notifications. Written confirmation was not provided. The team's actual allocation is frontend (Ala'aldin) and backend (Abdallah), not independently verified individual commit attribution. Do not fabricate dated records.
+The team confirms supervisor approval for deferring native mobile development, retaining scrypt instead of bcrypt with restored JWT, and using in-system notifications. Written confirmation was not provided. The team reported that Ala'aldin worked on the frontend and Abdallah on the backend. Individual commit attribution was not independently verified. Record actual dates only.
 
-## Remaining team actions (not claimed complete)
+## Steps the team still needs to finish
 
 - [ ] Review the report, print/fill the intellectual-property form and obtain genuine student and supervisor signatures and signing date. Sign the declaration as applicable. Upload only the signed copy privately through the university form; keep the public repository's copy unsigned.
 - [ ] Run the final Windows demo on the laptop: install Node.js 24 LTS and Ollama, install the model once using `ollama pull qwen2.5:1.5b`, then double-click `Start-JUST.cmd` and open `http://127.0.0.1:3000/`. Use only the [demo accounts](DEMO-ACCOUNTS.md) for demonstrations.
@@ -47,4 +47,5 @@ The final report and poster now document official, direct contact lookup and rec
 ### Latest application knowledge expansion
 
 The latest code contains the expanded source knowledge documented in [SITE-KNOWLEDGE-EXPANSION.md](SITE-KNOWLEDGE-EXPANSION.md) and passed 143 local Node.js tests. Code revision [`eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15`](https://github.com/3latw/JUST-Smart-Support-3fast/commit/eafd5b82aebf653fcf69ae006a32ff9dd6ec5d15) and [CI run 53052533633](https://github.com/3latw/JUST-Smart-Support-3fast/actions/runs/53052533633) (all five jobs passed). The existing report PDF/Word and poster now reflect the expanded source snapshot. The English and Arabic defence presentations have also been updated in the presentation workspace. The team still needs to record the final MP4, sign/submit the official deliverables and verify the demonstrated version on their own device.
+
 
